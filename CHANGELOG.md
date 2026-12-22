@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.3.0] — unreleased
+## [0.3.0] — 2026-12-22
 
 AIPK v2: a new product on the same package format. A senior engineer's knowledge, rules and manner become a signed
 twin that plugs into coding agents. The v1 runtime (`serve`, `run`, `hub`, `seal`…) is gone; it stays on the `v1`
