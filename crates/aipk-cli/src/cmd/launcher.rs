@@ -248,6 +248,7 @@ mod tests {
         assert_eq!(m["aipk-windows-x86_64.zip"], "b".repeat(64));
     }
 
+    #[cfg(unix)]
     fn sha256_hex(b: &[u8]) -> String {
         use sha2::{Digest, Sha256};
         Sha256::digest(b)

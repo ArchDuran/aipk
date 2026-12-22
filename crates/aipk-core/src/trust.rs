@@ -231,7 +231,7 @@ pub fn generate_key(name: &str, force: bool) -> Result<KeyInfo> {
             private.display()
         );
     }
-    let key = SigningKey::generate(&mut rand::rngs::OsRng);
+    let key = crate::sign::new_signing_key();
     write_private(&private, &pem("AIPK PRIVATE KEY", key.as_bytes()))?;
     std::fs::write(
         dir.join(format!("{name}.pub")),

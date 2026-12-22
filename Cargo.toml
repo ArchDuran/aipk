@@ -12,7 +12,7 @@ anyhow        = "1"
 chrono        = "0.4"
 chrono-tz     = "0.10"
 clap          = { version = "4", features = ["derive", "env"] }
-ed25519-dalek = { version = "2", features = ["rand_core"] }
+ed25519-dalek = "3"
 flate2        = "1"
 rand          = "0.8"
 serde         = { version = "1", features = ["derive"] }
@@ -31,11 +31,11 @@ include_dir   = "0.7"
 globset       = "0.4"
 postcard      = { version = "1", default-features = false, features = ["alloc"] }
 encoding_rs   = "0.8"
-zip           = { version = "2", default-features = false, features = ["deflate"] }
+zip           = { version = "9", default-features = false, features = ["deflate"] }
 base64        = "0.22"
 ureq          = { version = "3", features = ["json"] }
 minisign-verify = "0.2"
-ratatui       = "0.29"
+ratatui       = "0.30"
 
 # Internal crates are added here as they start depending on each other (E1+).
 

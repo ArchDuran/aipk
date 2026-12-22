@@ -223,6 +223,14 @@ pub fn describe_signature(pkg: &crate::format::AipkPackage) -> String {
 
 // ── Commands ──────────────────────────────────────────────────────────────────
 
+/// A new Ed25519 key from the operating system's random source.
+pub(crate) fn new_signing_key() -> SigningKey {
+    use rand::RngCore;
+    let mut seed = [0u8; 32];
+    rand::rngs::OsRng.fill_bytes(&mut seed);
+    SigningKey::from_bytes(&seed)
+}
+
 /// Generate an Ed25519 keypair for package signing.
 pub fn keygen(name: &str, force: bool) -> Result<()> {
     let dir = keys_dir();
@@ -239,7 +247,7 @@ pub fn keygen(name: &str, force: bool) -> Result<()> {
         );
     }
 
-    let signing_key = SigningKey::generate(&mut rand::rngs::OsRng);
+    let signing_key = new_signing_key();
     let verifying_key = signing_key.verifying_key();
 
     let priv_pem = encode_pem("AIPK PRIVATE KEY", &signing_key.to_bytes());
@@ -431,7 +439,7 @@ mod tests {
         let pkg_bytes = make_minimal_aipk("test-pkg");
 
         // Generate key
-        let signing_key = SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = new_signing_key();
         let verifying_key = signing_key.verifying_key();
 
         // Apply SIGNED flag and sign
@@ -464,7 +472,7 @@ mod tests {
     fn tamper_detection() {
         let pkg_bytes = make_minimal_aipk("tamper-test");
 
-        let signing_key = SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = new_signing_key();
         let verifying_key = signing_key.verifying_key();
 
         let mut to_sign = pkg_bytes.clone();
@@ -505,7 +513,7 @@ mod tests {
     #[test]
     fn describe_signature_reports_integrity_ok_for_signed_package() {
         let pkg_bytes = make_minimal_aipk("signed-pkg");
-        let signing_key = SigningKey::generate(&mut rand::rngs::OsRng);
+        let signing_key = new_signing_key();
         let verifying_key = signing_key.verifying_key();
 
         let mut to_sign = pkg_bytes.clone();

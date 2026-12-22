@@ -156,10 +156,14 @@ pub fn read<R: Read + Seek>(r: R, on: &mut dyn FnMut(Message)) -> Result<Export>
         }
     }
 
-    let mut files: Vec<String> = z
+    let entries = z
         .file_names()
+        .map(|n| n.map(|n| n.into_owned()))
+        .collect::<Result<Vec<String>, _>>()
+        .context("the archive has an unreadable file name")?;
+    let mut files: Vec<String> = entries
+        .into_iter()
         .filter(|n| n.ends_with(".json") && n.contains('/'))
-        .map(String::from)
         .collect();
     files.sort();
     let markup = Markup::new();
