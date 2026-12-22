@@ -128,15 +128,15 @@ fn mcpb(package: &Path, out: Option<PathBuf>) -> Result<()> {
 fn snippet(package: &Path, bin: Option<String>) -> Result<()> {
     let (twin, _, _) = open(package)?;
     let id = twin.id();
-    let pkg = package
-        .canonicalize()
-        .unwrap_or_else(|_| package.to_path_buf())
-        .display()
-        .to_string();
+    let pkg = aipk_adapters::config_path(
+        &package
+            .canonicalize()
+            .unwrap_or_else(|_| package.to_path_buf()),
+    );
     let bin = bin.unwrap_or_else(|| {
         std::env::current_exe()
             .ok()
-            .map(|p| p.display().to_string())
+            .map(|p| aipk_adapters::config_path(&p))
             .unwrap_or_else(|| "aipk".into())
     });
     let cfg = json!({ "mcpServers": { id: { "command": bin, "args": ["mcp", pkg] } } });

@@ -32,7 +32,7 @@ impl Cursor {
     }
 
     fn hook_command(twin: &TwinRef) -> String {
-        format!("{} hook cursor --pkg \"{}\"", twin.bin, twin.pkg)
+        format!("{} hook cursor --pkg \"{}\"", twin.bin_word(), twin.pkg)
     }
 
     fn hooks(twin: &TwinRef, path: &Path, install: bool) -> Result<Change> {

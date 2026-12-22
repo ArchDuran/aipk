@@ -42,11 +42,16 @@ impl ClaudeCode {
 
     fn hook_command(twin: &TwinRef, user: bool) -> String {
         if user {
-            format!("{} hook claude-code --pkg \"{}\"", twin.bin, twin.pkg)
+            format!(
+                "{} hook claude-code --pkg \"{}\"",
+                twin.bin_word(),
+                twin.pkg
+            )
         } else {
             format!(
                 "{} hook claude-code --pkg \"$CLAUDE_PROJECT_DIR/{}\"",
-                twin.bin, twin.pkg
+                twin.bin_word(),
+                twin.pkg
             )
         }
     }

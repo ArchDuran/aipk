@@ -119,7 +119,7 @@ impl Hermes {
     }
 
     fn hook_command(twin: &TwinRef) -> String {
-        format!("{} hook hermes --pkg \"{}\"", twin.bin, twin.pkg)
+        format!("{} hook hermes --pkg \"{}\"", twin.bin_word(), twin.pkg)
     }
 
     fn hook_lines(twin: &TwinRef, ind: usize) -> Vec<String> {

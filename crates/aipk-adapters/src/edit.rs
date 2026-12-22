@@ -31,12 +31,7 @@ impl Change {
 
     /// Unified diff for `--dry-run`, paths shown relative to `root`.
     pub fn diff(&self, root: &Path) -> String {
-        let name = self
-            .path
-            .strip_prefix(root)
-            .unwrap_or(&self.path)
-            .display()
-            .to_string();
+        let name = crate::config_path(self.path.strip_prefix(root).unwrap_or(&self.path));
         let a = self.before.as_deref().unwrap_or("");
         let b = self.after.as_deref().unwrap_or("");
         let (ha, hb) = match (&self.before, &self.after) {

@@ -20,6 +20,25 @@ use std::path::{Path, PathBuf};
 
 pub use edit::{Change, Format};
 
+/// A path as harness configs should name it. On Windows hooks run through bash as well as
+/// PowerShell, and bash eats backslashes: write `C:/…` and drop the `\\?\` of canonical paths.
+pub fn config_path(p: &Path) -> String {
+    let s = p.display().to_string();
+    if cfg!(windows) {
+        windows_config_path(&s)
+    } else {
+        s
+    }
+}
+
+fn windows_config_path(s: &str) -> String {
+    let s = match s.strip_prefix(r"\\?\UNC\") {
+        Some(share) => format!(r"\\{share}"),
+        None => s.strip_prefix(r"\\?\").unwrap_or(s).to_string(),
+    };
+    s.replace('\\', "/")
+}
+
 /// What an adapter needs to know about the twin being connected.
 #[derive(Debug, Clone)]
 pub struct TwinRef {
@@ -63,6 +82,15 @@ impl TwinRef {
             skill_md: String::new(),
             agents_block: String::new(),
             agents_markers: instructions::agents_markers(id),
+        }
+    }
+
+    /// `bin` as the first word of a shell command: quoted when the path has spaces.
+    pub(crate) fn bin_word(&self) -> String {
+        if self.bin.contains(char::is_whitespace) && !self.bin.starts_with('"') {
+            format!("\"{}\"", self.bin)
+        } else {
+            self.bin.clone()
         }
     }
 
@@ -459,7 +487,7 @@ mod tests {
         .collect();
         let dirs = UserDirs::under(&t.0);
         let mut twin = ivan_ref();
-        twin.pkg = t.0.join(".aipk/twins/ivan.aipk").display().to_string();
+        twin.pkg = config_path(&t.0.join(".aipk/twins/ivan.aipk"));
 
         for a in all() {
             assert!(a.detect_user(&dirs).is_some(), "{}", a.id());
@@ -510,6 +538,25 @@ mod tests {
         ] {
             assert!(!t.path(gone).exists(), "{gone} left behind");
         }
+    }
+
+    #[test]
+    fn windows_paths_survive_bash() {
+        for (from, to) in [
+            (r"\\?\C:\Users\a b\aipk.exe", "C:/Users/a b/aipk.exe"),
+            (r"C:\repo\.aipk/x.aipk", "C:/repo/.aipk/x.aipk"),
+            (r"\\?\UNC\srv\share\x", "//srv/share/x"),
+        ] {
+            assert_eq!(windows_config_path(from), to);
+        }
+    }
+
+    #[test]
+    fn a_binary_path_with_spaces_is_quoted_in_hooks() {
+        let mut twin = ivan_ref();
+        assert_eq!(twin.bin_word(), "aipk");
+        twin.bin = "/opt/my tools/aipk".into();
+        assert_eq!(twin.bin_word(), "\"/opt/my tools/aipk\"");
     }
 
     #[test]

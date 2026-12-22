@@ -34,9 +34,9 @@ pub struct Codex;
 impl Codex {
     fn hook_command(twin: &TwinRef) -> String {
         if twin.pkg.contains(char::is_whitespace) {
-            format!("{} hook codex --pkg \"{}\"", twin.bin, twin.pkg)
+            format!("{} hook codex --pkg \"{}\"", twin.bin_word(), twin.pkg)
         } else {
-            format!("{} hook codex --pkg {}", twin.bin, twin.pkg)
+            format!("{} hook codex --pkg {}", twin.bin_word(), twin.pkg)
         }
     }
 

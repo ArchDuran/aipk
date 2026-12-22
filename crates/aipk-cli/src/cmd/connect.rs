@@ -6,7 +6,7 @@
 //! connected where, so `disconnect` removes exactly that.
 
 use crate::cmd::build::Vis;
-use aipk_adapters::{edit, Adapter, Change, TwinRef, UserDirs};
+use aipk_adapters::{config_path, edit, Adapter, Change, TwinRef, UserDirs};
 use aipk_core::build::{self, BuildOptions};
 use aipk_core::model::Visibility;
 use aipk_core::runtime::Twin;
@@ -186,13 +186,13 @@ fn this_binary() -> String {
     std::env::current_exe()
         .ok()
         .and_then(|p| p.canonicalize().ok())
-        .map(|p| p.display().to_string())
+        .map(|p| config_path(&p))
         .unwrap_or_else(|| "aipk".into())
 }
 
 fn shown(home: &Path, p: &Path) -> String {
     match p.strip_prefix(home) {
-        Ok(r) => format!("~/{}", r.display()),
+        Ok(r) => format!("~/{}", config_path(r)),
         Err(_) => p.display().to_string(),
     }
 }
@@ -230,7 +230,7 @@ pub fn connect(a: ConnectArgs) -> Result<()> {
     }
 
     let bin = a.bin.clone().unwrap_or_else(this_binary);
-    let tref = TwinRef::new(&twin, pkg_path.display().to_string(), bin.clone());
+    let tref = TwinRef::new(&twin, config_path(&pkg_path), bin.clone());
     let chosen = adapters(&a.targets, &dirs)?;
     let mut changes = Vec::new();
     for ad in &chosen {
@@ -265,7 +265,7 @@ pub fn connect(a: ConnectArgs) -> Result<()> {
     reg.twins.retain(|t| t.id != id);
     reg.twins.push(Connected {
         id: id.clone(),
-        pkg: pkg_path.display().to_string(),
+        pkg: config_path(&pkg_path),
         bin,
         targets: chosen.iter().map(|a| a.id().to_string()).collect(),
         connected_at: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),

@@ -24,7 +24,7 @@ pub struct Gemini;
 
 impl Gemini {
     fn hook_command(twin: &TwinRef) -> String {
-        format!("{} hook gemini --pkg \"{}\"", twin.bin, twin.pkg)
+        format!("{} hook gemini --pkg \"{}\"", twin.bin_word(), twin.pkg)
     }
 
     fn owns_group(twin: &TwinRef, v: &Value) -> bool {

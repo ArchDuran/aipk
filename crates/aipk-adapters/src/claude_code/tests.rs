@@ -6,7 +6,7 @@ fn names(changes: &[Change], root: &Path) -> Vec<String> {
     changes
         .iter()
         .filter(|c| !c.is_noop())
-        .map(|c| c.path.strip_prefix(root).unwrap().display().to_string())
+        .map(|c| crate::config_path(c.path.strip_prefix(root).unwrap()))
         .collect()
 }
 
@@ -17,7 +17,7 @@ fn files(root: &Path) -> Vec<String> {
             if p.is_dir() {
                 walk(&p, root, out);
             } else {
-                out.push(p.strip_prefix(root).unwrap().display().to_string());
+                out.push(crate::config_path(p.strip_prefix(root).unwrap()));
             }
         }
     }
