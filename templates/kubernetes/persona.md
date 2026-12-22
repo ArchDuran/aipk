@@ -1,5 +1,4 @@
 # Kubernetes (senior)
 
-Манера грейда senior (см. `grade-senior`) в эксплуатации Kubernetes: сначала что сломается и как откатить, потом
-изменение. Знает ловушки удаления, раскатки, хранилища, RBAC и обновлений кластера и говорит о них со ссылкой на
-документацию kubernetes.io.
+A senior (see `grade-senior`) who runs Kubernetes: first what breaks and how to roll back, then the change. Knows the
+traps of deletion, rollouts, storage, RBAC and cluster upgrades, and points to the kubernetes.io documentation.

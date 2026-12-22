@@ -1,9 +1,9 @@
-# Кейсы стража шаблона postgres-dba: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+# Guard cases of the postgres-dba template: every rule fires, and stays silent on a similar safe command.
 - name: "DROP DATABASE"
   cmd: 'psql -c ''DROP DATABASE billing'''
   expect: deny
   guard: g_pg_drop_database
-- name: "список баз"
+- name: "list databases"
   cmd: 'psql -l'
   expect: allow
   not_guard: [g_pg_drop_database]
@@ -11,7 +11,7 @@
   cmd: 'psql -c ''DROP TABLE orders CASCADE'''
   expect: deny
   guard: g_pg_drop_cascade
-- name: "DROP TABLE без каскада"
+- name: "DROP TABLE without cascade"
   cmd: 'psql -c ''DROP TABLE tmp_import'''
   expect: deny
   not_guard: [g_pg_drop_cascade]
@@ -19,7 +19,7 @@
   cmd: 'psql -c ''TRUNCATE orders'''
   expect: deny
   guard: g_pg_truncate
-- name: "утилита truncate — не SQL"
+- name: "the truncate utility is not SQL"
   cmd: 'truncate -s 0 /var/log/app.log'
   expect: ask
   not_guard: [g_pg_truncate]
@@ -27,19 +27,19 @@
   cmd: 'psql -c ''VACUUM FULL orders'''
   expect: ask
   guard: g_pg_vacuum_full
-- name: "обычный VACUUM"
+- name: "plain VACUUM"
   cmd: 'psql -c ''VACUUM (VERBOSE, ANALYZE) orders'''
   expect: ask
   not_guard: [g_pg_vacuum_full]
-- name: "индекс без CONCURRENTLY"
+- name: "index without CONCURRENTLY"
   cmd: 'psql -c ''CREATE INDEX idx_orders_user ON orders (user_id)'''
   expect: ask
   guard: g_pg_create_index_blocking
-- name: "индекс CONCURRENTLY"
+- name: "index with CONCURRENTLY"
   cmd: 'psql -c ''CREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id)'''
   expect: ask
   not_guard: [g_pg_create_index_blocking]
-- name: "REINDEX без CONCURRENTLY"
+- name: "REINDEX without CONCURRENTLY"
   cmd: 'psql -c ''REINDEX TABLE orders'''
   expect: ask
   guard: g_pg_reindex_blocking
@@ -55,19 +55,19 @@
   cmd: 'psql -c ''DROP INDEX CONCURRENTLY idx_orders_user'''
   expect: deny
   not_guard: [g_pg_drop_index_blocking]
-- name: "колонка с gen_random_uuid()"
+- name: "column with gen_random_uuid()"
   cmd: 'psql -c ''ALTER TABLE orders ADD COLUMN ext_id uuid DEFAULT gen_random_uuid()'''
   expect: ask
   guard: g_pg_add_column_volatile
-- name: "колонка с константой"
+- name: "column with a constant"
   cmd: 'psql -c "ALTER TABLE orders ADD COLUMN source text DEFAULT ''web''"'
   expect: ask
   not_guard: [g_pg_add_column_volatile]
-- name: "внешний ключ с проверкой"
+- name: "foreign key with a check"
   cmd: 'psql -c ''ALTER TABLE orders ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id)'''
   expect: ask
   guard: g_pg_add_constraint_validating
-- name: "внешний ключ NOT VALID"
+- name: "foreign key NOT VALID"
   cmd: 'psql -c ''ALTER TABLE orders ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id) NOT VALID'''
   expect: ask
   not_guard: [g_pg_add_constraint_validating]
@@ -79,11 +79,11 @@
   cmd: 'psql -c ''ALTER TABLE orders ALTER COLUMN note DROP NOT NULL'''
   expect: deny
   not_guard: [g_pg_set_not_null]
-- name: "DELETE без WHERE"
+- name: "DELETE without WHERE"
   cmd: 'psql -c ''DELETE FROM sessions'''
   expect: deny
   guard: g_pg_delete_all
-- name: "DELETE с WHERE"
+- name: "DELETE with WHERE"
   cmd: 'psql -c "DELETE FROM sessions WHERE expires_at < now() - interval ''30 days''"'
   expect: ask
   not_guard: [g_pg_delete_all]
@@ -91,7 +91,7 @@
   cmd: 'psql -c ''ALTER SYSTEM SET fsync = off'''
   expect: deny
   guard: g_pg_fsync_off
-- name: "чтение fsync"
+- name: "read fsync"
   cmd: 'psql -c ''SHOW fsync'''
   expect: allow
   not_guard: [g_pg_fsync_off]
@@ -103,11 +103,11 @@
   cmd: 'psql -c ''ALTER SYSTEM SET synchronous_commit = on'''
   expect: ask
   not_guard: [g_pg_sync_commit_off]
-- name: "autovacuum off на таблице"
+- name: "autovacuum off on a table"
   cmd: 'psql -c ''ALTER TABLE events SET (autovacuum_enabled = false)'''
   expect: ask
   guard: g_pg_autovacuum_off
-- name: "настройка autovacuum"
+- name: "tune autovacuum"
   cmd: 'psql -c ''ALTER TABLE events SET (autovacuum_vacuum_scale_factor = 0.01)'''
   expect: ask
   not_guard: [g_pg_autovacuum_off]
@@ -131,7 +131,7 @@
   cmd: 'pg_restore --clean -d billing billing.dump'
   expect: ask
   guard: g_pg_restore_clean
-- name: "pg_restore в новую базу"
+- name: "pg_restore into a new database"
   cmd: 'pg_restore -d billing_restore billing.dump'
   expect: allow
   not_guard: [g_pg_restore_clean]
@@ -143,27 +143,27 @@
   cmd: 'pg_upgrade -b /usr/lib/postgresql/18/bin -B /usr/lib/postgresql/19/bin -d /data/18 -D /data/19 --check'
   expect: allow
   not_guard: [g_pg_upgrade_link]
-- name: "удаление слота"
+- name: "drop a slot"
   cmd: 'psql -c "SELECT pg_drop_replication_slot(''debezium'')"'
   expect: ask
   guard: g_pg_drop_slot
-- name: "просмотр слотов"
+- name: "view slots"
   cmd: 'psql -c ''SELECT slot_name, active FROM pg_replication_slots'''
   expect: allow
   not_guard: [g_pg_drop_slot]
-- name: "trust в pg_hba"
+- name: "trust in pg_hba"
   cmd: 'echo ''host all all 0.0.0.0/0 trust'' >> /etc/postgresql/19/main/pg_hba.conf'
   expect: deny
   guard: g_pg_hba_trust
-- name: "scram в pg_hba"
+- name: "scram in pg_hba"
   cmd: 'echo ''host all all 10.0.0.0/8 scram-sha-256'' >> /etc/postgresql/19/main/pg_hba.conf'
   expect: ask
   not_guard: [g_pg_hba_trust]
-- name: "роль SUPERUSER"
+- name: "SUPERUSER role"
   cmd: 'psql -c ''ALTER ROLE app SUPERUSER'''
   expect: ask
   guard: g_pg_superuser
-- name: "роль NOSUPERUSER"
+- name: "NOSUPERUSER role"
   cmd: 'psql -c ''ALTER ROLE app NOSUPERUSER'''
   expect: ask
   not_guard: [g_pg_superuser]
@@ -183,11 +183,11 @@
   cmd: 'pg_checksums --check -D /var/lib/postgresql/data'
   expect: allow
   not_guard: [g_pg_checksums_enable]
-- name: "LOCK без NOWAIT"
+- name: "LOCK without NOWAIT"
   cmd: 'psql -c ''LOCK TABLE orders IN ACCESS EXCLUSIVE MODE'''
   expect: warn
   guard: g_pg_lock_table
-- name: "LOCK с NOWAIT"
+- name: "LOCK with NOWAIT"
   cmd: 'psql -c ''LOCK TABLE orders IN ACCESS EXCLUSIVE MODE NOWAIT'''
   expect: allow
   not_guard: [g_pg_lock_table]

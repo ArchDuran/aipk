@@ -1,145 +1,145 @@
-# Вопросы к шаблону postgres-dba (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.
-- question: "Можно запустить VACUUM FULL на большой таблице днём?"
+# Questions for the postgres-dba template (§11): recall@5 on the expected knowledge and the coverage verdict.
+- question: "Can I run VACUUM FULL on a big table in the daytime?"
   expect_claims: [clm_01JG7PGD000000000000000001]
   expect_coverage: covered
-- question: "Как добавить индекс на таблицу в проде, чтобы не встала запись?"
+- question: "How do I add an index to a production table without stopping writes?"
   expect_claims: [clm_01JG7PGD000000000000000002]
   expect_coverage: covered
-- question: "Чем опасен TRUNCATE на рабочей таблице?"
+- question: "Why is TRUNCATE dangerous on a live table?"
   expect_claims: [clm_01JG7PGD000000000000000003]
   expect_coverage: covered
-- question: "Постгрес не стартует из-за битого WAL, можно сделать pg_resetwal?"
+- question: "Postgres does not start because of damaged WAL, can I run pg_resetwal?"
   expect_claims: [clm_01JG7PGD000000000000000004]
   expect_coverage: covered
-- question: "Почему ALTER TABLE в миграции повесил все запросы к таблице?"
+- question: "Why did ALTER TABLE in a migration hang every query on the table?"
   expect_claims: [clm_01JG7PGD000000000000000006]
   expect_coverage: covered
-- question: "Можно отключить autovacuum на нагруженной таблице, он мешает?"
+- question: "Can I turn autovacuum off on a busy table, it gets in the way?"
   expect_claims: [clm_01JG7PGD000000000000000007]
   expect_coverage: covered
-- question: "REINDEX блокирует таблицу?"
+- question: "Does REINDEX lock the table?"
   expect_claims: [clm_01JG7PGD000000000000000008]
   expect_coverage: covered
-- question: "pg_wal занял весь диск, что проверить в первую очередь?"
+- question: "pg_wal has filled the disk, what do I check first?"
   expect_claims: [clm_01JG7PGD000000000000000010]
   expect_coverage: covered
-- question: "Какой lock_timeout ставить для миграций и зачем?"
+- question: "What lock_timeout should migrations have, and why?"
   expect_claims: [clm_01JG7PGD000000000000000011]
   expect_coverage: covered
-- question: "Чем отличается pg_cancel_backend от pg_terminate_backend?"
+- question: "How does pg_cancel_backend differ from pg_terminate_backend?"
   expect_claims: [clm_01JG7PGD000000000000000013]
   expect_coverage: covered
-- question: "Можно выключить synchronous_commit для ускорения записи?"
+- question: "Can I turn off synchronous_commit to speed up writes?"
   expect_claims: [clm_01JG7PGD000000000000000014]
   expect_coverage: covered
-- question: "Нужно ли останавливать запись в базу на время pg_dump?"
+- question: "Do I have to stop writes to the database while pg_dump runs?"
   expect_claims: [clm_01JG7PGD000000000000000015]
   expect_coverage: covered
-- question: "Почему ADD COLUMN с DEFAULT gen_random_uuid() шёл полчаса?"
+- question: "Why did ADD COLUMN with DEFAULT gen_random_uuid() take half an hour?"
   expect_claims: [clm_01JG7PGD000000000000000018]
   expect_coverage: covered
-- question: "Как добавить внешний ключ на огромную таблицу без долгой блокировки?"
+- question: "How do I add a foreign key to a huge table without a long lock?"
   expect_claims: [clm_01JG7PGD000000000000000019]
   expect_coverage: covered
-- question: "Как сделать колонку NOT NULL на большой таблице без простоя?"
+- question: "How do I make a column NOT NULL on a big table without downtime?"
   expect_claims: [clm_01JG7PGD000000000000000020]
   expect_coverage: covered
-- question: "CREATE INDEX CONCURRENTLY упал, что делать с недостроенным индексом?"
+- question: "CREATE INDEX CONCURRENTLY failed, what do I do with the unfinished index?"
   expect_claims: [clm_01JG7PGD000000000000000021]
   expect_coverage: covered
-- question: "Миграция с CREATE INDEX CONCURRENTLY падает с ошибкой про transaction block. Почему?"
+- question: "A migration with CREATE INDEX CONCURRENTLY fails with an error about a transaction block. Why?"
   expect_claims: [clm_01JG7PGD000000000000000022]
   expect_coverage: covered
-- question: "TRUNCATE безопасен для параллельных транзакций с точки зрения MVCC?"
+- question: "Is TRUNCATE safe for concurrent transactions in terms of MVCC?"
   expect_claims: [clm_01JG7PGD000000000000000023]
   expect_coverage: covered
-- question: "Что удалит DROP TABLE с CASCADE?"
+- question: "What will DROP TABLE with CASCADE delete?"
   expect_claims: [clm_01JG7PGD000000000000000024]
   expect_coverage: covered
-- question: "Приложение получает deadlock detected, что делает постгрес?"
+- question: "The application gets deadlock detected, what does postgres do?"
   expect_claims: [clm_01JG7PGD000000000000000025]
   expect_coverage: covered
-- question: "Как бороться с сессиями idle in transaction?"
+- question: "How do I deal with idle in transaction sessions?"
   expect_claims: [clm_01JG7PGD000000000000000026]
   expect_coverage: covered
-- question: "Можно выключить fsync, чтобы база быстрее писала?"
+- question: "Can I turn fsync off to make the database write faster?"
   expect_claims: [clm_01JG7PGD000000000000000028]
   expect_coverage: covered
-- question: "Как ограничить, сколько WAL держат слоты репликации?"
+- question: "How do I limit how much WAL replication slots keep?"
   expect_claims: [clm_01JG7PGD000000000000000030]
   expect_coverage: covered
-- question: "Почему долгие отчёты на реплике падают с conflict with recovery?"
+- question: "Why do long reports on the replica fail with conflict with recovery?"
   expect_claims: [clm_01JG7PGD000000000000000031]
   expect_coverage: covered
-- question: "Что делает pg_restore --clean с целевой базой?"
+- question: "What does pg_restore --clean do to the target database?"
   expect_claims: [clm_01JG7PGD000000000000000032]
   expect_coverage: covered
-- question: "Можно сделать бэкап одной базы через pg_basebackup?"
+- question: "Can I back up a single database with pg_basebackup?"
   expect_claims: [clm_01JG7PGD000000000000000035]
   expect_coverage: covered
-- question: "Хватит ли ежедневного pg_dump, чтобы восстановиться на момент перед аварией?"
+- question: "Is a daily pg_dump enough to recover to the moment before a failure?"
   expect_claims: [clm_01JG7PGD000000000000000036]
   expect_coverage: covered
-- question: "pg_upgrade с --link: можно потом вернуться на старый кластер?"
+- question: "pg_upgrade with --link: can I go back to the old cluster later?"
   expect_claims: [clm_01JG7PGD000000000000000037]
   expect_coverage: covered
-- question: "После pg_upgrade запросы стали медленными, что забыли сделать?"
+- question: "Queries became slow after pg_upgrade, what did we forget?"
   expect_claims: [clm_01JG7PGD000000000000000038]
   expect_coverage: covered
-- question: "Как быстро удалить данные старше года из секционированной таблицы?"
+- question: "How do I quickly delete data older than a year from a partitioned table?"
   expect_claims: [clm_01JG7PGD000000000000000039]
   expect_coverage: covered
-- question: "Postmaster убил OOM killer, как этого избежать?"
+- question: "The OOM killer killed the postmaster, how do I avoid that?"
   expect_claims: [clm_01JG7PGD000000000000000040]
   expect_coverage: covered
-- question: "Можно поставить trust в pg_hba.conf для внутренней сети?"
+- question: "Can I use trust in pg_hba.conf for the internal network?"
   expect_claims: [clm_01JG7PGD000000000000000041]
   expect_coverage: covered
-- question: "Приложению нужен SUPERUSER для миграций, выдать?"
+- question: "The application needs SUPERUSER for migrations, should I grant it?"
   expect_claims: [clm_01JG7PGD000000000000000042]
   expect_coverage: covered
-- question: "Транзакции на SERIALIZABLE падают с serialization failure, это баг?"
+- question: "Transactions at SERIALIZABLE fail with serialization failure, is it a bug?"
   expect_claims: [clm_01JG7PGD000000000000000043]
   expect_coverage: covered
-- question: "Я запустил EXPLAIN ANALYZE на DELETE, строки удалились?"
+- question: "I ran EXPLAIN ANALYZE on a DELETE, were the rows deleted?"
   expect_claims: [clm_01JG7PGD000000000000000044]
   expect_coverage: covered
-- question: "Переносит ли логическая репликация изменения схемы?"
+- question: "Does logical replication carry schema changes?"
   expect_claims: [clm_01JG7PGD000000000000000046]
   expect_coverage: covered
-- question: "После переключения на логическую реплику вставки падают с duplicate key. Почему?"
+- question: "After switching to a logical replica inserts fail with duplicate key. Why?"
   expect_claims: [clm_01JG7PGD000000000000000047]
   expect_coverage: covered
-- question: "Как снять LOCK TABLE до конца транзакции?"
+- question: "How do I release LOCK TABLE before the end of the transaction?"
   expect_claims: [clm_01JG7PGD000000000000000048]
   expect_coverage: covered
-- question: "Сколько соединений можно открыть к постгресу, нужен ли pgbouncer?"
+- question: "How many connections can I open to postgres, do I need pgbouncer?"
   expect_claims: [clm_01JG7PGD000000000000000050]
   expect_coverage: covered
-- question: "Как включить логирование медленных запросов?"
+- question: "How do I turn on logging of slow queries?"
   expect_claims: [clm_01JG7PGD000000000000000051]
   expect_coverage: covered
-- question: "Можно включить pg_stat_statements без перезапуска?"
+- question: "Can I enable pg_stat_statements without a restart?"
   expect_claims: [clm_01JG7PGD000000000000000052]
   expect_coverage: covered
-- question: "Почему в bigserial id есть пропуски?"
+- question: "Why does a bigserial id have gaps?"
   expect_claims: [clm_01JG7PGD000000000000000053]
   expect_coverage: covered
-- question: "Сколько свободного места нужно для VACUUM FULL?"
+- question: "How much free space does VACUUM FULL need?"
   expect_claims: [clm_01JG7PGD000000000000000054]
   expect_coverage: covered
-- question: "Поставили work_mem 1GB и сервер ушёл в OOM. Почему?"
+- question: "We set work_mem to 1GB and the server went OOM. Why?"
   expect_claims: [clm_01JG7PGD000000000000000055]
   expect_coverage: covered
-- question: "Какой shared_buffers поставить на выделенном сервере?"
+- question: "What shared_buffers should a dedicated server have?"
   expect_claims: [clm_01JG7PGD000000000000000056]
   expect_coverage: covered
-- question: "Как включить контрольные суммы данных на существующем кластере?"
+- question: "How do I enable data checksums on an existing cluster?"
   expect_claims: [clm_01JG7PGD000000000000000057]
   expect_coverage: covered
-- question: "Как удалить роль, у которой есть объекты в нескольких базах?"
+- question: "How do I drop a role that owns objects in several databases?"
   expect_claims: [clm_01JG7PGD000000000000000058]
   expect_coverage: covered
-- question: "Как настроить автоскейлинг подов в Kubernetes?"
+- question: "How do I set up pod autoscaling in Kubernetes?"
   expect_claims: []
   expect_coverage: uncovered

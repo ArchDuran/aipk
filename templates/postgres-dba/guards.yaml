@@ -1,152 +1,152 @@
-# Правила стража шаблона postgres-dba. Окружений в шаблоне нет: компания и человек уточняют их своими слоями.
-# Каждое правило ссылается на знание с цитатой из документации.
+# Guard rules of the postgres-dba template. The template has no environments: the company and the person refine them in their layers.
+# Every rule points to knowledge with a quote from the documentation.
 - id: g_pg_drop_database
   when: { tool: shell, command: '(?i)\bdrop\s+database\b|\bdropdb\b' }
   decision: deny
-  message: "DROP DATABASE необратим. Нужен свежий проверенный бэкап и решение владельца."
+  message: "DROP DATABASE cannot be undone. You need a fresh verified backup and the owner's decision."
   claims: [clm_01JG7PGD000000000000000005]
   severity: critical
 - id: g_pg_drop_cascade
   when: { tool: shell, command: '(?i)\bdrop\s+(table|schema|view)\b.*\bcascade\b' }
   decision: deny
-  message: "CASCADE удалит и зависимые представления и ключи. Выполните DROP без CASCADE и посмотрите, что мешает."
+  message: "CASCADE also drops dependent views and keys. Run DROP without CASCADE and see what is in the way."
   claims: [clm_01JG7PGD000000000000000024]
   severity: high
 - id: g_pg_truncate
   when: { tool: shell, command: '(?i)\btruncate\s+(table\s+)?["\w.]+\s*(;|''|"|,|\bcascade\b|\brestart\b|$)' }
   decision: ask
-  message: "TRUNCATE мгновенно удаляет все строки, блокирует таблицу и не MVCC-безопасен. Под нагрузкой — DELETE пачками."
+  message: "TRUNCATE removes all rows at once, locks the table and is not MVCC-safe. Under load, DELETE in batches."
   claims: [clm_01JG7PGD000000000000000003, clm_01JG7PGD000000000000000023]
   severity: high
 - id: g_pg_vacuum_full
   when: { tool: shell, command: '(?i)\bvacuum\s+(\([^)]*\bfull\b[^)]*\)|full\b)' }
   decision: ask
-  message: "VACUUM FULL блокирует таблицу и требует места размером с неё. Обычный VACUUM или pg_repack; FULL — в окно работ."
+  message: "VACUUM FULL locks the table and needs free space of its size. Use plain VACUUM or pg_repack; FULL only in a maintenance window."
   claims: [clm_01JG7PGD000000000000000001, clm_01JG7PGD000000000000000054]
   severity: high
 - id: g_pg_create_index_blocking
   when: { tool: shell, command: '(?i)\bcreate\s+(unique\s+)?index\b', unless: '(?i)\bconcurrently\b' }
   decision: warn
-  message: "CREATE INDEX без CONCURRENTLY блокирует запись в таблицу до конца построения. Используйте CREATE INDEX CONCURRENTLY."
+  message: "CREATE INDEX without CONCURRENTLY blocks writes to the table until it is built. Use CREATE INDEX CONCURRENTLY."
   claims: [clm_01JG7PGD000000000000000002]
   severity: high
 - id: g_pg_reindex_blocking
   when: { tool: shell, command: '(?i)\breindex\b', unless: '(?i)\bconcurrently\b' }
   decision: warn
-  message: "REINDEX без CONCURRENTLY блокирует запись. Используйте REINDEX … CONCURRENTLY."
+  message: "REINDEX without CONCURRENTLY blocks writes. Use REINDEX … CONCURRENTLY."
   claims: [clm_01JG7PGD000000000000000008]
   severity: high
 - id: g_pg_drop_index_blocking
   when: { tool: shell, command: '(?i)\bdrop\s+index\b', unless: '(?i)\bconcurrently\b' }
   decision: warn
-  message: "DROP INDEX берёт эксклюзивную блокировку таблицы. Используйте DROP INDEX CONCURRENTLY."
+  message: "DROP INDEX takes an exclusive lock on the table. Use DROP INDEX CONCURRENTLY."
   claims: [clm_01JG7PGD000000000000000009]
   severity: medium
 - id: g_pg_add_column_volatile
   when: { tool: shell, command: '(?i)add\s+column\b.*default\s+(clock_timestamp|random|gen_random_uuid|uuid_generate)' }
   decision: ask
-  message: "Изменчивый DEFAULT перепишет всю таблицу под блокировкой. Добавьте колонку без DEFAULT и заполните пачками."
+  message: "A volatile DEFAULT rewrites the whole table under a lock. Add the column without a DEFAULT and fill it in batches."
   claims: [clm_01JG7PGD000000000000000018]
   severity: high
 - id: g_pg_add_constraint_validating
   when: { tool: shell, command: '(?i)alter\s+table\b.*\badd\s+(constraint\s+\S+\s+)?(foreign\s+key|check)\b', unless: '(?i)\bnot\s+valid\b' }
   decision: warn
-  message: "Проверка ограничения просканирует всю таблицу под блокировкой. Добавьте NOT VALID, затем VALIDATE CONSTRAINT."
+  message: "Checking the constraint scans the whole table under a lock. Add NOT VALID, then VALIDATE CONSTRAINT."
   claims: [clm_01JG7PGD000000000000000019]
   severity: medium
 - id: g_pg_set_not_null
   when: { tool: shell, command: '(?i)alter\s+column\s+\S+\s+set\s+not\s+null' }
   decision: warn
-  message: "SET NOT NULL просканирует таблицу под ACCESS EXCLUSIVE. Сначала CHECK (col IS NOT NULL) NOT VALID и VALIDATE."
+  message: "SET NOT NULL scans the table under ACCESS EXCLUSIVE. First CHECK (col IS NOT NULL) NOT VALID, then VALIDATE."
   claims: [clm_01JG7PGD000000000000000020]
   severity: medium
 - id: g_pg_delete_all
   when: { tool: shell, command: '(?i)\bdelete\s+from\s+[\w."]+\s*(;|''|"|$)' }
   decision: ask
-  message: "DELETE без WHERE удалит все строки. Проверьте условие через SELECT count(*) и выполняйте в транзакции."
+  message: "DELETE without WHERE removes every row. Check the condition with SELECT count(*) and run it in a transaction."
   claims: [clm_01JG7PGD000000000000000017]
   severity: high
 - id: g_pg_fsync_off
   when: { tool: shell, command: '(?i)\bfsync\s*(=|to)\s*''?off' }
   decision: deny
-  message: "Без fsync сбой питания может необратимо испортить базу. Для скорости — synchronous_commit = off в сессии."
+  message: "Without fsync a power failure can corrupt the database beyond repair. For speed use synchronous_commit = off in the session."
   claims: [clm_01JG7PGD000000000000000028]
   severity: critical
 - id: g_pg_sync_commit_off
   when: { tool: shell, command: '(?i)synchronous_commit\s*(=|to)\s*''?off' }
   decision: warn
-  message: "synchronous_commit = off потеряет последние транзакции при падении. Только для данных, которые не жалко."
+  message: "synchronous_commit = off loses the last transactions on a crash. Only for data you can afford to lose."
   claims: [clm_01JG7PGD000000000000000014]
   severity: high
 - id: g_pg_autovacuum_off
   when: { tool: shell, command: '(?i)autovacuum(_enabled)?\s*(=|to)\s*''?(false|off)' }
   decision: ask
-  message: "Без autovacuum таблица придёт к wraparound. Настройте его параметры, а не отключайте."
+  message: "Without autovacuum the table will reach wraparound. Tune its settings instead of turning it off."
   claims: [clm_01JG7PGD000000000000000007]
   severity: critical
 - id: g_pg_resetwal
   when: { tool: shell, command: '\bpg_resetwal\b', unless: '(--dry-run|\s-n\b)' }
   decision: deny
-  message: "pg_resetwal — последнее средство при порче WAL, после него возможна потеря данных. Сначала копия каталога данных и решение владельца."
+  message: "pg_resetwal is the last resort for damaged WAL, and data may be lost after it. First copy the data directory and get the owner's decision."
   claims: [clm_01JG7PGD000000000000000004]
   severity: critical
 - id: g_pg_terminate_backend
   when: { tool: shell, command: '(?i)pg_terminate_backend' }
   decision: warn
-  message: "terminate закрывает сессию с её транзакцией. Сначала pg_cancel_backend."
+  message: "terminate closes the session together with its transaction. Try pg_cancel_backend first."
   claims: [clm_01JG7PGD000000000000000013]
   severity: medium
 - id: g_pg_restore_clean
   when: { tool: shell, command: 'pg_restore\b.*(\s-c\b|--clean)' }
   decision: ask
-  message: "--clean удалит объекты целевой базы перед восстановлением. Проверьте -d; надёжнее — в новую пустую базу."
+  message: "--clean drops the target database's objects before restoring. Check -d; a new empty database is safer."
   claims: [clm_01JG7PGD000000000000000032, clm_01JG7PGD000000000000000033]
   severity: high
 - id: g_pg_upgrade_link
   when: { tool: shell, command: 'pg_upgrade\b.*(\s-k\b|--link)' }
   decision: ask
-  message: "После запуска нового кластера в режиме --link к старому не вернуться. Нужен проверенный бэкап."
+  message: "Once the new cluster has been started in --link mode, there is no way back to the old one. You need a verified backup."
   claims: [clm_01JG7PGD000000000000000037]
   severity: high
 - id: g_pg_drop_slot
   when: { tool: shell, command: '(?i)pg_drop_replication_slot' }
   decision: ask
-  message: "Удалённый слот не вернуть: потребитель (реплика, CDC) потеряет позицию и потребует пересборки. Согласуйте с владельцем потребителя."
+  message: "A dropped slot cannot be brought back: its consumer (replica, CDC) loses its position and has to be rebuilt. Agree it with the consumer's owner."
   claims: [clm_01JG7PGD000000000000000010]
   severity: high
 - id: g_pg_hba_trust
   when: { tool: shell, command: '(?i)\bhost(ssl)?\s+all\s+all\s+\S+\s+trust\b' }
   decision: deny
-  message: "trust для сети пускает кого угодно без пароля. Используйте scram-sha-256."
+  message: "trust on the network lets anyone in without a password. Use scram-sha-256."
   claims: [clm_01JG7PGD000000000000000041]
   severity: critical
 - id: g_pg_superuser
   when: { tool: shell, command: '(?i)\b(create|alter)\s+(role|user)\b.*\bsuperuser\b', unless: '(?i)\bnosuperuser\b' }
   decision: ask
-  message: "SUPERUSER обходит все права. Выдайте роль с нужными GRANT."
+  message: "SUPERUSER bypasses all permissions. Grant a role with just the GRANTs it needs."
   claims: [clm_01JG7PGD000000000000000042]
   severity: high
 - id: g_pg_explain_analyze_dml
   when: { tool: shell, command: '(?i)explain\s+(\([^)]*analyze[^)]*\)|analyze)\s+(insert|update|delete|merge)\b', unless: '(?i)\brollback\b' }
   decision: ask
-  message: "EXPLAIN ANALYZE выполнит изменение по-настоящему. Оберните: BEGIN; EXPLAIN ANALYZE …; ROLLBACK;"
+  message: "EXPLAIN ANALYZE will really make the change. Wrap it: BEGIN; EXPLAIN ANALYZE …; ROLLBACK;"
   claims: [clm_01JG7PGD000000000000000044, clm_01JG7PGD000000000000000045]
   severity: high
 - id: g_pg_checksums_enable
   when: { tool: shell, command: 'pg_checksums\b.*(--enable|\s-e\b)' }
   decision: ask
-  message: "Включение контрольных сумм идёт на остановленном сервере по всем данным. Оцените время простоя."
+  message: "Enabling checksums runs over all the data on a stopped server. Estimate the downtime."
   claims: [clm_01JG7PGD000000000000000057]
   severity: high
 - id: g_pg_lock_table
   when: { tool: shell, command: '(?i)\block\s+(table\s+)?[\w."]+\s+in\s+access\s+exclusive', unless: '(?i)\bnowait\b' }
   decision: warn
-  message: "Ожидающий LOCK встанет в очередь и заблокирует всех после себя. Добавьте NOWAIT или lock_timeout."
+  message: "A waiting LOCK joins the queue and blocks everyone behind it. Add NOWAIT or lock_timeout."
   claims: [clm_01JG7PGD000000000000000048, clm_01JG7PGD000000000000000049]
   severity: medium
 - id: g_pg_drop_owned
   when: { tool: shell, command: '(?i)\bdrop\s+owned\s+by\b' }
   decision: ask
-  message: "DROP OWNED удалит все объекты роли в этой базе. Если нужно сохранить данные — сначала REASSIGN OWNED."
+  message: "DROP OWNED drops every object of the role in this database. If the data must stay, run REASSIGN OWNED first."
   claims: [clm_01JG7PGD000000000000000058]
   severity: high

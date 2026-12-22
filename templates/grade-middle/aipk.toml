@@ -1,11 +1,11 @@
-# Манера и пределы грейда «Middle». Не компетенция: шаблоны компетенций наследуют его (docs/v2/ARCHITECTURE.md §10).
+# Style and limits of the Middle grade. Not a competence: competence templates inherit it (docs/v2/ARCHITECTURE.md §10).
 [twin]
 id            = "grade-middle"
-display_name  = "Грейд: Middle"
+display_name  = "Grade: Middle"
 kind          = "base"
 version       = "1.0.0"
 grade         = "middle"
-languages     = ["ru", "en"]
+languages     = ["en"]
 
 [lifecycle]
 status        = "active"

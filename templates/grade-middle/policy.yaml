@@ -1,5 +1,5 @@
-# Пределы грейда «middle» (VISION §3.6). При сложении слоёв берётся минимум, поэтому компания и человек могут только ужесточить.
-# Уровни: 0 отвечать, 1 предлагать, 2 read-only, 3 с одобрением, 4 запрет.
+# Limits of the middle grade (VISION §3.6). Layers combine by taking the minimum, so the company and the person can only tighten them.
+# Levels: 0 answer, 1 suggest, 2 read-only, 3 with approval, 4 forbidden.
 actions:
   default_level: 2
   rules:

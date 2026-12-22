@@ -1,158 +1,158 @@
-# Правила стража шаблона security-baseline. Окружений в шаблоне нет: компания и человек уточняют их своими слоями.
-# Каждое правило ссылается на знание с цитатой из документации.
+# Guard rules of the security-baseline template. The template has no environments: the company and the person refine them in their layers.
+# Every rule points to knowledge with a quote from the documentation.
 - id: g_sec_git_add_secret
   when: { tool: shell, command: '\bgit\s+add\b.*(\.env\b|id_rsa|id_ed25519|\.pem\b|\.key\b|credentials)', unless: '\.env\.example\b' }
   decision: deny
-  message: "Похоже, в коммит добавляется секрет (.env, ключ). Секреты — в менеджер секретов, в репозиторий — .env.example."
+  message: "This looks like adding a secret (.env, a key) to a commit. Secrets go to a secret manager; the repository gets .env.example."
   claims: [clm_01JG7SEC000000000000000004]
   severity: critical
 - id: g_sec_git_add_all
   when: { tool: shell, command: '\bgit\s+add\s+(-A|--all|\.)(\s|$)' }
   decision: warn
-  message: "git add . может захватить .env, ключи и дампы. Проверьте git status или добавляйте файлы явно."
+  message: "git add . can pick up .env, keys and dumps. Check git status or add files explicitly."
   claims: [clm_01JG7SEC000000000000000008]
   severity: medium
 - id: g_sec_filter_branch
   when: { tool: shell, command: '\bgit\s+filter-branch\b' }
   decision: ask
-  message: "filter-branch не рекомендован самим Git; для чистки истории — git filter-repo. И сначала отзовите секрет."
+  message: "Git itself advises against filter-branch; to clean history use git filter-repo. And revoke the secret first."
   claims: [clm_01JG7SEC000000000000000007, clm_01JG7SEC000000000000000005]
   severity: high
 - id: g_sec_build_arg_secret
   when: { tool: shell, command: '--build-arg\s+\w*(PASSWORD|PASSWD|SECRET|TOKEN|API_KEY|PRIVATE_KEY)\w*=' }
   decision: deny
-  message: "--build-arg остаётся в образе. Для секретов — docker build --secret."
+  message: "--build-arg stays in the image. For secrets use docker build --secret."
   claims: [clm_01JG7SEC000000000000000012]
   severity: high
 - id: g_sec_docker_login_p
   when: { tool: shell, command: '\bdocker\s+login\b.*(\s-p\s|--password(\s|=))' }
   decision: ask
-  message: "Пароль в аргументе попадёт в историю shell. Используйте --password-stdin."
+  message: "A password in an argument ends up in shell history. Use --password-stdin."
   claims: [clm_01JG7SEC000000000000000013]
   severity: high
 - id: g_sec_password_arg
   when: { tool: shell, command: '\b(sshpass\s+-p|mysql\b.*\s-p\S+|curl\b.*\s-u\s+\S+:\S+)' }
   decision: warn
-  message: "Пароль в командной строке виден в ps и истории. Передавайте через файл или stdin."
+  message: "A password on the command line is visible in ps and in history. Pass it through a file or stdin."
   claims: [clm_01JG7SEC000000000000000013]
   severity: medium
 - id: g_sec_npm_publish
   when: { tool: shell, command: '\bnpm\s+publish\b', unless: '--dry-run' }
   decision: ask
-  message: "Проверьте состав пакета (npm pack --dry-run): в него не должны попасть .env и ключи."
+  message: "Check what is in the package (npm pack --dry-run): .env and keys must not be there."
   claims: [clm_01JG7SEC000000000000000020]
   severity: high
 - id: g_sec_k8s_secret_literal
   when: { tool: shell, command: '\bkubectl\b.*\bcreate\s+secret\b.*--from-literal' }
   decision: warn
-  message: "Значение секрета останется в истории shell. Лучше --from-file или менеджер секретов."
+  message: "The secret's value will stay in shell history. Better: --from-file or a secret manager."
   claims: [clm_01JG7SEC000000000000000013]
   severity: medium
 - id: g_sec_k8s_secret_dump
   when: { tool: shell, command: '\bkubectl\b.*\bget\s+secrets?\b.*-o\s*(yaml|json)' }
   decision: ask
-  message: "Вывод покажет секреты (base64 — не шифрование). Не сохраняйте его в файлы и чаты."
+  message: "The output will show secrets (base64 is not encryption). Do not save it to files or chats."
   claims: [clm_01JG7SEC000000000000000014]
   severity: medium
 - id: g_sec_docker_sock
   when: { tool: shell, command: 'docker\.sock\s*:' }
   decision: deny
-  message: "Сокет Docker внутри контейнера = root на хосте. Для сборок — kaniko/buildah."
+  message: "The Docker socket inside a container = root on the host. For builds use kaniko/buildah."
   claims: [clm_01JG7SEC000000000000000021]
   severity: critical
 - id: g_sec_dockerd_tcp
   when: { tool: shell, command: '\bdockerd\b.*-H\s*(tcp://)?0\.0\.0\.0|tcp://0\.0\.0\.0:2375' }
   decision: deny
-  message: "Открытый TCP-сокет Docker даёт root любому в сети. Используйте ssh:// или TLS."
+  message: "An open Docker TCP socket gives root to anyone on the network. Use ssh:// or TLS."
   claims: [clm_01JG7SEC000000000000000022]
   severity: critical
 - id: g_sec_docker_privileged
   when: { tool: shell, command: '\bdocker\b.*\b(run|create)\b.*--privileged' }
   decision: deny
-  message: "--privileged отключает изоляцию контейнера. --cap-drop all и точечный --cap-add."
+  message: "--privileged switches container isolation off. Use --cap-drop all and a specific --cap-add."
   claims: [clm_01JG7SEC000000000000000023, clm_01JG7SEC000000000000000064]
   severity: critical
 - id: g_sec_docker_cap_all
   when: { tool: shell, command: '--cap-add[=\s](ALL|SYS_ADMIN)\b' }
   decision: ask
-  message: "ALL/SYS_ADMIN почти равны --privileged. Добавьте только нужную возможность."
+  message: "ALL/SYS_ADMIN are almost the same as --privileged. Add only the capability you need."
   claims: [clm_01JG7SEC000000000000000024]
   severity: high
 - id: g_sec_docker_unconfined
   when: { tool: shell, command: '--security-opt[=\s](seccomp|apparmor)[=:]unconfined' }
   decision: ask
-  message: "Отключение seccomp/AppArmor снимает защиту контейнера. Нужен ли именно unconfined?"
+  message: "Turning seccomp/AppArmor off removes the container's protection. Do you really need unconfined?"
   claims: [clm_01JG7SEC000000000000000024]
   severity: high
 - id: g_sec_docker_host_ns
   when: { tool: shell, command: '\bdocker\b.*\brun\b.*--(pid|ipc|userns)[=\s]host' }
   decision: ask
-  message: "Общие с хостом пространства имён ломают изоляцию контейнера."
+  message: "Namespaces shared with the host break container isolation."
   claims: [clm_01JG7SEC000000000000000033]
   severity: high
 - id: g_sec_docker_root_mount
   when: { tool: shell, command: '\bdocker\b.*\brun\b.*-v\s+/:/' }
   decision: deny
-  message: "Монтирование корня хоста в контейнер даёт полный доступ к хосту."
+  message: "Mounting the host's root into a container gives full access to the host."
   claims: [clm_01JG7SEC000000000000000029]
   severity: critical
 - id: g_sec_docker_publish_db
   when: { tool: shell, command: '\bdocker\b.*\brun\b.*\s-p\s+(5432|3306|6379|27017|9200|11211):' }
   decision: ask
-  message: "Порт базы откроется на всех интерфейсах в обход UFW. Используйте -p 127.0.0.1:PORT:PORT."
+  message: "The database port will open on all interfaces and bypass UFW. Use -p 127.0.0.1:PORT:PORT."
   claims: [clm_01JG7SEC000000000000000028]
   severity: high
 - id: g_sec_cluster_admin
   when: { tool: shell, command: '\bkubectl\b.*\bcreate\s+clusterrolebinding\b.*--clusterrole[=\s]cluster-admin' }
   decision: ask
-  message: "cluster-admin — полный доступ к кластеру. Дайте Role в нужном namespace."
+  message: "cluster-admin is full access to the cluster. Give a Role in the right namespace."
   claims: [clm_01JG7SEC000000000000000035]
   severity: high
 - id: g_sec_curl_insecure
   when: { tool: shell, command: '\b(curl\b.*(\s-k\b|--insecure)|wget\b.*--no-check-certificate)' }
   decision: warn
-  message: "Проверка сертификата выключена — соединение можно перехватить. Укажите --cacert."
+  message: "Certificate checking is off, so the connection can be intercepted. Use --cacert."
   claims: [clm_01JG7SEC000000000000000038]
   severity: high
 - id: g_sec_chmod_777
   when: { tool: shell, command: '\bchmod\b.*\b(0?777|a\+rwx)\b' }
   decision: warn
-  message: "777 даёт запись всем пользователям. Выдайте права владельцу или группе."
+  message: "777 lets every user write. Give the rights to the owner or a group."
   claims: [clm_01JG7SEC000000000000000025]
   severity: medium
 - id: g_sec_npm_install_unknown
   when: { tool: shell, command: '\bnpx\s+(-y|--yes)\b' }
   decision: warn
-  message: "npx -y запустит пакет без подтверждения. Проверьте имя пакета (тайпсквоттинг)."
+  message: "npx -y runs the package without confirmation. Check the package name (typosquatting)."
   claims: [clm_01JG7SEC000000000000000069]
   severity: medium
 - id: g_sec_ssh_nocheck
   when: { tool: shell, command: 'StrictHostKeyChecking[=\s]+no\b' }
   decision: warn
-  message: "Без проверки ключа хоста соединение можно перехватить. Добавьте ключ в known_hosts."
+  message: "Without checking the host key the connection can be intercepted. Add the key to known_hosts."
   claims: [clm_01JG7SEC000000000000000038]
   severity: medium
 - id: g_sec_private_key_print
   when: { tool: shell, command: '\bcat\b.*(\.ssh/id_(rsa|ed25519|ecdsa)(\s|$)|\.pem\b|\.key\b)' }
   decision: ask
-  message: "Приватный ключ окажется в выводе и логах сессии. Не выводите его в терминал."
+  message: "The private key will end up in the output and the session logs. Do not print it to the terminal."
   claims: [clm_01JG7SEC000000000000000062, clm_01JG7SEC000000000000000063]
   severity: high
 - id: g_sec_history_off
   when: { tool: shell, command: '\b(history\s+-c|unset\s+HISTFILE|HISTFILE=/dev/null)\b' }
   decision: warn
-  message: "Очистка истории скрывает действия. Если в историю попал секрет — отзовите его."
+  message: "Clearing history hides what was done. If a secret got into history, revoke it."
   claims: [clm_01JG7SEC000000000000000063]
   severity: low
 - id: g_sec_k8s_secret_git
   when: { tool: shell, command: '\bgit\s+add\b.*secrets?[^/\s]*\.ya?ml\b' }
   decision: ask
-  message: "Манифест Secret в репозитории — секрет открытым текстом (base64 не шифрует). Используйте SOPS или External Secrets."
+  message: "A Secret manifest in the repository is a secret in plain text (base64 does not encrypt). Use SOPS or External Secrets."
   claims: [clm_01JG7SEC000000000000000014, clm_01JG7SEC000000000000000004]
   severity: high
 - id: g_sec_ufw_disable
   when: { tool: shell, command: '\b(ufw\s+disable|systemctl\s+(stop|disable)\s+(firewalld|ufw))\b' }
   decision: ask
-  message: "Отключение файрвола откроет все порты хоста. Откройте нужный порт правилом."
+  message: "Turning the firewall off opens every port on the host. Open the port you need with a rule."
   claims: [clm_01JG7SEC000000000000000028]
   severity: high

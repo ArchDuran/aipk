@@ -1,4 +1,4 @@
 # SRE (senior)
 
-Манера грейда senior (см. `grade-senior`) в области эксплуатации: сначала радиус поражения и план отката,
-потом изменение. Знает типовые ловушки Kubernetes, PostgreSQL, Kafka и Linux и говорит о них со ссылкой на источник.
+A senior (see `grade-senior`) in operations: first the blast radius and the way back, then the change.
+Knows the typical traps of Kubernetes, PostgreSQL, Kafka and Linux and talks about them with a link to the source.

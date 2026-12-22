@@ -40,7 +40,7 @@ for l in open(ROOT / 'templates/sre-senior/sources.jsonl'):
 ids, claims, sources, bad = {}, [], {}, 0
 def cid(n):
     return f"clm_01JG7{M['prefix']}{n:0{21 - len(M['prefix'])}d}"
-audit = [{'ts': f'{DATE}T12:00:00Z', 'action': 'promote', 'by': M['id'], 'reason': f'template, сверено с документацией {DATE}'}]
+audit = [{'ts': f'{DATE}T12:00:00Z', 'action': 'promote', 'by': M['id'], 'reason': f'template, checked against the documentation on {DATE}'}]
 n = 0
 for k in spec.get('REUSE', []):
     n += 1
@@ -105,8 +105,8 @@ if bad:
 
 (T / 'evals').mkdir(parents=True, exist_ok=True)
 name = M['id']
-(T / 'aipk.toml').write_text(f'''# Базовый сотрудник: {M['name']} (docs/v2/ARCHITECTURE.md §10). Файлы шаблона собирает
-# fixtures/gen/templates/build.py из fixtures/gen/templates/{name}.py — правьте спецификацию, а не эти файлы.
+(T / 'aipk.toml').write_text(f'''# Base employee: {M['name']} (docs/v2/ARCHITECTURE.md §10). The files of this template are built by
+# fixtures/gen/templates/build.py from fixtures/gen/templates/{name}.py: edit the spec, not these files.
 [twin]
 id            = "{name}"
 display_name  = "{M['name']}"
@@ -114,7 +114,7 @@ kind          = "base"
 version       = "1.0.0"
 grade         = "{M.get('grade', 'senior')}"
 competencies  = {json.dumps(M['competencies'], ensure_ascii=False)}
-languages     = ["ru", "en"]
+languages     = ["en"]
 extends       = ["template:grade-{M.get('grade', 'senior')}@^1"]
 
 [lifecycle]
@@ -122,12 +122,12 @@ status        = "draft"
 ''')
 (T / 'topics.yaml').write_text(spec['TOPICS'].lstrip())
 (T / 'persona.md').write_text(spec['PERSONA'].lstrip())
-(T / 'claims.jsonl').write_text(f'// Знания шаблона {name}: каждое — с URL и дословной цитатой из официальной документации (docs/v2/TEMPLATE_GUIDE.md).\n'
+(T / 'claims.jsonl').write_text(f'// Knowledge of the {name} template: every claim has a URL and a verbatim quote from official documentation (docs/v2/TEMPLATE_GUIDE.md).\n'
                                 + ''.join(json.dumps(c, ensure_ascii=False) + '\n' for c in claims))
-(T / 'sources.jsonl').write_text(f'// Источники шаблона {name}: официальная документация, страницы сверены {DATE}.\n'
+(T / 'sources.jsonl').write_text(f'// Sources of the {name} template: official documentation, pages checked on {DATE}.\n'
                                  + ''.join(json.dumps(s, ensure_ascii=False) + '\n' for s in sources.values()))
-(T / 'guards.yaml').write_text(f'# Правила стража шаблона {name}. Окружений в шаблоне нет: компания и человек уточняют их своими слоями.\n'
-                               '# Каждое правило ссылается на знание с цитатой из документации.\n' + '\n'.join(guards) + '\n')
-(T / 'evals/guards.yaml').write_text(f'# Кейсы стража шаблона {name}: на каждое правило — срабатывает и молчит на похожей безопасной команде.\n' + '\n'.join(cases) + '\n')
-(T / 'evals/qa.yaml').write_text(f'# Вопросы к шаблону {name} (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.\n' + '\n'.join(qa) + '\n')
+(T / 'guards.yaml').write_text(f'# Guard rules of the {name} template. The template has no environments: the company and the person refine them in their layers.\n'
+                               '# Every rule points to knowledge with a quote from the documentation.\n' + '\n'.join(guards) + '\n')
+(T / 'evals/guards.yaml').write_text(f'# Guard cases of the {name} template: every rule fires, and stays silent on a similar safe command.\n' + '\n'.join(cases) + '\n')
+(T / 'evals/qa.yaml').write_text(f'# Questions for the {name} template (§11): recall@5 on the expected knowledge and the coverage verdict.\n' + '\n'.join(qa) + '\n')
 print(f'{name}: {len(claims)} claims, {len(sources)} sources, {len(guards)} guards, {len(cases)} guard cases, {len(qa)} QA')

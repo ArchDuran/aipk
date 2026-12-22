@@ -1,158 +1,158 @@
-# Правила стража шаблона linux-network. Окружений в шаблоне нет: компания и человек уточняют их своими слоями.
-# Каждое правило ссылается на знание с цитатой из документации.
+# Guard rules of the linux-network template. The template has no environments: the company and the person refine them in their layers.
+# Every rule points to knowledge with a quote from the documentation.
 - id: g_net_rm_root
   when: { tool: shell, command: '\brm\b.*--no-preserve-root' }
   decision: deny
-  message: "--no-preserve-root снимает защиту от удаления корня. Удаляйте конкретные каталоги."
+  message: "--no-preserve-root removes the protection against deleting the root. Delete specific directories."
   claims: [clm_01JG7NET000000000000000004]
   severity: critical
 - id: g_net_find_delete
   when: { tool: shell, command: '\bfind\b.*\s-delete\b' }
   decision: ask
-  message: "find с -delete удаляет всё, что совпало. Сначала тот же find с -print; -delete — последним."
+  message: "find with -delete removes everything that matched. Run the same find with -print first, and put -delete last."
   claims: [clm_01JG7NET000000000000000006]
   severity: high
 - id: g_net_dd_device
   when: { tool: shell, command: '\bdd\b.*\bof=/dev/(sd|nvme|vd|xvd|hd|mmcblk|dm-|mapper/)' }
   decision: deny
-  message: "dd перезапишет устройство целиком. Проверьте lsblk -f и пишите по /dev/disk/by-id."
+  message: "dd will overwrite the whole device. Check lsblk -f and write to /dev/disk/by-id."
   claims: [clm_01JG7NET000000000000000009]
   severity: critical
 - id: g_net_wipefs
   when: { tool: shell, command: '\bwipefs\b.*(\s-a\b|--all)' }
   decision: deny
-  message: "wipefs сотрёт сигнатуры ФС и разделов. Убедитесь, что это тот диск и он не нужен."
+  message: "wipefs will erase filesystem and partition signatures. Make sure this is the right disk and nobody needs it."
   claims: [clm_01JG7NET000000000000000010]
   severity: high
 - id: g_net_mkfs
   when: { tool: shell, command: '\bmkfs(\.\w+)?\s' }
   decision: deny
-  message: "mkfs создаёт новую ФС и уничтожает данные на устройстве. Проверьте устройство через lsblk -f."
+  message: "mkfs creates a new filesystem and destroys the data on the device. Check the device with lsblk -f."
   claims: [clm_01JG7NET000000000000000010, clm_01JG7NET000000000000000009]
   severity: critical
 - id: g_net_umount_lazy
   when: { tool: shell, command: '\bumount\b.*(\s-l\b|--lazy)' }
   decision: warn
-  message: "umount -l только прячет ФС, процессы продолжают в неё писать. Найдите их: fuser -vm."
+  message: "umount -l only hides the filesystem, processes keep writing to it. Find them: fuser -vm."
   claims: [clm_01JG7NET000000000000000012]
   severity: medium
 - id: g_net_remount_rw
   when: { tool: shell, command: '\bmount\b.*remount,\s*rw|\bmount\b.*\brw,\s*remount' }
   decision: ask
-  message: "ФС, ушедшую в ro из-за ошибок, перед rw нужно проверить (dmesg, SMART, fsck)."
+  message: "A filesystem that went ro because of errors must be checked before rw (dmesg, SMART, fsck)."
   claims: [clm_01JG7NET000000000000000014]
   severity: high
 - id: g_net_swapoff
   when: { tool: shell, command: '\bswapoff\b.*(\s-a\b|--all)' }
   decision: ask
-  message: "swapoff -a поднимет всё из swap в память; если не влезет — OOM. Проверьте free -h."
+  message: "swapoff -a pulls everything from swap into memory; if it does not fit, OOM follows. Check free -h."
   claims: [clm_01JG7NET000000000000000015]
   severity: high
 - id: g_net_reboot_now
   when: { tool: shell, command: '^\s*(sudo\s+)?(reboot|poweroff|halt)\b|\bshutdown\b.*\bnow\b' }
   decision: ask
-  message: "Мгновенная перезагрузка общего сервера. Лучше shutdown -r +5 \"причина\", чтобы все успели."
+  message: "This reboots a shared server at once. Better: shutdown -r +5 \"reason\", so that everyone can finish."
   claims: [clm_01JG7NET000000000000000016]
   severity: high
 - id: g_net_systemctl_isolate
   when: { tool: shell, command: '\bsystemctl\b.*\bisolate\b' }
   decision: deny
-  message: "isolate остановит все юниты, не нужные цели, включая сеть и sshd. Для сервиса — systemctl start."
+  message: "isolate stops every unit the target does not need, the network and sshd included. For a service use systemctl start."
   claims: [clm_01JG7NET000000000000000017]
   severity: critical
 - id: g_net_systemctl_mask
   when: { tool: shell, command: '\bsystemctl\b.*\bmask\b', unless: '\bunmask\b' }
   decision: warn
-  message: "mask запретит запуск юнита совсем, даже как зависимости. Если нужно только не стартовать при загрузке — disable."
+  message: "mask forbids starting the unit at all, even as a dependency. If you only want it not to start at boot, use disable."
   claims: [clm_01JG7NET000000000000000018]
   severity: medium
 - id: g_net_stop_sshd
   when: { tool: shell, command: '\bsystemctl\b.*\b(stop|disable|mask)\b.*\b(sshd?|ssh\.service|sshd\.service)\b' }
   decision: deny
-  message: "Остановка sshd на удалённом сервере отрежет доступ. Для применения конфига — sshd -t и systemctl reload sshd."
+  message: "Stopping sshd on a remote server cuts off access. To apply a config: sshd -t and systemctl reload sshd."
   claims: [clm_01JG7NET000000000000000031]
   severity: critical
 - id: g_net_kill9
   when: { tool: shell, command: '\bkill(all)?\s+(-9|-KILL|-SIGKILL|-s\s+(9|KILL))\b' }
   decision: warn
-  message: "SIGKILL не даст процессу закрыть файлы и снять блокировки. Сначала обычный kill."
+  message: "SIGKILL does not let the process close files and release locks. Try a plain kill first."
   claims: [clm_01JG7NET000000000000000022]
   severity: medium
 - id: g_net_chown_root
   when: { tool: shell, command: '\bchown\b.*\s-R\b.*\s/(\s|$)' }
   decision: deny
-  message: "chown -R на / сменит владельца всей системы. Проверьте путь."
+  message: "chown -R on / changes the owner of the whole system. Check the path."
   claims: [clm_01JG7NET000000000000000023]
   severity: critical
 - id: g_net_route_flush
   when: { tool: shell, command: '\bip\s+(-\S+\s+)*r(oute)?\s+flush\b' }
   decision: deny
-  message: "ip route flush удалит маршруты, включая ваш. Удаляйте конкретный маршрут и держите отложенный откат."
+  message: "ip route flush deletes routes, yours included. Delete a specific route and keep a delayed rollback ready."
   claims: [clm_01JG7NET000000000000000030]
   severity: critical
 - id: g_net_route_del_default
   when: { tool: shell, command: '\bip\s+(-\S+\s+)*r(oute)?\s+(del|delete)\s+default\b' }
   decision: ask
-  message: "Без маршрута по умолчанию удалённый сервер станет недоступен. Сначала добавьте новый, потом удаляйте старый."
+  message: "Without a default route a remote server becomes unreachable. Add the new one first, then delete the old one."
   claims: [clm_01JG7NET000000000000000030]
   severity: critical
 - id: g_net_link_down
   when: { tool: shell, command: '\bip\s+(-\S+\s+)*l(ink)?\s+set\b.*\bdown\b' }
   decision: ask
-  message: "Если сессия идёт через этот интерфейс, доступ пропадёт. Проверьте ip route get <ваш IP>."
+  message: "If your session goes through this interface, you will lose access. Check ip route get <your IP>."
   claims: [clm_01JG7NET000000000000000031]
   severity: critical
 - id: g_net_iptables_flush
   when: { tool: shell, command: '\biptables\b.*(\s-F\b|--flush)' }
   decision: ask
-  message: "После -F при политике DROP сервер станет недоступен. Сохраните iptables-save и поставьте отложенный откат."
+  message: "After -F with a DROP policy the server becomes unreachable. Save iptables-save and schedule a delayed rollback."
   claims: [clm_01JG7NET000000000000000032]
   severity: critical
 - id: g_net_iptables_policy_drop
   when: { tool: shell, command: '\biptables\b.*(\s-P\b|--policy)\s+(INPUT|FORWARD)\s+DROP' }
   decision: ask
-  message: "Политика DROP без правила для ssh отрежет доступ. Сначала разрешите ssh и ESTABLISHED."
+  message: "A DROP policy without a rule for ssh cuts off access. Allow ssh and ESTABLISHED first."
   claims: [clm_01JG7NET000000000000000033]
   severity: critical
 - id: g_net_nft_flush
   when: { tool: shell, command: '\bnft\b.*\bflush\s+ruleset\b' }
   decision: ask
-  message: "flush ruleset удалит все правила файрвола. Сохраните nft list ruleset и держите откат."
+  message: "flush ruleset deletes every firewall rule. Save nft list ruleset and keep a rollback ready."
   claims: [clm_01JG7NET000000000000000032]
   severity: critical
 - id: g_net_netem
   when: { tool: shell, command: '\btc\s+qdisc\s+(add|change|replace)\b.*\bnetem\b' }
   decision: ask
-  message: "netem вносит задержки и потери в реальный трафик интерфейса. Только на тестовой машине и с планом снятия."
+  message: "netem adds delay and loss to the interface's real traffic. Only on a test machine and with a plan to remove it."
   claims: [clm_01JG7NET000000000000000034]
   severity: high
 - id: g_net_ip_forward
   when: { tool: shell, command: 'net\.ipv4\.ip_forward\s*=' }
   decision: warn
-  message: "Смена ip_forward сбрасывает остальные сетевые параметры IPv4. Применяйте её первой."
+  message: "Changing ip_forward resets the other IPv4 network settings. Apply it first."
   claims: [clm_01JG7NET000000000000000035]
   severity: medium
 - id: g_net_tw_reuse
   when: { tool: shell, command: 'tcp_tw_reuse\s*=' }
   decision: warn
-  message: "tcp_tw_reuse меняют по конкретной причине. Сначала ss -s и разбор, откуда TIME_WAIT."
+  message: "Change tcp_tw_reuse only for a specific reason. First ss -s and find out where TIME_WAIT comes from."
   claims: [clm_01JG7NET000000000000000037]
   severity: medium
 - id: g_net_root_login
   when: { tool: shell, command: 'PermitRootLogin\s+yes' }
   decision: deny
-  message: "Вход root по паролю — первая цель перебора. Свой пользователь и sudo; root — только по ключу."
+  message: "Root login by password is the first target of brute force. Use your own user and sudo; root only with a key."
   claims: [clm_01JG7NET000000000000000052]
   severity: high
 - id: g_net_password_auth
   when: { tool: shell, command: 'PasswordAuthentication\s+yes' }
   decision: ask
-  message: "Вход по паролю открыт перебору. Используйте ключи."
+  message: "Password login is open to brute force. Use keys."
   claims: [clm_01JG7NET000000000000000053]
   severity: high
 - id: g_net_ssh_agent_forward
   when: { tool: shell, command: '\bssh\b.*\s-A\b' }
   decision: warn
-  message: "Проброс агента отдаёт ваши ключи root удалённого хоста. Для прыжков — ssh -J."
+  message: "Agent forwarding hands your keys to root on the remote host. To hop between hosts use ssh -J."
   claims: [clm_01JG7NET000000000000000054]
   severity: high

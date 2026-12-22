@@ -1,4 +1,4 @@
-// Источники шаблона security-baseline: официальная документация, страницы сверены 2026-12-11.
+// Sources of the security-baseline template: official documentation, pages checked on 2026-12-11.
 {"id": "src_k8s_secret", "kind": "document", "title": "Kubernetes docs: Secrets", "url": "https://kubernetes.io/docs/concepts/configuration/secret/", "license": "CC-BY-4.0", "quotes": ["Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store (etcd)."], "visibility": "public"}
 {"id": "src_k8s_etcd", "kind": "document", "title": "Kubernetes docs: Operating etcd clusters for Kubernetes", "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/", "license": "CC-BY-4.0", "quotes": ["In order to keep the sensitive Kubernetes data safe, encrypt the snapshot files."], "visibility": "public"}
 {"id": "src_git_clean", "kind": "document", "title": "git-clean", "url": "https://git-scm.com/docs/git-clean", "license": "GPL-2.0-only", "quotes": ["Normally, only files unknown to Git are removed, but if the -x option is specified, ignored files are also removed."], "visibility": "public"}

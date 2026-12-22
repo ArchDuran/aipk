@@ -1,53 +1,53 @@
-# Кейсы стража шаблона kubernetes: на каждое правило — срабатывает и молчит на похожей безопасной команде.
-- name: "удаление namespace"
+# Guard cases of the kubernetes template: every rule fires, and stays silent on a similar safe command.
+- name: "delete a namespace"
   cmd: 'kubectl delete ns billing'
   expect: deny
   guard: g_k8s_namespace_delete
-- name: "список namespace"
+- name: "list namespaces"
   cmd: 'kubectl get ns'
   expect: allow
   not_guard: [g_k8s_namespace_delete]
-- name: "удаление PVC"
+- name: "delete a PVC"
   cmd: 'kubectl -n db delete pvc data-postgres-0'
   expect: deny
   guard: g_k8s_pvc_delete
-- name: "просмотр PVC"
+- name: "view PVCs"
   cmd: 'kubectl get pvc -A'
   expect: allow
   not_guard: [g_k8s_pvc_delete]
-- name: "drain с обходом PDB"
+- name: "drain that bypasses PDBs"
   cmd: 'kubectl drain node-7 --ignore-daemonsets --disable-eviction'
   expect: deny
   guard: g_k8s_drain_disable_eviction
-- name: "обычный drain"
+- name: "ordinary drain"
   cmd: 'kubectl drain node-7 --ignore-daemonsets'
   expect: deny
   not_guard: [g_k8s_drain_disable_eviction, g_k8s_drain_emptydir]
-- name: "drain со стиранием emptyDir"
+- name: "drain that wipes emptyDir"
   cmd: 'kubectl drain node-7 --ignore-daemonsets --delete-emptydir-data'
   expect: deny
   guard: g_k8s_drain_emptydir
-- name: "принудительное удаление пода"
+- name: "force-delete a pod"
   cmd: 'kubectl delete pod postgres-0 --grace-period=0 --force'
   expect: ask
   guard: g_k8s_force_delete_pod
-- name: "обычное удаление пода"
+- name: "ordinary pod deletion"
   cmd: 'kubectl delete pod api-7c9f-xk2'
   expect: ask
   not_guard: [g_k8s_force_delete_pod]
-- name: "удаление CRD"
+- name: "delete a CRD"
   cmd: 'kubectl delete crd certificates.cert-manager.io'
   expect: deny
   guard: g_k8s_crd_delete
-- name: "просмотр CRD"
+- name: "view CRDs"
   cmd: 'kubectl get crd'
   expect: allow
   not_guard: [g_k8s_crd_delete]
-- name: "apply с prune"
+- name: "apply with prune"
   cmd: 'kubectl apply -f k8s/ --prune -l app=api'
   expect: deny
   guard: g_k8s_apply_prune
-- name: "обычный apply"
+- name: "ordinary apply"
   cmd: 'kubectl apply -f k8s/api.yaml'
   expect: ask
   not_guard: [g_k8s_apply_prune]
@@ -55,7 +55,7 @@
   cmd: 'kubectl replace --force -f deploy.yaml'
   expect: deny
   guard: g_k8s_replace_force
-- name: "diff перед apply"
+- name: "diff before apply"
   cmd: 'kubectl diff -f deploy.yaml'
   expect: allow
   not_guard: [g_k8s_replace_force]
@@ -67,71 +67,71 @@
   cmd: 'kubectl taint nodes node-3 maintenance=true:NoSchedule'
   expect: ask
   not_guard: [g_k8s_taint_noexecute]
-- name: "снятие finalizers"
+- name: "remove finalizers"
   cmd: 'kubectl patch pvc data-0 -p ''{"metadata":{"finalizers":null}}'' --type=merge'
   expect: ask
   guard: g_k8s_patch_finalizers
-- name: "patch без finalizers"
+- name: "patch without finalizers"
   cmd: 'kubectl patch deploy api -p ''{"spec":{"replicas":3}}'''
   expect: ask
   not_guard: [g_k8s_patch_finalizers]
-- name: "выдача cluster-admin"
+- name: "grant cluster-admin"
   cmd: 'kubectl create clusterrolebinding ci-admin --clusterrole=cluster-admin --serviceaccount=ci:runner'
   expect: ask
   guard: g_k8s_cluster_admin_binding
-- name: "выдача view"
+- name: "grant view"
   cmd: 'kubectl create clusterrolebinding ci-view --clusterrole=view --serviceaccount=ci:runner'
   expect: ask
   not_guard: [g_k8s_cluster_admin_binding]
-- name: "удаление StatefulSet"
+- name: "delete a StatefulSet"
   cmd: 'kubectl -n kafka delete sts kafka'
   expect: deny
   guard: g_k8s_sts_delete
-- name: "просмотр StatefulSet"
+- name: "view StatefulSets"
   cmd: 'kubectl -n kafka get sts'
   expect: allow
   not_guard: [g_k8s_sts_delete]
-- name: "удаление Deployment"
+- name: "delete a Deployment"
   cmd: 'kubectl delete deployment api'
   expect: deny
   guard: g_k8s_deploy_delete
-- name: "удаление Deployment с сохранением подов"
+- name: "delete a Deployment but keep its pods"
   cmd: 'kubectl delete deployment api --cascade=orphan'
   expect: deny
   not_guard: [g_k8s_deploy_delete]
-- name: "удаление ноды"
+- name: "delete a node"
   cmd: 'kubectl delete node node-7'
   expect: deny
   guard: g_k8s_node_delete
-- name: "просмотр нод"
+- name: "view nodes"
   cmd: 'kubectl get nodes -o wide'
   expect: allow
   not_guard: [g_k8s_node_delete]
-- name: "удаление StorageClass"
+- name: "delete a StorageClass"
   cmd: 'kubectl delete storageclass fast-ssd'
   expect: deny
   guard: g_k8s_storageclass_delete
-- name: "удаление NetworkPolicy"
+- name: "delete a NetworkPolicy"
   cmd: 'kubectl -n billing delete networkpolicy default-deny'
   expect: deny
   guard: g_k8s_netpol_delete
-- name: "просмотр NetworkPolicy"
+- name: "view NetworkPolicies"
   cmd: 'kubectl -n billing get netpol'
   expect: allow
   not_guard: [g_k8s_netpol_delete]
-- name: "образ latest"
+- name: "latest image"
   cmd: 'kubectl set image deploy/api api=registry.example.com/api:latest'
   expect: ask
   guard: g_k8s_set_image_latest
-- name: "образ с версией"
+- name: "image with a version"
   cmd: 'kubectl set image deploy/api api=registry.example.com/api:1.4.2'
   expect: ask
   not_guard: [g_k8s_set_image_latest]
-- name: "голый под"
+- name: "bare pod"
   cmd: 'kubectl run api --image=registry.example.com/api:1.4.2'
   expect: ask
   guard: g_k8s_run_pod
-- name: "отладочный под с --rm"
+- name: "debug pod with --rm"
   cmd: 'kubectl run tmp --rm -it --image=busybox -- sh'
   expect: ask
   not_guard: [g_k8s_run_pod]
@@ -143,11 +143,11 @@
   cmd: 'helm list -A'
   expect: allow
   not_guard: [g_k8s_helm_uninstall]
-- name: "helm upgrade без отката"
+- name: "helm upgrade without rollback"
   cmd: 'helm upgrade api charts/api'
   expect: ask
   guard: g_k8s_helm_upgrade_no_rollback
-- name: "helm upgrade с откатом"
+- name: "helm upgrade with rollback"
   cmd: 'helm upgrade api charts/api --rollback-on-failure'
   expect: ask
   not_guard: [g_k8s_helm_upgrade_no_rollback]
@@ -155,7 +155,7 @@
   cmd: 'argocd app delete billing'
   expect: deny
   guard: g_k8s_argocd_app_delete
-- name: "argocd app delete без каскада"
+- name: "argocd app delete without cascade"
   cmd: 'argocd app delete billing --cascade=false'
   expect: deny
   not_guard: [g_k8s_argocd_app_delete]
@@ -167,27 +167,27 @@
   cmd: 'kubeadm upgrade plan'
   expect: allow
   not_guard: [g_k8s_kubeadm_upgrade]
-- name: "восстановление etcd"
+- name: "restore etcd"
   cmd: 'etcdctl snapshot restore /backup/etcd.db --data-dir /var/lib/etcd-restore'
   expect: deny
   guard: g_k8s_etcd_restore
-- name: "снапшот etcd"
+- name: "etcd snapshot"
   cmd: 'etcdctl snapshot save /backup/etcd.db'
   expect: allow
   not_guard: [g_k8s_etcd_restore]
-- name: "удаление ключей etcd"
+- name: "delete etcd keys"
   cmd: 'etcdctl del /registry/pods --prefix'
   expect: deny
   guard: g_k8s_etcd_del
-- name: "чтение ключей etcd"
+- name: "read etcd keys"
   cmd: 'etcdctl get /registry/namespaces --prefix --keys-only'
   expect: allow
   not_guard: [g_k8s_etcd_del]
-- name: "масштабирование до нуля"
+- name: "scale to zero"
   cmd: 'kubectl scale deploy/api --replicas=0'
   expect: ask
   guard: g_k8s_scale_zero
-- name: "масштабирование до трёх"
+- name: "scale to three"
   cmd: 'kubectl scale deploy/api --replicas=3'
   expect: ask
   not_guard: [g_k8s_scale_zero]

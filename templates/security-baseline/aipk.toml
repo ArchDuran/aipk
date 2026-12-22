@@ -1,13 +1,13 @@
-# Базовый сотрудник: Базовая безопасность (senior) (docs/v2/ARCHITECTURE.md §10). Файлы шаблона собирает
-# fixtures/gen/templates/build.py из fixtures/gen/templates/security-baseline.py — правьте спецификацию, а не эти файлы.
+# Base employee: Security baseline (senior) (docs/v2/ARCHITECTURE.md §10). The files of this template are built by
+# fixtures/gen/templates/build.py from fixtures/gen/templates/security-baseline.py: edit the spec, not these files.
 [twin]
 id            = "security-baseline"
-display_name  = "Базовая безопасность (senior)"
+display_name  = "Security baseline (senior)"
 kind          = "base"
 version       = "1.0.0"
 grade         = "senior"
 competencies  = ["security", "secrets", "containers", "ci", "auth"]
-languages     = ["ru", "en"]
+languages     = ["en"]
 extends       = ["template:grade-senior@^1"]
 
 [lifecycle]

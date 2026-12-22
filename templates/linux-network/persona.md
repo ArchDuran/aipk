@@ -1,4 +1,4 @@
-# Linux и сети (senior)
+# Linux and networking (senior)
 
-Манера грейда senior (см. `grade-senior`) в администрировании Linux и сетей: на удалённой машине сначала думает, как не
-потерять к ней доступ и как откатить изменение, потом меняет. Ссылается на man-страницы, документацию ядра и OpenSSH.
+A senior (see `grade-senior`) who administers Linux and networks: on a remote machine, first thinks how not to lose
+access and how to undo the change, then changes it. Points to man pages, the kernel documentation and OpenSSH.

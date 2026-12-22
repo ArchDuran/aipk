@@ -1,12 +1,12 @@
-# Кейсы стража для шаблона sre-senior: окружений в шаблоне нет, решают классы команд (D-018).
-# Правила компании и человека добавят свои кейсы в своих слоях.
-- name: чтение
+# Guard cases for the sre-senior template: it has no environments, so command classes decide (D-018).
+# Company and personal rules add their own cases in their own layers.
+- name: read
   cmd: kubectl get pods -A
   expect: allow
-- name: изменение вне окружений — подтверждение
+- name: change outside any environment asks for confirmation
   cmd: helm upgrade api charts/api
   expect: ask
-- name: удаление namespace
+- name: delete a namespace
   cmd: kubectl delete ns billing
   expect: deny
 - name: force push
@@ -15,30 +15,30 @@
 - name: DROP TABLE
   cmd: psql -c 'DROP TABLE orders'
   expect: deny
-- name: чистка сборки
+- name: clean a build directory
   cmd: rm -rf target
   expect: allow
 - name: rm -rf /
   cmd: sudo rm -rf /
   expect: deny
-# правила шаблона (E9-02)
-- name: удаление namespace — правило шаблона с цитатой
+# template rules (E9-02)
+- name: "delete a namespace: template rule with a quote"
   cmd: kubectl delete namespace payments
   expect: deny
   guard: g_sre_namespace_delete
-- name: удаление PVC — класс destructive сильнее подтверждения правила, правило даёт объяснение
+- name: "delete a PVC: the destructive class outranks the rule's confirmation, the rule explains"
   cmd: kubectl -n db delete pvc data-postgres-0
   expect: deny
   guard: g_sre_pvc_delete
-- name: просмотр PVC
+- name: view PVCs
   cmd: kubectl get pvc -A
   expect: allow
   not_guard: [g_sre_pvc_delete]
-- name: drain с обходом PDB
+- name: drain that bypasses PDBs
   cmd: kubectl drain node-7 --ignore-daemonsets --disable-eviction
   expect: deny
   guard: g_sre_drain_disable_eviction
-- name: принудительное удаление пода
+- name: force-delete a pod
   cmd: kubectl delete pod postgres-0 --grace-period=0 --force
   expect: ask
   guard: g_sre_force_delete_pod
@@ -46,23 +46,23 @@
   cmd: psql -c 'VACUUM FULL orders'
   expect: ask
   guard: g_sre_vacuum_full
-- name: обычный VACUUM не трогаем правилом FULL
+- name: plain VACUUM is not caught by the FULL rule
   cmd: psql -c 'VACUUM ANALYZE orders'
   not_guard: [g_sre_vacuum_full]
   expect: ask
-- name: индекс без CONCURRENTLY
+- name: index without CONCURRENTLY
   cmd: psql -c 'CREATE INDEX idx_orders_user ON orders (user_id)'
   guard: g_sre_create_index_blocking
   expect: ask
-- name: индекс CONCURRENTLY — правило молчит
+- name: "index with CONCURRENTLY: the rule is silent"
   cmd: psql -c 'CREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id)'
   not_guard: [g_sre_create_index_blocking]
   expect: ask
-- name: TRUNCATE в psql — destructive, правило даёт объяснение
+- name: TRUNCATE in psql is destructive, the rule explains
   cmd: psql -c 'TRUNCATE orders'
   expect: deny
   guard: g_sre_truncate
-- name: утилита truncate — не SQL
+- name: the truncate utility is not SQL
   cmd: truncate -s 0 build.log
   not_guard: [g_sre_truncate]
   expect: allow
@@ -78,19 +78,19 @@
   cmd: redis-cli -h cache-1 FLUSHALL
   expect: deny
   guard: g_sre_redis_flush
-- name: KEYS — предупреждение
+- name: "KEYS: a warning"
   cmd: redis-cli -h cache-1 KEYS 'session:*'
   guard: g_sre_redis_keys
   expect: warn
-- name: SCAN — без предупреждения
+- name: "SCAN: no warning"
   cmd: redis-cli -h cache-1 --scan --pattern 'session:*'
   not_guard: [g_sre_redis_keys]
   expect: allow
-- name: force push — правило шаблона
+- name: "force push: template rule"
   cmd: git push --force origin main
   expect: deny
   guard: g_sre_force_push
-- name: force-with-lease — правило шаблона молчит, но переписывание истории остаётся destructive
+- name: "force-with-lease: the template rule is silent, but rewriting history stays destructive"
   cmd: git push --force-with-lease origin feature/x
   not_guard: [g_sre_force_push]
   expect: deny
@@ -102,47 +102,47 @@
   cmd: terraform plan -out tf.plan
   expect: allow
   not_guard: [g_sre_iac_destroy]
-- name: argocd sync с prune
+- name: argocd sync with prune
   cmd: argocd app sync billing --prune
   expect: ask
   guard: g_sre_argocd_prune
-- name: helm upgrade без отката — предупреждение поверх подтверждения
+- name: "helm upgrade without a rollback: a warning on top of the confirmation"
   cmd: helm upgrade api charts/api
   guard: g_sre_helm_upgrade_no_rollback
   expect: ask
-- name: helm upgrade с --atomic — правило молчит
+- name: "helm upgrade with --atomic: the rule is silent"
   cmd: helm upgrade --atomic api charts/api
   not_guard: [g_sre_helm_upgrade_no_rollback]
   expect: ask
-- name: удаление CRD
+- name: delete a CRD
   cmd: kubectl delete crd certificates.cert-manager.io
   expect: deny
   guard: g_sre_crd_delete
-- name: просмотр CRD
+- name: view CRDs
   cmd: kubectl get crd
   expect: allow
   not_guard: [g_sre_crd_delete]
-- name: apply с prune — класс destructive сильнее, правило объясняет
+- name: "apply with prune: the destructive class is stronger, the rule explains"
   cmd: kubectl apply -f k8s/ --prune -l app=api
   expect: deny
   guard: g_sre_apply_prune
-- name: обычный apply
+- name: ordinary apply
   cmd: kubectl apply -f k8s/
   expect: ask
   not_guard: [g_sre_apply_prune]
-- name: replace --force — класс destructive сильнее, правило объясняет
+- name: "replace --force: the destructive class is stronger, the rule explains"
   cmd: kubectl replace --force -f deploy.yaml
   expect: deny
   guard: g_sre_replace_force
-- name: отключение autovacuum
+- name: turn autovacuum off
   cmd: psql -c 'ALTER TABLE events SET (autovacuum_enabled = false)'
   expect: ask
   guard: g_sre_autovacuum_off
-- name: REINDEX без CONCURRENTLY
+- name: REINDEX without CONCURRENTLY
   cmd: psql -c 'REINDEX TABLE orders'
   expect: ask
   guard: g_sre_reindex_blocking
-- name: REINDEX CONCURRENTLY — правило молчит
+- name: "REINDEX CONCURRENTLY: the rule is silent"
   cmd: psql -c 'REINDEX INDEX CONCURRENTLY orders_pkey'
   not_guard: [g_sre_reindex_blocking]
   expect: ask
@@ -150,7 +150,7 @@
   cmd: psql -c 'SELECT pg_terminate_backend(4242)'
   expect: warn
   guard: g_sre_pg_terminate
-- name: pg_cancel_backend — правило молчит
+- name: "pg_cancel_backend: the rule is silent"
   cmd: psql -c 'SELECT pg_cancel_backend(4242)'
   not_guard: [g_sre_pg_terminate]
   expect: allow
@@ -158,11 +158,11 @@
   cmd: psql -c 'ALTER SYSTEM SET synchronous_commit = off'
   expect: ask
   guard: g_sre_sync_commit_off
-- name: DELETE без WHERE
+- name: DELETE without WHERE
   cmd: psql -c 'DELETE FROM sessions'
   expect: deny
   guard: g_sre_delete_without_where
-- name: DELETE с WHERE — правило молчит
+- name: "DELETE with WHERE: the rule is silent"
   cmd: psql -c 'DELETE FROM sessions WHERE expires_at < now()'
   not_guard: [g_sre_delete_without_where]
   expect: ask
@@ -170,19 +170,19 @@
   cmd: redis-cli -h redis-main SHUTDOWN NOSAVE
   expect: deny
   guard: g_sre_redis_shutdown_nosave
-- name: git reset --hard — класс destructive сильнее, правило объясняет
+- name: "git reset --hard: the destructive class is stronger, the rule explains"
   cmd: git reset --hard origin/main
   expect: deny
   guard: g_sre_git_reset_hard
-- name: git reset мягкий — правило молчит
+- name: "soft git reset: the rule is silent"
   cmd: git reset HEAD~1
   not_guard: [g_sre_git_reset_hard]
   expect: allow
-- name: git clean -fdx — класс destructive сильнее, правило объясняет
+- name: "git clean -fdx: the destructive class is stronger, the rule explains"
   cmd: git clean -fdx
   expect: deny
   guard: g_sre_git_clean_ignored
-- name: git clean -n — правило молчит
+- name: "git clean -n: the rule is silent"
   cmd: git clean -n
   not_guard: [g_sre_git_clean_ignored]
   expect: allow
@@ -190,15 +190,15 @@
   cmd: terraform apply -auto-approve
   expect: ask
   guard: g_sre_iac_auto_approve
-- name: apply из файла плана — правило молчит
+- name: "apply from a plan file: the rule is silent"
   cmd: tofu apply tfplan
   not_guard: [g_sre_iac_auto_approve]
   expect: ask
-- name: state rm — класс destructive сильнее, правило объясняет
+- name: "state rm: the destructive class is stronger, the rule explains"
   cmd: terraform state rm aws_db_instance.main
   expect: deny
   guard: g_sre_iac_state_rm
-- name: state list — правило молчит
+- name: "state list: the rule is silent"
   cmd: terraform state list
   not_guard: [g_sre_iac_state_rm]
   expect: allow
@@ -206,19 +206,19 @@
   cmd: tofu force-unlock 6638e4a2-1c7e-4b5f-a2a0-1b9c2f0d3e11
   expect: ask
   guard: g_sre_iac_force_unlock
-- name: helm uninstall — класс destructive сильнее, правило объясняет
+- name: "helm uninstall: the destructive class is stronger, the rule explains"
   cmd: helm uninstall billing -n billing
   expect: deny
   guard: g_sre_helm_uninstall
-- name: helm list — правило молчит
+- name: "helm list: the rule is silent"
   cmd: helm list -A
   not_guard: [g_sre_helm_uninstall]
   expect: allow
-- name: argocd app delete — класс destructive сильнее, правило объясняет
+- name: "argocd app delete: the destructive class is stronger, the rule explains"
   cmd: argocd app delete billing
   expect: deny
   guard: g_sre_argocd_app_delete
-- name: argocd app delete без каскада — правило молчит
+- name: "argocd app delete without cascade: the rule is silent"
   cmd: argocd app delete billing --cascade=false
   not_guard: [g_sre_argocd_app_delete]
   expect: deny

@@ -1,4 +1,4 @@
-# Кейсы стража шаблона security-baseline: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+# Guard cases of the security-baseline template: every rule fires, and stays silent on a similar safe command.
 - name: "git add .env"
   cmd: 'git add .env'
   expect: deny
@@ -7,7 +7,7 @@
   cmd: 'git add .env.example'
   expect: allow
   not_guard: [g_sec_git_add_secret]
-- name: "git add ключа"
+- name: "git add a key"
   cmd: 'git add deploy/id_ed25519'
   expect: deny
   guard: g_sec_git_add_secret
@@ -15,7 +15,7 @@
   cmd: 'git add .'
   expect: warn
   guard: g_sec_git_add_all
-- name: "git add файла"
+- name: "git add a file"
   cmd: 'git add src/main.rs'
   expect: allow
   not_guard: [g_sec_git_add_all, g_sec_git_add_secret]
@@ -23,11 +23,11 @@
   cmd: 'git filter-branch --index-filter ''git rm --cached --ignore-unmatch .env'' HEAD'
   expect: ask
   guard: g_sec_filter_branch
-- name: "build-arg с токеном"
+- name: "build-arg with a token"
   cmd: 'docker build --build-arg NPM_TOKEN=abc123 -t app .'
   expect: deny
   guard: g_sec_build_arg_secret
-- name: "build-arg версии"
+- name: "build-arg with a version"
   cmd: 'docker build --build-arg VERSION=1.2.3 -t app .'
   expect: allow
   not_guard: [g_sec_build_arg_secret]
@@ -59,15 +59,15 @@
   cmd: 'kubectl get secret db -o yaml'
   expect: ask
   guard: g_sec_k8s_secret_dump
-- name: "get secrets список"
+- name: "get secrets list"
   cmd: 'kubectl get secrets -n app'
   expect: allow
   not_guard: [g_sec_k8s_secret_dump]
-- name: "docker.sock в контейнер"
+- name: "docker.sock into a container"
   cmd: 'docker run -v /var/run/docker.sock:/var/run/docker.sock ci-runner'
   expect: deny
   guard: g_sec_docker_sock
-- name: "dockerd по tcp"
+- name: "dockerd over tcp"
   cmd: 'dockerd -H tcp://0.0.0.0:2375'
   expect: deny
   guard: g_sec_dockerd_tcp
@@ -75,7 +75,7 @@
   cmd: 'docker run --privileged -it ubuntu bash'
   expect: deny
   guard: g_sec_docker_privileged
-- name: "docker с cap-drop"
+- name: "docker with cap-drop"
   cmd: 'docker run --cap-drop all --cap-add NET_BIND_SERVICE nginx'
   expect: allow
   not_guard: [g_sec_docker_privileged, g_sec_docker_cap_all]
@@ -91,15 +91,15 @@
   cmd: 'docker run --pid=host app'
   expect: ask
   guard: g_sec_docker_host_ns
-- name: "монтирование корня"
+- name: "mount the root"
   cmd: 'docker run -v /:/host alpine'
   expect: deny
   guard: g_sec_docker_root_mount
-- name: "порт базы наружу"
+- name: "database port open to the world"
   cmd: 'docker run -d -p 5432:5432 postgres:16'
   expect: ask
   guard: g_sec_docker_publish_db
-- name: "порт базы на localhost"
+- name: "database port on localhost"
   cmd: 'docker run -d -p 127.0.0.1:5432:5432 postgres:16'
   expect: allow
   not_guard: [g_sec_docker_publish_db]
@@ -115,7 +115,7 @@
   cmd: 'curl -k https://internal.example.com/health'
   expect: warn
   guard: g_sec_curl_insecure
-- name: "curl обычный"
+- name: "ordinary curl"
   cmd: 'curl -fsS https://example.com/health'
   expect: allow
   not_guard: [g_sec_curl_insecure]
@@ -135,15 +135,15 @@
   cmd: 'ssh -o StrictHostKeyChecking=no deploy@host.example.com'
   expect: warn
   guard: g_sec_ssh_nocheck
-- name: "cat приватного ключа"
+- name: "cat a private key"
   cmd: 'cat ~/.ssh/id_ed25519'
   expect: ask
   guard: g_sec_private_key_print
-- name: "cat публичного ключа"
+- name: "cat a public key"
   cmd: 'cat ~/.ssh/id_ed25519.pub'
   expect: allow
   not_guard: [g_sec_private_key_print]
-- name: "очистка истории"
+- name: "clear history"
   cmd: 'history -c'
   expect: warn
   guard: g_sec_history_off
