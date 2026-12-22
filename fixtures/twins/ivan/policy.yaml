@@ -1,0 +1,21 @@
+# Политика Acme для двойника Ивана (синтетика)
+groups:
+  platform: ["*@acme.example"]
+  interns:  ["intern.*@acme.example"]
+envs:
+  prod:  { kube_context: ["prod-*"], hostname: ["*.prod.acme.internal"] }
+  stage: { kube_context: ["stage-*"] }
+visibility:
+  default_max: team
+  grants: [{ groups: [platform], max: restricted }]
+actions:
+  default_level: 1
+  rules:
+    - { env: prod,  groups: [interns], max_level: 0 }
+    - { env: prod,  max_level: 2 }
+    - { env: stage, max_level: 3 }
+answers:
+  min_confidence: 0.55
+  on_uncovered: escalate
+  draft_claims: mark
+escalation: ["ivan", "petr", "oncall"]

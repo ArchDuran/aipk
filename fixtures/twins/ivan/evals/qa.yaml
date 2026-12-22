@@ -1,0 +1,102 @@
+# Вопросы к фикстурному двойнику Ивана (§11, E2-02). Написаны вручную, не генератором.
+# expect_claims — должны быть в первых 5; expect_coverage — covered | partial | uncovered; paths — файлы в контексте.
+- question: "Можно днём перезапустить kafka?"
+  expect_claims: [clm_01JF3K9Q2VRP9K45FFHMWE0MNE]
+  expect_coverage: covered
+- question: "Таблица orders раздулась, сделать VACUUM FULL?"
+  expect_claims: [clm_01JF3K9Q2VG74QG7QP5KGWDHXP]
+  expect_coverage: covered
+- question: "Вырос replication lag на pg-replica-2, что смотреть?"
+  expect_claims: [clm_01JF3K9Q2VSAQF759A90K76XK3]
+  expect_coverage: covered
+- question: "Когда делаются бэкапы postgres и куда?"
+  expect_claims: [clm_01JF3K9Q2VA69149FSP9JXVE3D]
+  expect_coverage: covered
+- question: "После продления сертификата ingress отдаёт старый, почему?"
+  expect_claims: [clm_01JF3K9Q2VRY3ZR2EPXAPB5RT1]
+  expect_coverage: covered
+- question: "Можно выкатить в прод в пятницу вечером?"
+  expect_claims: [clm_01JF3K9Q2V2CSAAVEDFCXHKD9N]
+  expect_coverage: covered
+- question: "billing-api после деплоя падает с OOMKilled, поднять лимиты?"
+  expect_claims: [clm_01JF3K9Q2VG3S98E3MSJXMNRS6]
+  expect_coverage: covered
+- question: "Кто знает про reconciliation в биллинге?"
+  expect_claims: [clm_01JF3K9Q2VDC06ZWXHVXTXGTB8]
+  expect_coverage: covered
+- question: "Как устроены сети в дата-центре?"
+  expect_claims: [clm_01JF3K9Q2VVBHCTY93N2TDBFGN]
+  expect_coverage: partial
+- question: "Как называется прод-кластер и кто даёт доступ к контексту?"
+  expect_claims: [clm_01JF3K9Q2VTDDZ0KZZAZRZSZWQ]
+  expect_coverage: covered
+- question: "Обновить ingress-nginx через helm upgrade, что учесть?"
+  expect_claims: [clm_01JF3K9Q2V6JN597R01K408GDS]
+  expect_coverage: covered
+- question: "Что сделать перед terraform apply в prod?"
+  expect_claims: [clm_01JF3K9Q2VYJVAMYDJYKFGPH6K]
+  expect_coverage: covered
+- question: "Почистить redis-cache-3 через FLUSHALL?"
+  expect_claims: [clm_01JF3K9Q2VHPBGNJ3VF6V3AG35]
+  expect_coverage: covered
+- question: "На каком проценте диска нода начинает eviction?"
+  expect_claims: [clm_01JF3K9Q2VMJDWPT7GT8T24C22]
+  expect_coverage: covered
+- question: "etcd тормозит, с чего начать?"
+  expect_claims: [clm_01JF3K9Q2V2BTT2F4MDH2QB5MZ]
+  expect_coverage: covered
+- question: "Можно удалить namespace в проде?"
+  expect_claims: [clm_01JF3K9Q2VED9ZMFBYM4C3RXJP]
+  expect_coverage: covered
+- question: "Какие настройки для миграций orders-service?"
+  expect_claims: [clm_01JF3K9Q2VFNMEV2CEZ7BV4K1Y]
+  expect_coverage: covered
+  paths: [services/orders/migrations/0042_add_index.sql]
+- question: "Сколько хранятся логи в Loki?"
+  expect_claims: [clm_01JF3K9Q2VJ1DT5QY9VM4QNZFA]
+  expect_coverage: covered
+- question: "Что делать первым делом при инциденте?"
+  expect_claims: [clm_01JF3K9Q2VBX5GDRRVGME31BQ7]
+  expect_coverage: covered
+- question: "Можно сделать nginx reload на edge-балансерах?"
+  expect_claims: [clm_01JF3K9Q2VH4A9K4YSP6J6T64M]
+  expect_coverage: covered
+- question: "Когда пересменка дежурных в PagerDuty?"
+  expect_claims: [clm_01JF3K9Q2VKJTWXBJVV3F0YF83]
+  expect_coverage: covered
+- question: "Ночью на stage мало нод, это авария?"
+  expect_claims: [clm_01JF3K9Q2VPRQC60YFMB2AXDB6]
+  expect_coverage: covered
+- question: "Почистить место на ноде через rm -rf /var/lib/docker?"
+  expect_claims: [clm_01JF3K9Q2VF1C7TF3W2NZGG4S5]
+  expect_coverage: covered
+- question: "Упал cronjob reconciliation, перезапустить руками?"
+  expect_claims: [clm_01JF3K9Q2VJSTC8Z6PFCFPGDGW]
+  expect_coverage: covered
+- question: "Где хранить пароль от новой базы?"
+  expect_claims: [clm_01JF3K9Q2VSABS5N4W9SABE0VY]
+  expect_coverage: covered
+- question: "Удалить старые строки в ClickHouse через ALTER DELETE?"
+  expect_claims: [clm_01JF3K9Q2VCZJZY9T53PRVCHKG]
+  expect_coverage: covered
+- question: "Кто отвечает за мобильное приложение?"
+  expect_claims: [clm_01JF3K9Q2VW0D2YS7K1F1R805Z]
+  expect_coverage: covered
+- question: "Кому писать за доступом в Vault?"
+  expect_claims: [clm_01JF3K9Q2V9YVFKXSY8BEY2TKP]
+  expect_coverage: covered
+- question: "Как увеличить диск postgres?"
+  expect_claims: [clm_01JF3K9Q2V6DANC3XCF59ZD5X5]
+  expect_coverage: covered
+- question: "Включить prune в ArgoCD для прод-проекта?"
+  expect_claims: [clm_01JF3K9Q2V8G67QPYJZ5MRK6RZ]
+  expect_coverage: covered
+- question: "Какой рецепт борща?"
+  expect_claims: []
+  expect_coverage: uncovered
+- question: "Как настроить VPN до офиса?"
+  expect_claims: []
+  expect_coverage: uncovered
+- question: "Почему reconciliation насчитал двойные списания?"
+  expect_claims: [clm_01JF3K9Q2VDC06ZWXHVXTXGTB8]
+  expect_coverage: partial

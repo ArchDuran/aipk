@@ -1,0 +1,145 @@
+# Вопросы к шаблону kubernetes (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.
+- question: "Можно удалить старый неймспейс целиком вместе со всем?"
+  expect_claims: [clm_01JG7K8S000000000000000001]
+  expect_coverage: covered
+- question: "Если удалить PVC, диск тоже пропадёт?"
+  expect_claims: [clm_01JG7K8S000000000000000002]
+  expect_coverage: covered
+- question: "Как правильно вывести ноду на обслуживание?"
+  expect_claims: [clm_01JG7K8S000000000000000003]
+  expect_coverage: covered
+- question: "drain упирается в PodDisruptionBudget, можно его обойти флагом?"
+  expect_claims: [clm_01JG7K8S000000000000000004]
+  expect_coverage: covered
+- question: "Под StatefulSet висит в Terminating, можно удалить его с --force?"
+  expect_claims: [clm_01JG7K8S000000000000000007]
+  expect_coverage: covered
+- question: "Нужно ли заводить PodDisruptionBudget для сервиса с тремя репликами?"
+  expect_claims: [clm_01JG7K8S000000000000000008]
+  expect_coverage: covered
+- question: "Секреты в кубере как-то шифруются в etcd по умолчанию?"
+  expect_claims: [clm_01JG7K8S000000000000000009]
+  expect_coverage: covered
+- question: "Хочу удалить CRD оператора, что будет с его ресурсами?"
+  expect_claims: [clm_01JG7K8S000000000000000014]
+  expect_coverage: covered
+- question: "Безопасно ли запускать kubectl apply с --prune на подкаталог?"
+  expect_claims: [clm_01JG7K8S000000000000000015]
+  expect_coverage: covered
+- question: "Поменял ConfigMap, а приложение видит старые переменные окружения. Почему?"
+  expect_claims: [clm_01JG7K8S000000000000000019]
+  expect_coverage: covered
+- question: "Под перезапускается с OOMKilled — это из-за лимита памяти?"
+  expect_claims: [clm_01JG7K8S000000000000000020]
+  expect_coverage: covered
+- question: "Сервис тормозит, но поды не рестартуют. Может это CPU throttling из-за лимитов?"
+  expect_claims: [clm_01JG7K8S000000000000000021]
+  expect_coverage: covered
+- question: "Можно в liveness-пробе проверять доступность базы?"
+  expect_claims: [clm_01JG7K8S000000000000000022]
+  expect_coverage: covered
+- question: "Где хранить снапшоты etcd и надо ли их шифровать?"
+  expect_claims: [clm_01JG7K8S000000000000000023]
+  expect_coverage: covered
+- question: "У Deployment есть HPA, а после kubectl apply число подов падает. Почему?"
+  expect_claims: [clm_01JG7K8S000000000000000028]
+  expect_coverage: covered
+- question: "Если убрать replicas из манифеста при включённом HPA, что произойдёт?"
+  expect_claims: [clm_01JG7K8S000000000000000029]
+  expect_coverage: covered
+- question: "По умолчанию поды в разных неймспейсах могут ходить друг к другу по сети?"
+  expect_claims: [clm_01JG7K8S000000000000000030]
+  expect_coverage: covered
+- question: "Как закрыть входящий трафик в неймспейс по умолчанию?"
+  expect_claims: [clm_01JG7K8S000000000000000031]
+  expect_coverage: covered
+- question: "Чем опасно дать сервисному аккаунту права читать secrets в неймспейсе?"
+  expect_claims: [clm_01JG7K8S000000000000000032]
+  expect_coverage: covered
+- question: "Можно в Role написать resources: [\"*\"], чтобы не перечислять?"
+  expect_claims: [clm_01JG7K8S000000000000000033]
+  expect_coverage: covered
+- question: "CI просит cluster-admin, можно выдать?"
+  expect_claims: [clm_01JG7K8S000000000000000035]
+  expect_coverage: covered
+- question: "Можно добавить пользователя в группу system:masters?"
+  expect_claims: [clm_01JG7K8S000000000000000036]
+  expect_coverage: covered
+- question: "Deployment не создаёт поды, в событиях 403 Forbidden. Что это?"
+  expect_claims: [clm_01JG7K8S000000000000000037]
+  expect_coverage: covered
+- question: "Чем taint NoExecute отличается от NoSchedule для работающих подов?"
+  expect_claims: [clm_01JG7K8S000000000000000038]
+  expect_coverage: covered
+- question: "Какую reclaim policy ставить для тома с базой данных?"
+  expect_claims: [clm_01JG7K8S000000000000000039]
+  expect_coverage: covered
+- question: "Откуда динамический PV берёт reclaimPolicy?"
+  expect_claims: [clm_01JG7K8S000000000000000040]
+  expect_coverage: covered
+- question: "Как сделать копию тома перед миграцией данных в кубере?"
+  expect_claims: [clm_01JG7K8S000000000000000041]
+  expect_coverage: covered
+- question: "Сколько раз Job перезапускает упавший под по умолчанию?"
+  expect_claims: [clm_01JG7K8S000000000000000042]
+  expect_coverage: covered
+- question: "CronJob иногда запускается дважды, это нормально?"
+  expect_claims: [clm_01JG7K8S000000000000000043]
+  expect_coverage: covered
+- question: "CronJob на 3 ночи стартует днём. Почему?"
+  expect_claims: [clm_01JG7K8S000000000000000044]
+  expect_coverage: covered
+- question: "Почему CronJob с concurrencyPolicy Forbid пропускает запуски?"
+  expect_claims: [clm_01JG7K8S000000000000000045]
+  expect_coverage: covered
+- question: "Сколько времени у пода на корректное завершение при удалении?"
+  expect_claims: [clm_01JG7K8S000000000000000046]
+  expect_coverage: covered
+- question: "Если удалить Deployment, поды останутся?"
+  expect_claims: [clm_01JG7K8S000000000000000047]
+  expect_coverage: covered
+- question: "Объект завис в удалении, можно снять finalizers патчем?"
+  expect_claims: [clm_01JG7K8S000000000000000048]
+  expect_coverage: covered
+- question: "Можно обновить кластер сразу с 1.33 на 1.35?"
+  expect_claims: [clm_01JG7K8S000000000000000050]
+  expect_coverage: covered
+- question: "В каком порядке обновлять kubelet и control plane?"
+  expect_claims: [clm_01JG7K8S000000000000000049]
+  expect_coverage: covered
+- question: "Через год после установки kubectl перестал пускать в кластер kubeadm. Что случилось?"
+  expect_claims: [clm_01JG7K8S000000000000000052]
+  expect_coverage: covered
+- question: "Можно деплоить образ без тега?"
+  expect_claims: [clm_01JG7K8S000000000000000053]
+  expect_coverage: covered
+- question: "Можно в проде просто запустить под через kubectl run?"
+  expect_claims: [clm_01JG7K8S000000000000000054]
+  expect_coverage: covered
+- question: "Какие поды выселяются первыми, когда на ноде кончается память?"
+  expect_claims: [clm_01JG7K8S000000000000000055]
+  expect_coverage: covered
+- question: "Поды выселяются из-за нехватки диска на ноде, кто это делает?"
+  expect_claims: [clm_01JG7K8S000000000000000056]
+  expect_coverage: covered
+- question: "После создания PriorityClass с высоким приоритетом другие поды начали пропадать. Почему?"
+  expect_claims: [clm_01JG7K8S000000000000000057]
+  expect_coverage: covered
+- question: "Как правильно удалить StatefulSet, чтобы поды остановились по порядку?"
+  expect_claims: [clm_01JG7K8S000000000000000058]
+  expect_coverage: covered
+- question: "Раскатка StatefulSet застряла на сломанном поде, что делать?"
+  expect_claims: [clm_01JG7K8S000000000000000059]
+  expect_coverage: covered
+- question: "Нужно ли подам токен сервисного аккаунта, если они не ходят в API?"
+  expect_claims: [clm_01JG7K8S000000000000000061]
+  expect_coverage: covered
+- question: "Как отладить distroless-контейнер, в котором нет shell?"
+  expect_claims: [clm_01JG7K8S000000000000000063]
+  expect_coverage: covered
+- question: "Защищает ли PDB от kubectl delete pod?"
+  expect_claims: [clm_01JG7K8S000000000000000064]
+  expect_coverage: covered
+- question: "Как настроить SAML-авторизацию в Jira?"
+  expect_claims: []
+  expect_coverage: uncovered

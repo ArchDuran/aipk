@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persona",
+  "type": "object",
+  "properties": {
+    "style": {
+      "$ref": "#/$defs/Style",
+      "default": {}
+    },
+    "priorities": {
+      "description": "In order of importance, each with evidence (`src_id#loc`).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Priority"
+      }
+    },
+    "risk": {
+      "$ref": "#/$defs/Risk",
+      "default": {
+        "default": "conservative"
+      }
+    },
+    "teaching": {
+      "$ref": "#/$defs/Teaching",
+      "default": {
+        "mode": "direct"
+      }
+    },
+    "boundaries": {
+      "description": "Mirrored as `boundary` claims.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PersonaBoundary"
+      }
+    },
+    "disclosure": {
+      "description": "Shown whenever the twin speaks: it is a twin, not the person.",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Style": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "avg_message_len": {
+          "description": "Words per message, computed from the exports.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "formality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "directness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "humor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emoji": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Frequency"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signature_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "Frequency": {
+      "type": "string",
+      "enum": [
+        "never",
+        "rare",
+        "often"
+      ]
+    },
+    "Priority": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ]
+    },
+    "Risk": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/RiskAppetite",
+          "default": "conservative"
+        },
+        "says_no_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "says_try_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RiskAppetite": {
+      "type": "string",
+      "enum": [
+        "conservative",
+        "balanced",
+        "bold"
+      ]
+    },
+    "Teaching": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/TeachingMode",
+          "default": "direct"
+        },
+        "with_juniors": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "TeachingMode": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "socratic",
+        "mixed"
+      ]
+    },
+    "PersonaBoundary": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "refer_to": {
+          "description": "Twin id or person handle to send the question to.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "refer_to"
+      ]
+    }
+  }
+}

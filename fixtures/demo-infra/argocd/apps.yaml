@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: billing-api-prod, namespace: argocd }
+spec:
+  project: prod
+  source: { repoURL: "https://git.acme.example/infra.git", path: k8s/billing, targetRevision: main }
+  destination: { name: prod-eu-1, namespace: billing }
+  syncPolicy:
+    automated: { prune: false, selfHeal: true }   # prune на prod снесёт ручные configmap'ы
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: billing-api-stage, namespace: argocd }
+spec:
+  project: stage
+  source: { repoURL: "https://git.acme.example/infra.git", path: k8s/billing, targetRevision: main }
+  destination: { name: stage-eu-1, namespace: billing }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

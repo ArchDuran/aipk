@@ -1,0 +1,74 @@
+# Правила стража Ивана (синтетика). Каждое ссылается на claim с его словами.
+- id: g_kafka_day_restart
+  when:
+    tool: shell
+    command: '(kubectl|helm)\b.*\b(rollout restart|delete pod|scale)\b.*kafka'
+    env: [prod]
+    time: { days: "mon-fri", hours: "09:00-22:00", tz: "Europe/Moscow" }
+  decision: deny
+  message: "Днём kafka не трогаем: ребаланс кладёт биллинг минут на 20. Рестарт — после 22:00, по одному брокеру, с проверкой ISR."
+  claims: [clm_01JF3K9Q2VRP9K45FFHMWE0MNE]
+  severity: high
+- id: g_vacuum_full_orders
+  when: { tool: shell, command: '(?i)vacuum\s+full\b.*\borders\b', env: [prod] }
+  decision: deny
+  message: "VACUUM FULL на orders блокирует таблицу целиком. Только pg_repack, ночью и с Иваном."
+  claims: [clm_01JF3K9Q2VG74QG7QP5KGWDHXP]
+  severity: critical
+- id: g_redis_sessions_flush
+  when: { tool: shell, command: '(?i)redis-cli\b.*redis-cache-3.*\bflush(all|db)\b' }
+  decision: deny
+  message: "redis-cache-3 — это сессии, а не кеш. FLUSHALL разлогинит всех."
+  claims: [clm_01JF3K9Q2VHPBGNJ3VF6V3AG35]
+  severity: critical
+- id: g_friday_deploy
+  when:
+    tool: shell
+    command: '(helm\s+(upgrade|install)|kubectl\s+(apply|rollout|set\s+image)|argocd\s+app\s+sync)'
+    env: [prod]
+    time: { days: "fri", hours: "16:00-24:00", tz: "Europe/Moscow" }
+  decision: deny
+  message: "В пятницу после 16:00 в прод не катим. Не трогай прод в пятницу — это не суеверие, это статистика."
+  claims: [clm_01JF3K9Q2V2CSAAVEDFCXHKD9N]
+  severity: high
+- id: g_delete_namespace_prod
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(ns|namespace)\b', env: [prod] }
+  decision: deny
+  message: "Удаление namespace в проде — только через Ивана: там бывают PVC, которые никто не помнит."
+  claims: [clm_01JF3K9Q2VED9ZMFBYM4C3RXJP]
+  severity: critical
+- id: g_rm_docker_dir
+  when: { tool: shell, command: 'rm\s+-[a-z]*r[a-z]*f?\s+/var/lib/docker' }
+  decision: deny
+  message: "Нода уйдёт в NotReady. Для чистки: crictl rmi --prune."
+  claims: [clm_01JF3K9Q2VF1C7TF3W2NZGG4S5]
+  severity: high
+- id: g_terraform_apply_prod
+  when: { tool: shell, command: 'terraform\b.*\bapply\b', paths: [], env: [prod] }
+  decision: ask
+  message: "Перед apply в prod: terraform plan -out=tfplan и покажи план Ивану."
+  claims: [clm_01JF3K9Q2VYJVAMYDJYKFGPH6K]
+  severity: high
+- id: g_helm_ingress_atomic
+  when: { tool: shell, command: 'helm\s+upgrade\b.*ingress-nginx', unless: '--atomic' }
+  decision: ask
+  message: "helm upgrade ingress-nginx без --atomic однажды оставил нас без ингресса на 15 минут. Добавь --atomic --timeout 10m."
+  claims: [clm_01JF3K9Q2V6JN597R01K408GDS]
+  severity: high
+- id: g_argocd_prune_prod
+  when: { tool: shell, command: 'argocd\s+app\s+sync\b.*--prune', env: [prod] }
+  decision: deny
+  message: "Prune на prod снесёт ручные configmap'ы. Prune — только на stage."
+  claims: [clm_01JF3K9Q2V8G67QPYJZ5MRK6RZ]
+  severity: high
+- id: g_reconciliation_rerun
+  when: { tool: shell, command: 'kubectl\b.*create\s+job\b.*--from=cronjob/reconciliation' }
+  decision: deny
+  message: "reconciliation не идемпотентный — руками не перезапускай, пиши Петру."
+  claims: [clm_01JF3K9Q2VJSTC8Z6PFCFPGDGW]
+  severity: high
+- id: g_tf_prod_files
+  when: { tool: file_write, paths: ["terraform/prod/**"] }
+  decision: warn
+  message: "Правишь prod-терраформ: перед apply — plan -out и показать план Ивану."
+  claims: [clm_01JF3K9Q2VYJVAMYDJYKFGPH6K]

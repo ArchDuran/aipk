@@ -3,7 +3,7 @@
 ## Checklist
 
 - [ ] Tests added or updated
-- [ ] Documentation updated (README / USER_GUIDE / SPEC / docs)
+- [ ] Documentation updated (README / docs/user)
 - [ ] Security impact considered (see SECURITY.md)
 - [ ] `.aipk` package format/compatibility considered
 - [ ] `cargo fmt`

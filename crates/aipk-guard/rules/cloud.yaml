@@ -1,0 +1,35 @@
+- tools: [aws]
+  value_flags: [--profile, --region, --output, --query, --endpoint-url, --cli-read-timeout, --cli-connect-timeout, --color]
+  default: mutate
+  overrides:
+    - { args: ["--dryrun", "--dry-run"], class: read, why: "dry run" }
+    - { path: [s3, rm], args: ["--recursive"], class: destructive, why: "recursive delete" }
+    - { path: [s3, sync], args: ["--delete"], class: destructive, why: "sync deletes extra objects" }
+  tree:
+    s3: { _: mutate, ls|presign: read, rb: destructive }
+    configure|sso|login: local
+    help: read
+  verbs:
+    read: ["describe-*", "list-*", "get-*", "head-*", "lookup-*", "search-*", "scan", "query", "batch-get-*", "wait", "help", "estimate-*", "simulate-*", "validate-*", "filter-*", "test-*", "preview-*"]
+    destructive: ["delete-*", "terminate-*", "remove-*", "destroy-*", "purge-*", "deregister-*", "disable-*", "detach-*", "revoke-*", "drop-*", "cancel-*"]
+- tools: [gcloud]
+  value_flags: [--project, --region, --zone, --format, --filter, --account, --configuration, --limit, --sort-by, --impersonate-service-account]
+  default: mutate
+  overrides:
+    - { path: [config, set], args: [], class: local, why: "local config" }
+    - { path: [auth], args: [], class: local, why: "local auth" }
+  tree:
+    config: { _: read, set|unset|configurations: local }
+    help|info|version|topic: read
+  verbs:
+    read: [list, describe, get, get-iam-policy, get-credentials, read, tail, show, print-access-token, print-identity-token, browse, search]
+    destructive: [delete, remove, purge, destroy, reset]
+- tools: [az]
+  value_flags: [--subscription, -g, --resource-group, -n, --name, -o, --output, --query, -l, --location]
+  default: mutate
+  tree:
+    login|logout|account|config|extension|upgrade: { _: local, show|list: read }
+    version|find|help: read
+  verbs:
+    read: [list, show, get, list-*, show-*, get-*, wait, query, exists, check-*]
+    destructive: [delete, purge, remove, delete-*, purge-*]

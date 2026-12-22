@@ -1,0 +1,25 @@
+name: e2e
+# E5-12: real agents (Claude Code, Codex) headless against the demo repository, every night.
+# Secrets: ANTHROPIC_API_KEY, OPENAI_API_KEY. A harness without its key is skipped.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -f tests/e2e/Dockerfile -t aipk-e2e .
+      - name: Claude Code
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: docker run --rm -e ANTHROPIC_API_KEY aipk-e2e --harness claude-code
+      - name: Codex
+        if: ${{ env.OPENAI_API_KEY != '' }}
+        run: docker run --rm -e OPENAI_API_KEY aipk-e2e --harness codex

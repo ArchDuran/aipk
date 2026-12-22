@@ -1,0 +1,16 @@
+# SQL clients: what runs is the SQL, analysed by `sql` (flags, stdin). `-f file` cannot be checked → unknown.
+- tools: [psql]
+  value_flags: [-h, --host, -p, --port, -U, --username, -d, --dbname, -v, --set, -P, --pset, -o, --output, -F, -R, -T]
+  sql: { flags: [-c, --command], file_flags: [-f, --file], stdin: true }
+  overrides:
+    - { args: ["-l", "--list", "--version", "-V", "--help"], class: read, why: "no SQL runs" }
+- tools: [mysql, mariadb]
+  value_flags: [-h, --host, -P, --port, -u, --user, -D, --database, -S, --socket, --defaults-file]
+  sql: { flags: [-e, --execute], file_flags: [--source], stdin: true }
+  overrides:
+    - { args: ["--version", "-V", "--help"], class: read, why: "no SQL runs" }
+- tools: [clickhouse-client, clickhouse]
+  value_flags: [-h, --host, --port, -u, --user, -d, --database, --password, --format, -f]
+  sql: { flags: [-q, --query, -n], file_flags: [--queries-file], stdin: true }
+  overrides:
+    - { args: ["--version", "-V", "--help"], class: read, why: "no SQL runs" }

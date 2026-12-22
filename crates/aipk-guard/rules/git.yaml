@@ -1,0 +1,43 @@
+- tools: [git]
+  value_flags: [-C, -c, --git-dir, --work-tree, --namespace]
+  default: local
+  bare: read
+  overrides:
+    - { path: [push], args: ["--dry-run", "-n"], class: read, why: "dry run" }
+    - { path: [push], args: ["--force", "-f", "--force-with-lease", "--force-with-lease=*", "--force-if-includes", "--delete", "-d", "--mirror", "--prune", "+*", ":*"], class: destructive, why: "rewrites or deletes remote history" }
+    - { path: [reset], args: ["--hard"], class: destructive, why: "loses uncommitted work" }
+    - { path: [clean], args: ["-f", "-fd", "-fdx", "-df", "-xdf", "-fx", "--force"], class: destructive, why: "deletes untracked files" }
+    - { path: [branch], args: ["-d", "-D", "--delete", "-m", "-M", "-c", "-C"], class: local, why: "branch edit" }
+    - { path: [tag], args: ["-d", "--delete", "-a", "-s", "-f"], class: local, why: "tag edit" }
+  tree:
+    status|diff|log|show|blame|shortlog|describe|ls-files|ls-tree|ls-remote|grep|reflog|rev-parse|rev-list|cat-file|whatchanged|range-diff|help|version|count-objects|fsck|check-ignore|name-rev|show-ref|for-each-ref|merge-base|cherry: read
+    branch|tag: read
+    remote: { _: read, add|rename|set-url|remove|rm|prune|set-head: local }
+    config: { _: read, --global|--system: local }
+    stash: { _: local, list|show: read, drop|clear: local }
+    worktree: { _: local, list: read }
+    push: mutate
+    add|commit|checkout|switch|restore|pull|fetch|merge|rebase|cherry-pick|revert|init|clone|mv|rm|reset|clean|am|apply|bisect|submodule|gc|prune|notes|sparse-checkout|lfs|restore: local
+- tools: [gh]
+  value_flags: [-R, --repo, -L, --limit, -q, --jq, -t, --template, -B, --base, -H, --head, -b, --body, --title, -s, --state, -X, --method, -f, --field, -F, --raw-field, -w, --workflow]
+  default: mutate
+  overrides:
+    - { path: [api], args: ["-X", "--method"], class: mutate, why: "non-GET API call" }
+    - { path: [api], args: ["-f", "--field", "-F", "--raw-field", "--input"], class: mutate, why: "API call with a body" }
+  tree:
+    pr: { _: mutate, list|view|diff|checks|status: read, checkout: local }
+    issue: { _: mutate, list|view|status: read }
+    run: { _: mutate, list|view|watch|download: read }
+    workflow: { _: mutate, list|view: read }
+    release: { _: mutate, list|view|download: read, delete: destructive }
+    repo: { _: mutate, view|list: read, clone|fork|set-default: local, delete|archive: destructive }
+    auth|config|alias|extension|completion: local
+    search|browse|status|help|version: read
+    api: read
+    secret|variable: { _: mutate, list: read, delete: destructive }
+- tools: [glab]
+  value_flags: [-R, --repo]
+  default: mutate
+  tree:
+    mr|issue|ci|pipeline: { _: mutate, list|view|diff|status: read, checkout: local }
+    auth|config: local

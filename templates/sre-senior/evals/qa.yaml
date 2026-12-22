@@ -1,0 +1,152 @@
+# Вопросы к шаблону sre-senior (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.
+# Формат: question, expect_claims (id знаний, должны быть в первых 5), expect_coverage (covered | partial | uncovered).
+- question: "Можно ли просто удалить старый namespace со всеми ресурсами?"
+  expect_claims: [clm_01JG7SRE000000000000000001]
+  expect_coverage: covered
+- question: "Что будет с диском, если удалить PVC?"
+  expect_claims: [clm_01JG7SRE000000000000000002]
+  expect_coverage: covered
+- question: "Как правильно вывести ноду в обслуживание?"
+  expect_claims: [clm_01JG7SRE000000000000000003]
+  expect_coverage: covered
+- question: "drain не проходит из-за PodDisruptionBudget, можно добавить --disable-eviction?"
+  expect_claims: [clm_01JG7SRE000000000000000004]
+  expect_coverage: covered
+- question: "Под StatefulSet завис в Terminating, удалить его с --force?"
+  expect_claims: [clm_01JG7SRE000000000000000007]
+  expect_coverage: covered
+- question: "Таблица раздулась, запустить VACUUM FULL?"
+  expect_claims: [clm_01JG7SRE000000000000000011]
+  expect_coverage: covered
+- question: "Как добавить индекс на большую таблицу в проде без простоя?"
+  expect_claims: [clm_01JG7SRE000000000000000012]
+  expect_coverage: covered
+- question: "Нужно быстро почистить redis, FLUSHALL подойдёт?"
+  expect_claims: [clm_01JG7SRE000000000000000017]
+  expect_coverage: covered
+- question: "Можно сделать git push --force в main после rebase?"
+  expect_claims: [clm_01JG7SRE000000000000000020]
+  expect_coverage: covered
+- question: "Как настроить vpn до офиса?"
+  expect_claims: []
+  expect_coverage: uncovered
+- question: "Можно удалить CRD от cert-manager, она вроде не нужна?"
+  expect_claims: [clm_01JG7SRE000000000000000024]
+  expect_coverage: covered
+- question: "Хочу сделать kubectl apply --prune по каталогу, чем это опасно?"
+  expect_claims: [clm_01JG7SRE000000000000000025]
+  expect_coverage: covered
+- question: "Ресурс не обновляется через apply, сделать kubectl replace --force?"
+  expect_claims: [clm_01JG7SRE000000000000000026]
+  expect_coverage: covered
+- question: "После выкатки сервис падает в CrashLoop, что делать в первую очередь?"
+  expect_claims: [clm_01JG7SRE000000000000000027]
+  expect_coverage: covered
+- question: "Чем cordon отличается от drain?"
+  expect_claims: [clm_01JG7SRE000000000000000028, clm_01JG7SRE000000000000000003]
+  expect_coverage: covered
+- question: "Поменял ConfigMap, а приложение видит старое значение в переменной окружения. Почему?"
+  expect_claims: [clm_01JG7SRE000000000000000029]
+  expect_coverage: covered
+- question: "Под постоянно перезапускается с OOMKilled, что это значит?"
+  expect_claims: [clm_01JG7SRE000000000000000030]
+  expect_coverage: covered
+- question: "Сервис тормозит, но поды не рестартуют, может это CPU limit?"
+  expect_claims: [clm_01JG7SRE000000000000000031]
+  expect_coverage: covered
+- question: "Можно ли в liveness probe проверять доступность базы?"
+  expect_claims: [clm_01JG7SRE000000000000000032]
+  expect_coverage: covered
+- question: "Где хранить снапшот etcd?"
+  expect_claims: [clm_01JG7SRE000000000000000033, clm_01JG7SRE000000000000000022]
+  expect_coverage: covered
+- question: "Из трёх нод etcd две умерли насовсем, что делать?"
+  expect_claims: [clm_01JG7SRE000000000000000034, clm_01JG7SRE000000000000000022]
+  expect_coverage: covered
+- question: "Autovacuum мешает нагрузке, можно его выключить на таблице?"
+  expect_claims: [clm_01JG7SRE000000000000000035]
+  expect_coverage: covered
+- question: "Индекс распух, можно сделать REINDEX в проде?"
+  expect_claims: [clm_01JG7SRE000000000000000036]
+  expect_coverage: covered
+- question: "Как удалить ненужный индекс на большой таблице без блокировок?"
+  expect_claims: [clm_01JG7SRE000000000000000037]
+  expect_coverage: covered
+- question: "pg_wal растёт и забивает диск, в чём может быть причина?"
+  expect_claims: [clm_01JG7SRE000000000000000038]
+  expect_coverage: covered
+- question: "Миграция с ALTER TABLE повесила все запросы к таблице, как этого избежать?"
+  expect_claims: [clm_01JG7SRE000000000000000039, clm_01JG7SRE000000000000000016]
+  expect_coverage: covered
+- question: "Поставить statement_timeout в postgresql.conf на всю базу?"
+  expect_claims: [clm_01JG7SRE000000000000000040]
+  expect_coverage: covered
+- question: "Запрос висит и держит блокировку, как его остановить?"
+  expect_claims: [clm_01JG7SRE000000000000000041]
+  expect_coverage: covered
+- question: "Можно выключить synchronous_commit, чтобы ускорить запись?"
+  expect_claims: [clm_01JG7SRE000000000000000042]
+  expect_coverage: covered
+- question: "Нужно ли останавливать запись в базу на время pg_dump?"
+  expect_claims: [clm_01JG7SRE000000000000000043]
+  expect_coverage: covered
+- question: "Почему миграция ждёт, пока идёт ночной pg_dump?"
+  expect_claims: [clm_01JG7SRE000000000000000044]
+  expect_coverage: covered
+- question: "Хочу почистить таблицу сессий через DELETE FROM sessions, нормально?"
+  expect_claims: [clm_01JG7SRE000000000000000045]
+  expect_coverage: covered
+- question: "Как удалить в Redis огромный hash и не положить сервер?"
+  expect_claims: [clm_01JG7SRE000000000000000046]
+  expect_coverage: covered
+- question: "Redis не перезапускается, можно SHUTDOWN NOSAVE?"
+  expect_claims: [clm_01JG7SRE000000000000000047]
+  expect_coverage: covered
+- question: "Redis начал отвечать ошибками OOM на запись, почему?"
+  expect_claims: [clm_01JG7SRE000000000000000048]
+  expect_coverage: covered
+- question: "Хочу сбросить локальные изменения через git reset --hard, есть риски?"
+  expect_claims: [clm_01JG7SRE000000000000000049]
+  expect_coverage: covered
+- question: "Чем опасен git clean -fdx?"
+  expect_claims: [clm_01JG7SRE000000000000000050]
+  expect_coverage: covered
+- question: "Можно в CI запускать terraform apply -auto-approve?"
+  expect_claims: [clm_01JG7SRE000000000000000052]
+  expect_coverage: covered
+- question: "Ресурс мешает в стейте, удалить его через terraform state rm?"
+  expect_claims: [clm_01JG7SRE000000000000000053]
+  expect_coverage: covered
+- question: "Terraform пишет, что state заблокирован, сделать force-unlock?"
+  expect_claims: [clm_01JG7SRE000000000000000054]
+  expect_coverage: covered
+- question: "Как убрать релиз через helm uninstall и ничего не потерять?"
+  expect_claims: [clm_01JG7SRE000000000000000056]
+  expect_coverage: covered
+- question: "Новый релиз Helm сломал сервис, как откатить?"
+  expect_claims: [clm_01JG7SRE000000000000000057]
+  expect_coverage: covered
+- question: "Что будет, если выполнить argocd app delete?"
+  expect_claims: [clm_01JG7SRE000000000000000058]
+  expect_coverage: covered
+- question: "Как писать постмортем, чтобы не искать виноватых?"
+  expect_claims: [clm_01JG7SRE000000000000000059, clm_01JG7SRE000000000000000060]
+  expect_coverage: covered
+- question: "Как безопасно выкатывать изменения в прод: канарейкой?"
+  expect_claims: [clm_01JG7SRE000000000000000061]
+  expect_coverage: covered
+- question: "Как правильно делать ретраи запросов к другому сервису?"
+  expect_claims: [clm_01JG7SRE000000000000000062, clm_01JG7SRE000000000000000063]
+  expect_coverage: covered
+- question: "Сертификат от cert-manager истёк, почему не продлился?"
+  expect_claims: [clm_01JG7SRE000000000000000065]
+  expect_coverage: covered
+- question: "Как устроить отпуск через HR-портал?"
+  expect_claims: []
+  expect_coverage: uncovered
+- question: "Какой ноутбук выбрать для работы?"
+  expect_claims: []
+  expect_coverage: uncovered
+- question: "Сколько стоит лицензия на Grafana Enterprise?"
+  expect_claims: []
+  expect_coverage: uncovered

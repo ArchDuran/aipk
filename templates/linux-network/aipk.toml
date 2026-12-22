@@ -1,0 +1,14 @@
+# Базовый сотрудник: Linux и сети (senior) (docs/v2/ARCHITECTURE.md §10). Файлы шаблона собирает
+# fixtures/gen/templates/build.py из fixtures/gen/templates/linux-network.py — правьте спецификацию, а не эти файлы.
+[twin]
+id            = "linux-network"
+display_name  = "Linux и сети (senior)"
+kind          = "base"
+version       = "1.0.0"
+grade         = "senior"
+competencies  = ["linux", "network", "ssh", "systemd", "storage"]
+languages     = ["ru", "en"]
+extends       = ["template:grade-senior@^1"]
+
+[lifecycle]
+status        = "draft"

@@ -1,0 +1,152 @@
+# Правила стража шаблона kubernetes. Окружений в шаблоне нет: компания и человек уточняют их своими слоями.
+# Каждое правило ссылается на знание с цитатой из документации.
+- id: g_k8s_namespace_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(ns|namespaces?)\b' }
+  decision: deny
+  message: "Удаление namespace удаляет всё внутри, включая PVC и секреты, и не отменяется. Удаляйте ресурсы по одному или получите решение владельца."
+  claims: [clm_01JG7K8S000000000000000001]
+  severity: critical
+- id: g_k8s_pvc_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(pvc|pv|persistentvolumeclaims?|persistentvolumes?)\b' }
+  decision: ask
+  message: "При политике Delete вместе с PVC удалится и диск. Проверьте persistentVolumeReclaimPolicy и снимите VolumeSnapshot."
+  claims: [clm_01JG7K8S000000000000000002, clm_01JG7K8S000000000000000039]
+  severity: high
+- id: g_k8s_drain_disable_eviction
+  when: { tool: shell, command: 'kubectl\b.*\bdrain\b.*--disable-eviction' }
+  decision: deny
+  message: "--disable-eviction обходит PodDisruptionBudget и может выключить все реплики разом. Найдите PDB, который мешает drain."
+  claims: [clm_01JG7K8S000000000000000004]
+  severity: high
+- id: g_k8s_drain_emptydir
+  when: { tool: shell, command: 'kubectl\b.*\bdrain\b.*--delete-(emptydir|local)-data' }
+  decision: ask
+  message: "--delete-emptydir-data сотрёт локальные данные подов на ноде. Убедитесь, что в emptyDir нет ничего нужного."
+  claims: [clm_01JG7K8S000000000000000005]
+  severity: medium
+- id: g_k8s_force_delete_pod
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(pods?|po)\b.*(--force|--grace-period[= ]0\b)' }
+  decision: ask
+  message: "Принудительное удаление пода StatefulSet может запустить второй экземпляр с той же идентичностью. Сначала убедитесь, что нода мертва."
+  claims: [clm_01JG7K8S000000000000000007, clm_01JG7K8S000000000000000060]
+  severity: high
+- id: g_k8s_crd_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(crds?|customresourcedefinitions?)\b' }
+  decision: deny
+  message: "Вместе с CRD удалятся все её объекты во всех namespace. Удаляйте объекты по одному; CRD — когда их не осталось."
+  claims: [clm_01JG7K8S000000000000000014]
+  severity: critical
+- id: g_k8s_apply_prune
+  when: { tool: shell, command: 'kubectl\b.*\bapply\b.*--prune' }
+  decision: ask
+  message: "apply --prune удалит всё ранее применённое, чего нет в этих файлах. Сначала kubectl diff или --dry-run=server."
+  claims: [clm_01JG7K8S000000000000000015]
+  severity: high
+- id: g_k8s_replace_force
+  when: { tool: shell, command: 'kubectl\b.*\breplace\b.*--force' }
+  decision: ask
+  message: "replace --force удаляет и пересоздаёт ресурс: все поды перезапустятся разом. Используйте apply или rollout restart."
+  claims: [clm_01JG7K8S000000000000000016]
+  severity: high
+- id: g_k8s_taint_noexecute
+  when: { tool: shell, command: 'kubectl\b.*\btaint\b.*:NoExecute', unless: ':NoExecute-' }
+  decision: ask
+  message: "NoExecute сразу выселит с ноды все поды без toleration, без учёта PDB. Для обслуживания — cordon и drain."
+  claims: [clm_01JG7K8S000000000000000038]
+  severity: high
+- id: g_k8s_patch_finalizers
+  when: { tool: shell, command: 'kubectl\b.*\b(patch|edit)\b.*finalizers' }
+  decision: ask
+  message: "Снятый finalizer оставит неубранные внешние ресурсы. Найдите контроллер, который держит удаление, и почините его."
+  claims: [clm_01JG7K8S000000000000000048]
+  severity: high
+- id: g_k8s_cluster_admin_binding
+  when: { tool: shell, command: 'kubectl\b.*create\s+clusterrolebinding\b.*--clusterrole[= ]cluster-admin' }
+  decision: ask
+  message: "cluster-admin обходит все ограничения. Выдайте роль с нужными правами."
+  claims: [clm_01JG7K8S000000000000000035, clm_01JG7K8S000000000000000034]
+  severity: high
+- id: g_k8s_sts_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(sts|statefulsets?)\b' }
+  decision: ask
+  message: "Удаление StatefulSet останавливает поды без порядка. Сначала scale --replicas=0, тома останутся."
+  claims: [clm_01JG7K8S000000000000000058, clm_01JG7K8S000000000000000006]
+  severity: high
+- id: g_k8s_deploy_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(deploy|deployments?|rs|replicasets?)\b', unless: '--cascade[= ]orphan' }
+  decision: ask
+  message: "Удаление Deployment каскадно удалит все его поды: сервис останется без реплик."
+  claims: [clm_01JG7K8S000000000000000047]
+  severity: high
+- id: g_k8s_node_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(nodes?|no)\b' }
+  decision: ask
+  message: "Удаление ноды не выводит поды корректно. Сначала kubectl drain, потом удаление."
+  claims: [clm_01JG7K8S000000000000000003]
+  severity: high
+- id: g_k8s_storageclass_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(storageclass(es)?|sc)\b' }
+  decision: ask
+  message: "Новые PVC этого класса перестанут создаваться. Проверьте, кто его использует."
+  claims: [clm_01JG7K8S000000000000000040]
+  severity: medium
+- id: g_k8s_netpol_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(networkpolic(y|ies)|netpol)\b' }
+  decision: ask
+  message: "Без политики поды снова открыты для любого трафика кластера. Убедитесь, что это намеренно."
+  claims: [clm_01JG7K8S000000000000000030]
+  severity: medium
+- id: g_k8s_set_image_latest
+  when: { tool: shell, command: 'kubectl\b.*set\s+image\b.*:latest\b' }
+  decision: warn
+  message: "Тег latest не даёт отката и разные поды получат разный код. Укажите версию или digest."
+  claims: [clm_01JG7K8S000000000000000053]
+  severity: medium
+- id: g_k8s_run_pod
+  when: { tool: shell, command: 'kubectl\s+run\b', unless: '--rm\b' }
+  decision: warn
+  message: "Голый под не переживёт падение ноды. Для сервиса — Deployment, для разовой отладки — kubectl run --rm -it."
+  claims: [clm_01JG7K8S000000000000000054]
+  severity: low
+- id: g_k8s_helm_uninstall
+  when: { tool: shell, command: '\bhelm\b.*\s(uninstall|delete|del|un)\s' }
+  decision: ask
+  message: "helm uninstall удалит ресурсы релиза и его историю. Остановить можно масштабированием; удалять — с --keep-history."
+  claims: [clm_01JG7K8S000000000000000025]
+  severity: high
+- id: g_k8s_helm_upgrade_no_rollback
+  when: { tool: shell, command: '\bhelm\s+upgrade\b', unless: '--atomic|--rollback-on-failure' }
+  decision: warn
+  message: "Без --rollback-on-failure (--atomic) неудачный upgrade оставит релиз сломанным. Добавьте флаг."
+  claims: [clm_01JG7K8S000000000000000011]
+  severity: medium
+- id: g_k8s_argocd_app_delete
+  when: { tool: shell, command: 'argocd\s+app\s+delete\b', unless: '--cascade[= ]false' }
+  decision: ask
+  message: "argocd app delete по умолчанию удаляет и все ресурсы приложения в кластере. Только Application — --cascade=false."
+  claims: [clm_01JG7K8S000000000000000027]
+  severity: high
+- id: g_k8s_kubeadm_upgrade
+  when: { tool: shell, command: 'kubeadm\s+upgrade\s+apply\b' }
+  decision: ask
+  message: "Обновлять только на одну минорную версию, control plane раньше kubelet, ноды — после drain. Снимите снапшот etcd."
+  claims: [clm_01JG7K8S000000000000000050, clm_01JG7K8S000000000000000051, clm_01JG7K8S000000000000000049]
+  severity: high
+- id: g_k8s_etcd_restore
+  when: { tool: shell, command: 'etcdctl\b.*snapshot\s+restore\b' }
+  decision: ask
+  message: "Восстановление etcd откатит всё состояние кластера к моменту снапшота. Это крайняя мера при потере кворума."
+  claims: [clm_01JG7K8S000000000000000024, clm_01JG7K8S000000000000000013]
+  severity: critical
+- id: g_k8s_etcd_del
+  when: { tool: shell, command: 'etcdctl\b.*\bdel\b' }
+  decision: deny
+  message: "Удаление ключей прямо в etcd обходит API и ломает кластер. Удаляйте объекты через kubectl."
+  claims: [clm_01JG7K8S000000000000000013]
+  severity: critical
+- id: g_k8s_scale_zero
+  when: { tool: shell, command: 'kubectl\b.*\bscale\b.*--replicas[= ]0\b' }
+  decision: warn
+  message: "Масштабирование до нуля останавливает сервис целиком и не учитывает PDB. Убедитесь, что трафик снят."
+  claims: [clm_01JG7K8S000000000000000029, clm_01JG7K8S000000000000000064]
+  severity: medium

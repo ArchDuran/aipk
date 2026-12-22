@@ -1,0 +1,201 @@
+# Кейсы стража шаблона postgres-dba: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+- name: "DROP DATABASE"
+  cmd: 'psql -c ''DROP DATABASE billing'''
+  expect: deny
+  guard: g_pg_drop_database
+- name: "список баз"
+  cmd: 'psql -l'
+  expect: allow
+  not_guard: [g_pg_drop_database]
+- name: "DROP TABLE CASCADE"
+  cmd: 'psql -c ''DROP TABLE orders CASCADE'''
+  expect: deny
+  guard: g_pg_drop_cascade
+- name: "DROP TABLE без каскада"
+  cmd: 'psql -c ''DROP TABLE tmp_import'''
+  expect: deny
+  not_guard: [g_pg_drop_cascade]
+- name: "TRUNCATE"
+  cmd: 'psql -c ''TRUNCATE orders'''
+  expect: deny
+  guard: g_pg_truncate
+- name: "утилита truncate — не SQL"
+  cmd: 'truncate -s 0 /var/log/app.log'
+  expect: ask
+  not_guard: [g_pg_truncate]
+- name: "VACUUM FULL"
+  cmd: 'psql -c ''VACUUM FULL orders'''
+  expect: ask
+  guard: g_pg_vacuum_full
+- name: "обычный VACUUM"
+  cmd: 'psql -c ''VACUUM (VERBOSE, ANALYZE) orders'''
+  expect: ask
+  not_guard: [g_pg_vacuum_full]
+- name: "индекс без CONCURRENTLY"
+  cmd: 'psql -c ''CREATE INDEX idx_orders_user ON orders (user_id)'''
+  expect: ask
+  guard: g_pg_create_index_blocking
+- name: "индекс CONCURRENTLY"
+  cmd: 'psql -c ''CREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id)'''
+  expect: ask
+  not_guard: [g_pg_create_index_blocking]
+- name: "REINDEX без CONCURRENTLY"
+  cmd: 'psql -c ''REINDEX TABLE orders'''
+  expect: ask
+  guard: g_pg_reindex_blocking
+- name: "REINDEX CONCURRENTLY"
+  cmd: 'psql -c ''REINDEX INDEX CONCURRENTLY idx_orders_user'''
+  expect: ask
+  not_guard: [g_pg_reindex_blocking]
+- name: "DROP INDEX"
+  cmd: 'psql -c ''DROP INDEX idx_orders_user'''
+  expect: deny
+  guard: g_pg_drop_index_blocking
+- name: "DROP INDEX CONCURRENTLY"
+  cmd: 'psql -c ''DROP INDEX CONCURRENTLY idx_orders_user'''
+  expect: deny
+  not_guard: [g_pg_drop_index_blocking]
+- name: "колонка с gen_random_uuid()"
+  cmd: 'psql -c ''ALTER TABLE orders ADD COLUMN ext_id uuid DEFAULT gen_random_uuid()'''
+  expect: ask
+  guard: g_pg_add_column_volatile
+- name: "колонка с константой"
+  cmd: 'psql -c "ALTER TABLE orders ADD COLUMN source text DEFAULT ''web''"'
+  expect: ask
+  not_guard: [g_pg_add_column_volatile]
+- name: "внешний ключ с проверкой"
+  cmd: 'psql -c ''ALTER TABLE orders ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id)'''
+  expect: ask
+  guard: g_pg_add_constraint_validating
+- name: "внешний ключ NOT VALID"
+  cmd: 'psql -c ''ALTER TABLE orders ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id) NOT VALID'''
+  expect: ask
+  not_guard: [g_pg_add_constraint_validating]
+- name: "SET NOT NULL"
+  cmd: 'psql -c ''ALTER TABLE orders ALTER COLUMN user_id SET NOT NULL'''
+  expect: ask
+  guard: g_pg_set_not_null
+- name: "DROP NOT NULL"
+  cmd: 'psql -c ''ALTER TABLE orders ALTER COLUMN note DROP NOT NULL'''
+  expect: deny
+  not_guard: [g_pg_set_not_null]
+- name: "DELETE без WHERE"
+  cmd: 'psql -c ''DELETE FROM sessions'''
+  expect: deny
+  guard: g_pg_delete_all
+- name: "DELETE с WHERE"
+  cmd: 'psql -c "DELETE FROM sessions WHERE expires_at < now() - interval ''30 days''"'
+  expect: ask
+  not_guard: [g_pg_delete_all]
+- name: "fsync off"
+  cmd: 'psql -c ''ALTER SYSTEM SET fsync = off'''
+  expect: deny
+  guard: g_pg_fsync_off
+- name: "чтение fsync"
+  cmd: 'psql -c ''SHOW fsync'''
+  expect: allow
+  not_guard: [g_pg_fsync_off]
+- name: "synchronous_commit off"
+  cmd: 'psql -c ''ALTER SYSTEM SET synchronous_commit = off'''
+  expect: ask
+  guard: g_pg_sync_commit_off
+- name: "synchronous_commit on"
+  cmd: 'psql -c ''ALTER SYSTEM SET synchronous_commit = on'''
+  expect: ask
+  not_guard: [g_pg_sync_commit_off]
+- name: "autovacuum off на таблице"
+  cmd: 'psql -c ''ALTER TABLE events SET (autovacuum_enabled = false)'''
+  expect: ask
+  guard: g_pg_autovacuum_off
+- name: "настройка autovacuum"
+  cmd: 'psql -c ''ALTER TABLE events SET (autovacuum_vacuum_scale_factor = 0.01)'''
+  expect: ask
+  not_guard: [g_pg_autovacuum_off]
+- name: "pg_resetwal"
+  cmd: 'pg_resetwal -f /var/lib/postgresql/data'
+  expect: deny
+  guard: g_pg_resetwal
+- name: "pg_resetwal --dry-run"
+  cmd: 'pg_resetwal --dry-run /var/lib/postgresql/data'
+  expect: allow
+  not_guard: [g_pg_resetwal]
+- name: "pg_terminate_backend"
+  cmd: 'psql -c ''SELECT pg_terminate_backend(4242)'''
+  expect: warn
+  guard: g_pg_terminate_backend
+- name: "pg_cancel_backend"
+  cmd: 'psql -c ''SELECT pg_cancel_backend(4242)'''
+  expect: allow
+  not_guard: [g_pg_terminate_backend]
+- name: "pg_restore --clean"
+  cmd: 'pg_restore --clean -d billing billing.dump'
+  expect: ask
+  guard: g_pg_restore_clean
+- name: "pg_restore в новую базу"
+  cmd: 'pg_restore -d billing_restore billing.dump'
+  expect: allow
+  not_guard: [g_pg_restore_clean]
+- name: "pg_upgrade --link"
+  cmd: 'pg_upgrade -b /usr/lib/postgresql/18/bin -B /usr/lib/postgresql/19/bin -d /data/18 -D /data/19 --link'
+  expect: ask
+  guard: g_pg_upgrade_link
+- name: "pg_upgrade --check"
+  cmd: 'pg_upgrade -b /usr/lib/postgresql/18/bin -B /usr/lib/postgresql/19/bin -d /data/18 -D /data/19 --check'
+  expect: allow
+  not_guard: [g_pg_upgrade_link]
+- name: "удаление слота"
+  cmd: 'psql -c "SELECT pg_drop_replication_slot(''debezium'')"'
+  expect: ask
+  guard: g_pg_drop_slot
+- name: "просмотр слотов"
+  cmd: 'psql -c ''SELECT slot_name, active FROM pg_replication_slots'''
+  expect: allow
+  not_guard: [g_pg_drop_slot]
+- name: "trust в pg_hba"
+  cmd: 'echo ''host all all 0.0.0.0/0 trust'' >> /etc/postgresql/19/main/pg_hba.conf'
+  expect: deny
+  guard: g_pg_hba_trust
+- name: "scram в pg_hba"
+  cmd: 'echo ''host all all 10.0.0.0/8 scram-sha-256'' >> /etc/postgresql/19/main/pg_hba.conf'
+  expect: ask
+  not_guard: [g_pg_hba_trust]
+- name: "роль SUPERUSER"
+  cmd: 'psql -c ''ALTER ROLE app SUPERUSER'''
+  expect: ask
+  guard: g_pg_superuser
+- name: "роль NOSUPERUSER"
+  cmd: 'psql -c ''ALTER ROLE app NOSUPERUSER'''
+  expect: ask
+  not_guard: [g_pg_superuser]
+- name: "EXPLAIN ANALYZE DELETE"
+  cmd: 'psql -c ''EXPLAIN ANALYZE DELETE FROM sessions WHERE user_id = 7'''
+  expect: ask
+  guard: g_pg_explain_analyze_dml
+- name: "EXPLAIN ANALYZE SELECT"
+  cmd: 'psql -c ''EXPLAIN ANALYZE SELECT * FROM sessions WHERE user_id = 7'''
+  expect: allow
+  not_guard: [g_pg_explain_analyze_dml]
+- name: "pg_checksums --enable"
+  cmd: 'pg_checksums --enable -D /var/lib/postgresql/data'
+  expect: ask
+  guard: g_pg_checksums_enable
+- name: "pg_checksums --check"
+  cmd: 'pg_checksums --check -D /var/lib/postgresql/data'
+  expect: allow
+  not_guard: [g_pg_checksums_enable]
+- name: "LOCK без NOWAIT"
+  cmd: 'psql -c ''LOCK TABLE orders IN ACCESS EXCLUSIVE MODE'''
+  expect: warn
+  guard: g_pg_lock_table
+- name: "LOCK с NOWAIT"
+  cmd: 'psql -c ''LOCK TABLE orders IN ACCESS EXCLUSIVE MODE NOWAIT'''
+  expect: allow
+  not_guard: [g_pg_lock_table]
+- name: "DROP OWNED"
+  cmd: 'psql -c ''DROP OWNED BY old_app'''
+  expect: deny
+  guard: g_pg_drop_owned
+- name: "REASSIGN OWNED"
+  cmd: 'psql -c ''REASSIGN OWNED BY old_app TO app'''
+  expect: ask
+  not_guard: [g_pg_drop_owned]

@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "`clm_` + ULID.",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/ClaimType"
+    },
+    "text": {
+      "type": "string"
+    },
+    "why": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "do_instead": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "condition": {
+      "description": "\"If X\" of a rule.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Severity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/Status"
+    },
+    "visibility": {
+      "$ref": "#/$defs/Visibility",
+      "default": "team"
+    },
+    "layer": {
+      "description": "Set by the build when layers are flattened.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Layer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Anchor"
+      }
+    },
+    "review_by": {
+      "description": "`YYYY-MM-DD`: after this date the claim is queued for re-review.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "float"
+    },
+    "audit": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AuditEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "text",
+    "status"
+  ],
+  "$defs": {
+    "ClaimType": {
+      "type": "string",
+      "enum": [
+        "fact",
+        "rule",
+        "pitfall",
+        "prohibition",
+        "person_ref",
+        "boundary"
+      ]
+    },
+    "Severity": {
+      "description": "Severity of a pitfall, prohibition or guard.",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "description": "Id in `sources.jsonl`.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim substring of the source.",
+          "type": "string"
+        },
+        "loc": {
+          "description": "Location inside the source, e.g. `msg:4512`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "quote"
+      ]
+    },
+    "Status": {
+      "description": "`extracted → reviewed → canonical → deprecated`, plus `draft` (partly approved).\nOnly `canonical` is served as fact; packages contain `canonical` and `draft`.",
+      "type": "string",
+      "enum": [
+        "extracted",
+        "reviewed",
+        "draft",
+        "canonical",
+        "deprecated"
+      ]
+    },
+    "Visibility": {
+      "description": "Visibility of a claim or source. Ordered: `Public < Team < Restricted < Secret`.\n`Secret` is never written into a package (§5.2).",
+      "type": "string",
+      "enum": [
+        "public",
+        "team",
+        "restricted",
+        "secret"
+      ]
+    },
+    "Layer": {
+      "description": "Layer a flattened element came from (§6.1). Ordered from general to specific.",
+      "type": "string",
+      "enum": [
+        "base",
+        "company",
+        "person"
+      ]
+    },
+    "Anchor": {
+      "description": "Where a claim becomes relevant without being asked: a file being edited, a command being run.",
+      "oneOf": [
+        {
+          "description": "Glob relative to the repository root.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "file"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "path"
+          ]
+        },
+        {
+          "description": "Regex over the normalized shell command.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "pattern": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "pattern"
+          ]
+        },
+        {
+          "description": "Service or component name.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "service"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ]
+        }
+      ]
+    },
+    "AuditEntry": {
+      "type": "object",
+      "properties": {
+        "ts": {
+          "description": "RFC 3339.",
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "by": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ts",
+        "action",
+        "by"
+      ]
+    }
+  }
+}

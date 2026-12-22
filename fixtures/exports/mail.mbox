@@ -1,0 +1,3214 @@
+From elena.sokolova@acme.example Thu Jan 11 06:43:21 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Thu, 11 Jan 2024 09:43:21 +0300
+Message-ID: <fixture-0119@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У billing-api алерт по latency, смотрю.
+Мерджу?.
+Созвон в 16:00?.
+Аппрув дал.
+Pr глянь, пожалуйста: !3398.
+Ок.
+
+From oleg.nikitin@acme.example Fri Jan 12 09:02:48 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 12 Jan 2024 12:02:48 +0300
+Message-ID: <fixture-0025@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Ретро в четверг переносится.
+
+From ivan.petrov@acme.example Mon Jan 15 06:19:31 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: План работ на квартал
+Date: Mon, 15 Jan 2024 09:19:31 +0300
+Message-ID: <fixture-0102@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Обновил дашборд billing-api.
+В auth подняли версию до 1.37.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Mon Jan 15 14:13:35 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Обновление кластера
+Date: Mon, 15 Jan 2024 17:13:35 +0300
+Message-ID: <fixture-0152@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Щас гляну.
+У notifications алерт по latency, смотрю.
+Созвон в 12:00?.
+Посмотрю.
+
+From dmitry.orlov@acme.example Tue Jan 16 10:30:55 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Tue, 16 Jan 2024 13:30:55 +0300
+Message-ID: <fixture-0112@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Ночью был флап у gateway, разобрался.
++.
+Принял.
+Кто сегодня дежурит?.
+Посмотрю.
+
+From elena.sokolova@acme.example Thu Jan 18 08:11:25 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Thu, 18 Jan 2024 11:11:25 +0300
+Message-ID: <fixture-0191@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Принял.
+
+From elena.sokolova@acme.example Mon Jan 22 06:23:42 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 22 Jan 2024 09:23:42 +0300
+Message-ID: <fixture-0159@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил checkout на stage.
+В auth подняли версию до 1.27.
+Заведи тикет ops-4733.
+
+From oleg.nikitin@acme.example Mon Jan 22 16:39:25 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Mon, 22 Jan 2024 19:39:25 +0300
+Message-ID: <fixture-0031@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Gateway на stage зелёный.
+Алерт по reports ушёл сам.
+
+From oleg.nikitin@acme.example Wed Jan 24 12:12:56 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 24 Jan 2024 15:12:56 +0300
+Message-ID: <fixture-0079@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Закрыл ops-4130.
+Закрыл ops-2809.
+В gateway подняли версию до 1.14.
+В notifications подняли версию до 1.21.
+
+From oleg.nikitin@acme.example Wed Jan 24 14:04:38 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: План работ на квартал
+Date: Wed, 24 Jan 2024 17:04:38 +0300
+Message-ID: <fixture-0048@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Да, видел.
++.
+Да, видел.
+Задеплоил reports на stage.
+
+From ivan.petrov@acme.example Thu Jan 25 06:08:00 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Thu, 25 Jan 2024 09:08:00 +0300
+Message-ID: <fixture-0087@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-3341.
+Супер.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Mon Jan 29 06:36:33 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Mon, 29 Jan 2024 09:36:33 +0300
+Message-ID: <fixture-0053@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз search в 14:00.
+Кто сегодня дежурит?.
+
+From petr.smirnov@acme.example Tue Jan 30 11:43:00 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Tue, 30 Jan 2024 14:43:00 +0300
+Message-ID: <fixture-0184@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+Ок.
+Добавил алерт на 5xx у gateway.
+Откатил orders-service, разбираюсь.
+
+From petr.smirnov@acme.example Wed Jan 31 06:20:52 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 31 Jan 2024 09:20:52 +0300
+Message-ID: <fixture-0065@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Кто сегодня дежурит?.
+Обновил дашборд search.
+Созвон в 11:00?.
+Ретро в четверг переносится.
+
+From dmitry.orlov@acme.example Wed Jan 31 15:46:00 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Vault на stage
+Date: Wed, 31 Jan 2024 18:46:00 +0300
+Message-ID: <fixture-0014@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Как зайти в Vault на stage без SSO? SSO лежит.
+
+From elena.sokolova@acme.example Fri Feb 02 13:50:16 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 02 Feb 2024 16:50:16 +0300
+Message-ID: <fixture-0176@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил billing-api, разбираюсь.
+Щас гляну.
+Ночью был флап у reports, разобрался.
+Принял.
+Ретро в четверг переносится.
+
+From petr.smirnov@acme.example Mon Feb 05 06:24:14 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 05 Feb 2024 09:24:14 +0300
+Message-ID: <fixture-0130@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
+Релиз billing-api в 14:00.
+Посмотрю.
+Stage опять кто-то сломал?.
+Да, видел.
+Задеплоил checkout на stage.
+
+From elena.sokolova@acme.example Mon Feb 05 14:34:07 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 05 Feb 2024 17:34:07 +0300
+Message-ID: <fixture-0199@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз gateway в 14:00.
+Закрыл ops-2054.
+Посмотрю.
+Stage опять кто-то сломал?.
+Задеплоил billing-api на stage.
+
+From dmitry.orlov@acme.example Tue Feb 06 06:28:34 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Обновление кластера
+Date: Tue, 06 Feb 2024 09:28:34 +0300
+Message-ID: <fixture-0167@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+Созвон в 11:00?.
+Gateway на stage зелёный.
+Ретро в четверг переносится.
+Ночью был флап у search, разобрался.
+Заведи тикет ops-4216.
+
+From elena.sokolova@acme.example Thu Feb 08 06:22:08 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 08 Feb 2024 09:22:08 +0300
+Message-ID: <fixture-0094@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+В search подняли версию до 1.10.
+Orders-service на stage зелёный.
++.
+Ок.
+
+From dmitry.orlov@acme.example Thu Feb 08 12:23:22 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 08 Feb 2024 15:23:22 +0300
+Message-ID: <fixture-0105@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ретро в четверг переносится.
+Ну ок.
+Pr глянь, пожалуйста: !4913.
+
+From oleg.nikitin@acme.example Mon Feb 12 06:12:11 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Обновление кластера
+Date: Mon, 12 Feb 2024 09:12:11 +0300
+Message-ID: <fixture-0142@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Gateway на stage зелёный.
+Обновил дашборд billing-api.
+Checkout на stage зелёный.
+Заведи тикет ops-460.
+Ага.
+
+From dmitry.orlov@acme.example Mon Feb 12 13:39:47 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 12 Feb 2024 16:39:47 +0300
+Message-ID: <fixture-0137@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-3001.
+Reports на stage зелёный.
+В search подняли версию до 1.30.
+
+From elena.sokolova@acme.example Tue Feb 13 06:14:04 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Окно работ в субботу
+Date: Tue, 13 Feb 2024 09:14:04 +0300
+Message-ID: <fixture-0195@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Принял.
+Ночью был флап у billing-api, разобрался.
+В search подняли версию до 1.40.
+Щас гляну.
+Обновил дашборд reports.
+
+From ivan.petrov@acme.example Tue Feb 13 11:15:32 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Tue, 13 Feb 2024 14:15:32 +0300
+Message-ID: <fixture-0155@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Откатил gateway, разбираюсь.
+Алерт по reports ушёл сам.
+Щас гляну.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Wed Feb 14 06:15:38 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Wed, 14 Feb 2024 09:15:38 +0300
+Message-ID: <fixture-0064@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В auth подняли версию до 1.1.
+Посмотрю.
+Ага.
+Кто сегодня дежурит?.
+Ага.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Thu Feb 15 10:03:20 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 15 Feb 2024 13:03:20 +0300
+Message-ID: <fixture-0121@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Созвон в 13:00?.
+Щас гляну.
+Мерджу?.
+
+From petr.smirnov@acme.example Mon Feb 19 06:18:07 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 19 Feb 2024 09:18:07 +0300
+Message-ID: <fixture-0138@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+Обновил дашборд gateway.
+
+From elena.sokolova@acme.example Tue Feb 20 06:03:31 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 20 Feb 2024 09:03:31 +0300
+Message-ID: <fixture-0106@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
+Аппрув дал.
++.
+
+From oleg.nikitin@acme.example Tue Feb 20 12:25:33 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 20 Feb 2024 15:25:33 +0300
+Message-ID: <fixture-0070@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-2911.
+Ок.
+
+From dmitry.orlov@acme.example Wed Feb 21 06:37:16 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Wed, 21 Feb 2024 09:37:16 +0300
+Message-ID: <fixture-0125@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Обновил дашборд reports.
+Созвон в 11:00?.
+
+From ivan.petrov@acme.example Thu Feb 22 15:49:34 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: План работ на квартал
+Date: Thu, 22 Feb 2024 18:49:34 +0300
+Message-ID: <fixture-0038@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В reports подняли версию до 1.26.
+Заведи тикет ops-4476.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Mon Feb 26 06:50:55 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Mon, 26 Feb 2024 09:50:55 +0300
+Message-ID: <fixture-0103@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил notifications, разбираюсь.
+Заведи тикет ops-2258.
+Кто сегодня дежурит?.
+Созвон в 11:00?.
+Кто сегодня дежурит?.
+
+From petr.smirnov@acme.example Mon Feb 26 14:54:56 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 26 Feb 2024 17:54:56 +0300
+Message-ID: <fixture-0044@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Закрыл ops-3469.
+Супер.
+Я на дежурстве до понедельника.
+У auth алерт по latency, смотрю.
+Супер.
+
+From elena.sokolova@acme.example Tue Feb 27 06:20:11 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: postgres
+Date: Tue, 27 Feb 2024 09:20:11 +0300
+Message-ID: <fixture-0000@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+Где лежат бэкапы постгреса и когда они делаются?
+
+Спасибо!
+
+From ivan.petrov@acme.example Wed Feb 28 06:16:42 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 28 Feb 2024 09:16:42 +0300
+Message-ID: <fixture-0028@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Кто сегодня дежурит?.
+Мерджу?.
+Pr глянь, пожалуйста: !503.
+Закрыл ops-3788.
+Алерт по reports ушёл сам.
+Да, видел.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Thu Feb 29 06:11:17 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Обновление кластера
+Date: Thu, 29 Feb 2024 09:11:17 +0300
+Message-ID: <fixture-0063@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Добавил алерт на 5xx у billing-api.
+Посмотрю.
+Обновил дашборд orders-service.
+Я на дежурстве до понедельника.
+Pr глянь, пожалуйста: !440.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Thu Feb 29 11:43:48 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 29 Feb 2024 14:43:48 +0300
+Message-ID: <fixture-0143@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Notifications на stage зелёный.
+Ок.
+Алерт по gateway ушёл сам.
+Ночью был флап у checkout, разобрался.
++.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Fri Mar 01 06:09:11 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Fri, 01 Mar 2024 09:09:11 +0300
+Message-ID: <fixture-0084@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил reports на stage.
+Ретро в четверг переносится.
+Я на дежурстве до понедельника.
+Супер.
+
+From petr.smirnov@acme.example Fri Mar 01 10:40:42 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 01 Mar 2024 13:40:42 +0300
+Message-ID: <fixture-0123@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Ок.
+У reports алерт по latency, смотрю.
+
+From ivan.petrov@acme.example Mon Mar 04 06:21:28 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Бюджет на железо
+Date: Mon, 04 Mar 2024 09:21:28 +0300
+Message-ID: <fixture-0022@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Добавил алерт на 5xx у checkout.
+Notifications на stage зелёный.
+Да, видел.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Tue Mar 05 06:37:55 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Tue, 05 Mar 2024 09:37:55 +0300
+Message-ID: <fixture-0083@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Щас гляну.
+Принял.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Thu Mar 07 06:19:39 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 07 Mar 2024 09:19:39 +0300
+Message-ID: <fixture-0134@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ок.
+Pr глянь, пожалуйста: !4741.
+
+From petr.smirnov@acme.example Thu Mar 07 08:28:56 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Thu, 07 Mar 2024 11:28:56 +0300
+Message-ID: <fixture-0186@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У reports алерт по latency, смотрю.
+Спасибо!.
+Notifications на stage зелёный.
+Принял.
+Ок.
+Релиз billing-api в 14:00.
+
+From petr.smirnov@acme.example Thu Mar 07 11:24:01 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Thu, 07 Mar 2024 14:24:01 +0300
+Message-ID: <fixture-0113@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ок.
+Ночью был флап у checkout, разобрался.
+Ретро в четверг переносится.
+Ночью был флап у reports, разобрался.
+
+From elena.sokolova@acme.example Fri Mar 08 10:38:59 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Fri, 08 Mar 2024 13:38:59 +0300
+Message-ID: <fixture-0173@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ага.
+Ретро в четверг переносится.
+
+From ivan.petrov@acme.example Mon Mar 11 06:31:08 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 11 Mar 2024 09:31:08 +0300
+Message-ID: <fixture-0145@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Ну ок.
+Добавил алерт на 5xx у orders-service.
+Ок.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Wed Mar 13 06:04:20 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Wed, 13 Mar 2024 09:04:20 +0300
+Message-ID: <fixture-0074@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Добавил алерт на 5xx у search.
++.
+Откатил search, разбираюсь.
++.
+
+From elena.sokolova@acme.example Thu Mar 14 06:17:07 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Thu, 14 Mar 2024 09:17:07 +0300
+Message-ID: <fixture-0059@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
++.
+Алерт по gateway ушёл сам.
+
+From ivan.petrov@acme.example Fri Mar 15 06:09:35 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 15 Mar 2024 09:09:35 +0300
+Message-ID: <fixture-0082@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Да, видел.
+Откатил reports, разбираюсь.
+Notifications на stage зелёный.
+Pr глянь, пожалуйста: !815.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Mon Mar 18 06:02:54 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Обновление кластера
+Date: Mon, 18 Mar 2024 09:02:54 +0300
+Message-ID: <fixture-0162@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Обновил дашборд auth.
+Добавил алерт на 5xx у gateway.
+Созвон в 15:00?.
+Ретро в четверг переносится.
+Pr глянь, пожалуйста: !4489.
+Обновил дашборд orders-service.
+
+From elena.sokolova@acme.example Tue Mar 19 06:29:10 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Tue, 19 Mar 2024 09:29:10 +0300
+Message-ID: <fixture-0141@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Посмотрю.
+Кто сегодня дежурит?.
+
+From ivan.petrov@acme.example Thu Mar 21 06:21:16 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Thu, 21 Mar 2024 09:21:16 +0300
+Message-ID: <fixture-0188@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Посмотрю.
+Ага.
+Я на дежурстве до понедельника.
+Закрыл ops-930.
+Обновил дашборд notifications.
+Ок.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Thu Mar 21 14:46:03 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Thu, 21 Mar 2024 17:46:03 +0300
+Message-ID: <fixture-0030@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Созвон в 17:00?.
++.
+Спасибо!.
+Кто сегодня дежурит?.
+Релиз gateway в 14:00.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Fri Mar 22 06:02:20 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 22 Mar 2024 09:02:20 +0300
+Message-ID: <fixture-0069@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Мерджу?.
+
+From oleg.nikitin@acme.example Mon Mar 25 06:16:03 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Mon, 25 Mar 2024 09:16:03 +0300
+Message-ID: <fixture-0136@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Кто сегодня дежурит?.
++.
+Спасибо!.
+
+From dmitry.orlov@acme.example Wed Mar 27 06:02:21 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 27 Mar 2024 09:02:21 +0300
+Message-ID: <fixture-0196@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В auth подняли версию до 1.8.
+Задеплоил orders-service на stage.
+
+From elena.sokolova@acme.example Thu Mar 28 12:16:55 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 28 Mar 2024 15:16:55 +0300
+Message-ID: <fixture-0153@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Мерджу?.
+У notifications алерт по latency, смотрю.
+Обновил дашборд reports.
+
+From oleg.nikitin@acme.example Mon Apr 01 06:05:21 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 01 Apr 2024 09:05:21 +0300
+Message-ID: <fixture-0180@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Принял.
+Спасибо!.
+Я на дежурстве до понедельника.
+Задеплоил orders-service на stage.
+
+From elena.sokolova@acme.example Wed Apr 03 06:34:11 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 03 Apr 2024 09:34:11 +0300
+Message-ID: <fixture-0183@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ретро в четверг переносится.
+Откатил orders-service, разбираюсь.
+Посмотрю.
+
+From elena.sokolova@acme.example Thu Apr 04 06:18:44 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 04 Apr 2024 09:18:44 +0300
+Message-ID: <fixture-0147@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Pr глянь, пожалуйста: !4001.
+
+From oleg.nikitin@acme.example Fri Apr 05 06:48:32 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 05 Apr 2024 09:48:32 +0300
+Message-ID: <fixture-0057@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Релиз notifications в 14:00.
++.
+
+From elena.sokolova@acme.example Mon Apr 08 06:15:22 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Mon, 08 Apr 2024 09:15:22 +0300
+Message-ID: <fixture-0117@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+У auth алерт по latency, смотрю.
+
+From ivan.petrov@acme.example Tue Apr 09 06:21:44 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Tue, 09 Apr 2024 09:21:44 +0300
+Message-ID: <fixture-0187@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у search, разобрался.
+Billing-api на stage зелёный.
+Ну ок.
+Я на дежурстве до понедельника.
+Принял.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Wed Apr 10 07:38:51 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Wed, 10 Apr 2024 10:38:51 +0300
+Message-ID: <fixture-0127@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Задеплоил auth на stage.
+Ага.
+
+From oleg.nikitin@acme.example Thu Apr 11 06:37:13 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Бюджет на железо
+Date: Thu, 11 Apr 2024 09:37:13 +0300
+Message-ID: <fixture-0132@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-2128.
+В orders-service подняли версию до 1.32.
+Аппрув дал.
+Мерджу?.
+
+From dmitry.orlov@acme.example Fri Apr 12 06:50:57 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 12 Apr 2024 09:50:57 +0300
+Message-ID: <fixture-0024@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
+Созвон в 16:00?.
+Принял.
+Я на дежурстве до понедельника.
+Закрыл ops-365.
+
+From dmitry.orlov@acme.example Mon Apr 15 06:00:46 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Бюджет на железо
+Date: Mon, 15 Apr 2024 09:00:46 +0300
+Message-ID: <fixture-0037@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Задеплоил billing-api на stage.
+Откатил auth, разбираюсь.
+
+From dmitry.orlov@acme.example Tue Apr 16 06:06:59 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: План работ на квартал
+Date: Tue, 16 Apr 2024 09:06:59 +0300
+Message-ID: <fixture-0150@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Щас гляну.
+Заведи тикет ops-3076.
+Алерт по search ушёл сам.
+Я на дежурстве до понедельника.
+Я на дежурстве до понедельника.
+
+From ivan.petrov@acme.example Tue Apr 16 07:31:09 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Tue, 16 Apr 2024 10:31:09 +0300
+Message-ID: <fixture-0021@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Аппрув дал.
+Добавил алерт на 5xx у orders-service.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Thu Apr 18 06:01:17 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Окно работ в субботу
+Date: Thu, 18 Apr 2024 09:01:17 +0300
+Message-ID: <fixture-0093@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У checkout алерт по latency, смотрю.
+Созвон в 17:00?.
+Мерджу?.
+Кто сегодня дежурит?.
+Обновил дашборд auth.
+Checkout на stage зелёный.
+
+From dmitry.orlov@acme.example Thu Apr 18 12:41:45 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Thu, 18 Apr 2024 15:41:45 +0300
+Message-ID: <fixture-0114@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У notifications алерт по latency, смотрю.
+Алерт по orders-service ушёл сам.
+Ага.
+
+From dmitry.orlov@acme.example Fri Apr 19 06:33:41 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 19 Apr 2024 09:33:41 +0300
+Message-ID: <fixture-0158@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Созвон в 11:00?.
+Принял.
+Спасибо!.
+Задеплоил checkout на stage.
++.
+Я на дежурстве до понедельника.
+
+From petr.smirnov@acme.example Mon Apr 22 06:27:44 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 22 Apr 2024 09:27:44 +0300
+Message-ID: <fixture-0111@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у reports, разобрался.
+Ну ок.
+Аппрув дал.
+Закрыл ops-3255.
+Я на дежурстве до понедельника.
+Алерт по auth ушёл сам.
+
+From ivan.petrov@acme.example Wed Apr 24 06:10:30 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Отпуск 12–26 августа
+Date: Wed, 24 Apr 2024 09:10:30 +0300
+Message-ID: <fixture-0017@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Олег, я в отпуске 12–26 августа. На связи по личной почте, если совсем горит: ivan.petrov.home@mail.example
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Fri Apr 26 06:31:47 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 26 Apr 2024 09:31:47 +0300
+Message-ID: <fixture-0124@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Принял.
+Супер.
++.
+Созвон в 13:00?.
+В gateway подняли версию до 1.3.
+
+From ivan.petrov@acme.example Mon Apr 29 06:11:21 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 29 Apr 2024 09:11:21 +0300
+Message-ID: <fixture-0144@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Reports на stage зелёный.
+Щас гляну.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Wed May 01 06:36:04 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 01 May 2024 09:36:04 +0300
+Message-ID: <fixture-0095@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у reports, разобрался.
+Посмотрю.
+Созвон в 13:00?.
+Принял.
+
+From oleg.nikitin@acme.example Thu May 02 08:41:12 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 02 May 2024 11:41:12 +0300
+Message-ID: <fixture-0131@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Щас гляну.
+
+From ivan.petrov@acme.example Fri May 03 06:48:26 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Fri, 03 May 2024 09:48:26 +0300
+Message-ID: <fixture-0067@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Алерт по auth ушёл сам.
+Алерт по billing-api ушёл сам.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Mon May 06 06:47:14 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 06 May 2024 09:47:14 +0300
+Message-ID: <fixture-0029@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Ночью был флап у billing-api, разобрался.
+Откатил orders-service, разбираюсь.
+Откатил notifications, разбираюсь.
+Релиз auth в 14:00.
+Супер.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Wed May 08 06:05:43 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 08 May 2024 09:05:43 +0300
+Message-ID: <fixture-0178@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Алерт по checkout ушёл сам.
+Pr глянь, пожалуйста: !1526.
+Stage опять кто-то сломал?.
+
+From ivan.petrov@acme.example Fri May 10 06:16:09 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 10 May 2024 09:16:09 +0300
+Message-ID: <fixture-0156@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Pr глянь, пожалуйста: !4031.
+Релиз gateway в 14:00.
+Аппрув дал.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Mon May 13 06:27:41 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Mon, 13 May 2024 09:27:41 +0300
+Message-ID: <fixture-0192@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Щас гляну.
+
+From oleg.nikitin@acme.example Tue May 14 09:30:53 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Tue, 14 May 2024 12:30:53 +0300
+Message-ID: <fixture-0020@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил notifications на stage.
+Ну ок.
+Релиз checkout в 14:00.
+
+From ivan.petrov@acme.example Wed May 15 06:17:23 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Курьерская служба <orders@delivery.example>
+Subject: Доставка
+Date: Wed, 15 May 2024 09:17:23 +0300
+Message-ID: <fixture-0018@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Адрес доставки: ул. Вымышленная, д. 7, кв. 42. Домофон не работает.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Fri May 17 06:44:14 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Fri, 17 May 2024 09:44:14 +0300
+Message-ID: <fixture-0086@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Ну ок.
+Посмотрю.
+
+From oleg.nikitin@acme.example Mon May 20 06:41:05 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 20 May 2024 09:41:05 +0300
+Message-ID: <fixture-0050@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил reports на stage.
+Принял.
+
+From elena.sokolova@acme.example Tue May 21 14:20:29 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Tue, 21 May 2024 17:20:29 +0300
+Message-ID: <fixture-0097@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У auth алерт по latency, смотрю.
+Кто сегодня дежурит?.
+Ретро в четверг переносится.
+Релиз reports в 14:00.
+Спасибо!.
+
+From ivan.petrov@acme.example Thu May 23 06:22:39 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Конфиг интеграции с платёжкой
+Date: Thu, 23 May 2024 09:22:39 +0300
+Message-ID: <fixture-0016@acme.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_fixture_0016"
+
+--=_fixture_0016
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Олег, во вложении .env для интеграции, положи в Vault, пожалуйста.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+--=_fixture_0016
+Content-Type: text/plain; charset=utf-8; name="integration.env"
+Content-Disposition: attachment; filename="integration.env"
+Content-Transfer-Encoding: base64
+
+UEFZTUVOVFNfVVJMPWh0dHBzOi8vcGF5LnBhcnRuZXIuZXhhbXBsZQpBQ01FX0FQSV9LRVk9YWNt
+ZV9saXZlXzI2cmVoT3lZUkFXNFJwQmRrcVBxMTVSUktpa1pmdTlZClRJTUVPVVRfTVM9MzAwMAo=
+--=_fixture_0016--
+
+From ekaterina.morozova@acme.example Mon May 27 06:48:21 2024
+From: Екатерина Морозова <ekaterina.morozova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: kubernetes
+Date: Mon, 27 May 2024 09:48:21 +0300
+Message-ID: <fixture-0002@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+Какие у нас кластеры и контексты kubectl?
+
+Спасибо!
+
+From dmitry.orlov@acme.example Tue May 28 06:07:08 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Окно работ в субботу
+Date: Tue, 28 May 2024 09:07:08 +0300
+Message-ID: <fixture-0161@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Заведи тикет ops-2425.
+Ага.
+
+From ivan.petrov@acme.example Tue May 28 10:26:53 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Tue, 28 May 2024 13:26:53 +0300
+Message-ID: <fixture-0170@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Принял.
+Откатил notifications, разбираюсь.
+Я на дежурстве до понедельника.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Tue May 28 15:54:22 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Tue, 28 May 2024 18:54:22 +0300
+Message-ID: <fixture-0129@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-2251.
++.
+
+From dmitry.orlov@acme.example Wed May 29 06:20:26 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 29 May 2024 09:20:26 +0300
+Message-ID: <fixture-0092@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Добавил алерт на 5xx у search.
+Спасибо!.
+Алерт по notifications ушёл сам.
+
+From elena.sokolova@acme.example Fri May 31 06:41:51 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Fri, 31 May 2024 09:41:51 +0300
+Message-ID: <fixture-0073@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-4502.
+Супер.
+
+From petr.smirnov@acme.example Mon Jun 03 06:35:31 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Mon, 03 Jun 2024 09:35:31 +0300
+Message-ID: <fixture-0039@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+Откатил checkout, разбираюсь.
+Щас гляну.
+Ага.
++.
+Закрыл ops-2950.
+
+From oleg.nikitin@acme.example Tue Jun 04 16:39:47 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Tue, 04 Jun 2024 19:39:47 +0300
+Message-ID: <fixture-0172@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у billing-api, разобрался.
+Ок.
+У billing-api алерт по latency, смотрю.
+Обновил дашборд gateway.
+Закрыл ops-1248.
+
+From petr.smirnov@acme.example Thu Jun 06 11:11:06 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Thu, 06 Jun 2024 14:11:06 +0300
+Message-ID: <fixture-0109@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
+Откатил auth, разбираюсь.
+Мерджу?.
+Принял.
+У checkout алерт по latency, смотрю.
+
+From dmitry.orlov@acme.example Fri Jun 07 06:29:37 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 07 Jun 2024 09:29:37 +0300
+Message-ID: <fixture-0122@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Посмотрю.
+Обновил дашборд search.
+Я на дежурстве до понедельника.
+Спасибо!.
+Релиз checkout в 14:00.
+
+From petr.smirnov@acme.example Fri Jun 07 09:27:36 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Обновление кластера
+Date: Fri, 07 Jun 2024 12:27:36 +0300
+Message-ID: <fixture-0051@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Заведи тикет ops-1006.
+Я на дежурстве до понедельника.
+Откатил reports, разбираюсь.
+Ну ок.
+Ага.
+Добавил алерт на 5xx у orders-service.
+
+From ivan.petrov@acme.example Mon Jun 10 06:17:38 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 10 Jun 2024 09:17:38 +0300
+Message-ID: <fixture-0035@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У reports алерт по latency, смотрю.
+У notifications алерт по latency, смотрю.
+Search на stage зелёный.
+Релиз notifications в 14:00.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Tue Jun 11 16:26:44 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Tue, 11 Jun 2024 19:26:44 +0300
+Message-ID: <fixture-0116@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Ага.
+Auth на stage зелёный.
+Супер.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Thu Jun 13 06:38:18 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Thu, 13 Jun 2024 09:38:18 +0300
+Message-ID: <fixture-0032@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-3290.
+Gateway на stage зелёный.
+Ну ок.
+Добавил алерт на 5xx у reports.
+Релиз notifications в 14:00.
+У checkout алерт по latency, смотрю.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Mon Jun 17 06:33:00 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Mon, 17 Jun 2024 09:33:00 +0300
+Message-ID: <fixture-0019@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Ретро в четверг переносится.
+
+From ivan.petrov@acme.example Tue Jun 18 06:13:20 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Tue, 18 Jun 2024 09:13:20 +0300
+Message-ID: <fixture-0091@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Заведи тикет ops-3177.
+В checkout подняли версию до 1.37.
+Ок.
+Алерт по checkout ушёл сам.
+Stage опять кто-то сломал?.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Tue Jun 18 15:57:49 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Tue, 18 Jun 2024 18:57:49 +0300
+Message-ID: <fixture-0126@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У auth алерт по latency, смотрю.
+Заведи тикет ops-4719.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Wed Jun 19 06:12:24 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 19 Jun 2024 09:12:24 +0300
+Message-ID: <fixture-0154@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
++.
+Notifications на stage зелёный.
+
+From petr.smirnov@acme.example Thu Jun 20 09:11:17 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 20 Jun 2024 12:11:17 +0300
+Message-ID: <fixture-0151@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+У billing-api алерт по latency, смотрю.
+Заведи тикет ops-3397.
+Задеплоил checkout на stage.
+Мерджу?.
+Откатил search, разбираюсь.
+
+From petr.smirnov@acme.example Fri Jun 21 06:31:46 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 21 Jun 2024 09:31:46 +0300
+Message-ID: <fixture-0045@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-2017.
+Кто сегодня дежурит?.
+Ну ок.
+Кто сегодня дежурит?.
+Ретро в четверг переносится.
+Stage опять кто-то сломал?.
+
+From ivan.petrov@acme.example Mon Jun 24 06:28:53 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 24 Jun 2024 09:28:53 +0300
+Message-ID: <fixture-0108@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Алерт по reports ушёл сам.
+Задеплоил search на stage.
+Ок.
+Спасибо!.
+У checkout алерт по latency, смотрю.
+Ну ок.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Tue Jun 25 06:36:59 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Tue, 25 Jun 2024 09:36:59 +0300
+Message-ID: <fixture-0075@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Релиз reports в 14:00.
+Ну ок.
+Заведи тикет ops-902.
+
+From oleg.nikitin@acme.example Wed Jun 26 06:13:45 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Wed, 26 Jun 2024 09:13:45 +0300
+Message-ID: <fixture-0060@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз gateway в 14:00.
+Релиз auth в 14:00.
+Ага.
+Добавил алерт на 5xx у auth.
+Аппрув дал.
+
+From ivan.petrov@acme.example Fri Jun 28 06:14:35 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Fri, 28 Jun 2024 09:14:35 +0300
+Message-ID: <fixture-0076@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил notifications на stage.
+Принял.
+Ночью был флап у gateway, разобрался.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Mon Jul 01 06:03:11 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 01 Jul 2024 09:03:11 +0300
+Message-ID: <fixture-0058@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В orders-service подняли версию до 1.4.
+Принял.
+
+From ekaterina.morozova@acme.example Wed Jul 03 06:08:13 2024
+From: Екатерина Морозова <ekaterina.morozova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: secrets
+Date: Wed, 03 Jul 2024 09:08:13 +0300
+Message-ID: <fixture-0010@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+Куда класть пароли от сервисов?
+
+Спасибо!
+
+From oleg.nikitin@acme.example Wed Jul 03 12:29:21 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Обновление кластера
+Date: Wed, 03 Jul 2024 15:29:21 +0300
+Message-ID: <fixture-0168@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Спасибо!.
++.
+
+From oleg.nikitin@acme.example Wed Jul 03 16:56:10 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Wed, 03 Jul 2024 19:56:10 +0300
+Message-ID: <fixture-0090@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у orders-service, разобрался.
+Релиз search в 14:00.
+Кто сегодня дежурит?.
+Принял.
+Принял.
+
+From dmitry.orlov@acme.example Thu Jul 04 12:15:22 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Thu, 04 Jul 2024 15:15:22 +0300
+Message-ID: <fixture-0026@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+В checkout подняли версию до 1.17.
+
+From elena.sokolova@acme.example Fri Jul 05 09:59:03 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 05 Jul 2024 12:59:03 +0300
+Message-ID: <fixture-0071@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил orders-service, разбираюсь.
+Мерджу?.
+Я на дежурстве до понедельника.
+Мерджу?.
+Заведи тикет ops-2257.
+
+From elena.sokolova@acme.example Mon Jul 08 06:03:24 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Mon, 08 Jul 2024 09:03:24 +0300
+Message-ID: <fixture-0171@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ага.
+Откатил search, разбираюсь.
+Ок.
+Спасибо!.
+Принял.
+
+From elena.sokolova@acme.example Wed Jul 10 06:10:40 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Wed, 10 Jul 2024 09:10:40 +0300
+Message-ID: <fixture-0135@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз billing-api в 14:00.
+Посмотрю.
+Ночью был флап у orders-service, разобрался.
+У checkout алерт по latency, смотрю.
+
+From oleg.nikitin@acme.example Thu Jul 11 12:55:26 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Thu, 11 Jul 2024 15:55:26 +0300
+Message-ID: <fixture-0165@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Обновил дашборд notifications.
+Откатил search, разбираюсь.
+
+From petr.smirnov@acme.example Mon Jul 15 06:18:56 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 15 Jul 2024 09:18:56 +0300
+Message-ID: <fixture-0085@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил billing-api на stage.
+Мерджу?.
+Созвон в 14:00?.
+У auth алерт по latency, смотрю.
+
+From dmitry.orlov@acme.example Tue Jul 16 06:35:18 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Tue, 16 Jul 2024 09:35:18 +0300
+Message-ID: <fixture-0104@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В auth подняли версию до 1.14.
+В checkout подняли версию до 1.1.
+Ага.
+
+From elena.sokolova@acme.example Wed Jul 17 15:17:22 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Wed, 17 Jul 2024 18:17:22 +0300
+Message-ID: <fixture-0066@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Посмотрю.
+
+From dmitry.orlov@acme.example Thu Jul 18 07:40:33 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Thu, 18 Jul 2024 10:40:33 +0300
+Message-ID: <fixture-0034@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
+Ага.
+Созвон в 11:00?.
+
+From dmitry.orlov@acme.example Fri Jul 19 13:57:27 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 19 Jul 2024 16:57:27 +0300
+Message-ID: <fixture-0146@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Щас гляну.
++.
+
+From elena.sokolova@acme.example Mon Jul 22 06:44:23 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Окно работ в субботу
+Date: Mon, 22 Jul 2024 09:44:23 +0300
+Message-ID: <fixture-0088@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
++.
+Обновил дашборд checkout.
+Созвон в 14:00?.
+Закрыл ops-599.
+Посмотрю.
+Ночью был флап у checkout, разобрался.
+
+From ivan.petrov@acme.example Wed Jul 24 06:38:35 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Wed, 24 Jul 2024 09:38:35 +0300
+Message-ID: <fixture-0061@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Кто сегодня дежурит?.
+Stage опять кто-то сломал?.
+Добавил алерт на 5xx у search.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Fri Jul 26 06:00:22 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Fri, 26 Jul 2024 09:00:22 +0300
+Message-ID: <fixture-0169@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ретро в четверг переносится.
+Задеплоил orders-service на stage.
+Аппрув дал.
+Релиз checkout в 14:00.
+Заведи тикет ops-2788.
+
+From petr.smirnov@acme.example Fri Jul 26 09:16:45 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 26 Jul 2024 12:16:45 +0300
+Message-ID: <fixture-0194@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Ок.
+Мерджу?.
+Принял.
+Аппрув дал.
+Да, видел.
+
+From ivan.petrov@acme.example Mon Jul 29 06:32:49 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 29 Jul 2024 09:32:49 +0300
+Message-ID: <fixture-0185@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Созвон в 17:00?.
+Да, видел.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Wed Jul 31 06:45:23 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Бюджет на железо
+Date: Wed, 31 Jul 2024 09:45:23 +0300
+Message-ID: <fixture-0175@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
++.
+
+From dmitry.orlov@acme.example Thu Aug 01 12:18:50 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Бюджет на железо
+Date: Thu, 01 Aug 2024 15:18:50 +0300
+Message-ID: <fixture-0056@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У orders-service алерт по latency, смотрю.
+Посмотрю.
+Stage опять кто-то сломал?.
+
+From elena.sokolova@acme.example Fri Aug 02 06:24:32 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 02 Aug 2024 09:24:32 +0300
+Message-ID: <fixture-0046@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ок.
+Принял.
+Посмотрю.
+Спасибо!.
+
+From oleg.nikitin@acme.example Mon Aug 05 06:10:19 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 05 Aug 2024 09:10:19 +0300
+Message-ID: <fixture-0027@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Pr глянь, пожалуйста: !3829.
+У auth алерт по latency, смотрю.
+Заведи тикет ops-4057.
+
+From ivan.petrov@acme.example Wed Aug 07 06:16:51 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Wed, 07 Aug 2024 09:16:51 +0300
+Message-ID: <fixture-0160@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Ок.
+Мерджу?.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Thu Aug 08 06:33:20 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Thu, 08 Aug 2024 09:33:20 +0300
+Message-ID: <fixture-0041@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Обновил дашборд billing-api.
+Созвон в 12:00?.
+
+From petr.smirnov@acme.example Fri Aug 09 06:04:37 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 09 Aug 2024 09:04:37 +0300
+Message-ID: <fixture-0101@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Добавил алерт на 5xx у billing-api.
+Аппрув дал.
+Мерджу?.
+Откатил gateway, разбираюсь.
++.
+
+From elena.sokolova@acme.example Mon Aug 12 06:16:36 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 12 Aug 2024 09:16:36 +0300
+Message-ID: <fixture-0115@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+В reports подняли версию до 1.27.
+Супер.
+Pr глянь, пожалуйста: !3046.
+Супер.
+
+From elena.sokolova@acme.example Wed Aug 14 06:08:45 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Wed, 14 Aug 2024 09:08:45 +0300
+Message-ID: <fixture-0098@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Спасибо!.
++.
+Search на stage зелёный.
+
+From ivan.petrov@acme.example Fri Aug 16 06:19:34 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 16 Aug 2024 09:19:34 +0300
+Message-ID: <fixture-0089@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Закрыл ops-2901.
+Auth на stage зелёный.
+Обновил дашборд reports.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Fri Aug 16 13:58:36 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 16 Aug 2024 16:58:36 +0300
+Message-ID: <fixture-0182@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Stage опять кто-то сломал?.
+Супер.
+Ночью был флап у reports, разобрался.
+Кто сегодня дежурит?.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Mon Aug 19 06:10:19 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Mon, 19 Aug 2024 09:10:19 +0300
+Message-ID: <fixture-0157@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Gateway на stage зелёный.
+Обновил дашборд gateway.
+В reports подняли версию до 1.37.
+Посмотрю.
+Откатил checkout, разбираюсь.
+
+From elena.sokolova@acme.example Tue Aug 20 06:23:44 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 20 Aug 2024 09:23:44 +0300
+Message-ID: <fixture-0023@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+В reports подняли версию до 1.18.
+Заведи тикет ops-3362.
+Ретро в четверг переносится.
+Добавил алерт на 5xx у notifications.
++.
+
+From petr.smirnov@acme.example Tue Aug 20 13:02:43 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Tue, 20 Aug 2024 16:02:43 +0300
+Message-ID: <fixture-0197@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Кто сегодня дежурит?.
+Кто сегодня дежурит?.
+Добавил алерт на 5xx у checkout.
+
+From elena.sokolova@acme.example Wed Aug 21 06:47:27 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Wed, 21 Aug 2024 09:47:27 +0300
+Message-ID: <fixture-0107@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил search на stage.
+Релиз auth в 14:00.
+Stage опять кто-то сломал?.
+
+From oleg.nikitin@acme.example Fri Aug 23 06:28:50 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Обновление кластера
+Date: Fri, 23 Aug 2024 09:28:50 +0300
+Message-ID: <fixture-0080@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Закрыл ops-972.
+Алерт по checkout ушёл сам.
+
+From oleg.nikitin@acme.example Fri Aug 23 13:03:00 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 23 Aug 2024 16:03:00 +0300
+Message-ID: <fixture-0068@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У search алерт по latency, смотрю.
+Добавил алерт на 5xx у gateway.
+
+From dmitry.orlov@acme.example Mon Aug 26 06:21:10 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Mon, 26 Aug 2024 09:21:10 +0300
+Message-ID: <fixture-0118@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Посмотрю.
+Щас гляну.
+Ок.
+Щас гляну.
+Auth на stage зелёный.
+Кто сегодня дежурит?.
+
+From oleg.nikitin@acme.example Wed Aug 28 06:43:23 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: План работ на квартал
+Date: Wed, 28 Aug 2024 09:43:23 +0300
+Message-ID: <fixture-0062@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Pr глянь, пожалуйста: !794.
+Ну ок.
+Щас гляну.
+
+From ivan.petrov@acme.example Fri Aug 30 06:06:20 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 30 Aug 2024 09:06:20 +0300
+Message-ID: <fixture-0049@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Алерт по billing-api ушёл сам.
+Ага.
+Откатил checkout, разбираюсь.
+Stage опять кто-то сломал?.
+Ну ок.
+Принял.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Fri Aug 30 16:14:55 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 30 Aug 2024 19:14:55 +0300
+Message-ID: <fixture-0177@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ну ок.
+Ретро в четверг переносится.
+Да, видел.
+Ок.
+Аппрув дал.
+Ретро в четверг переносится.
+
+From petr.smirnov@acme.example Mon Sep 02 06:36:29 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Обновление кластера
+Date: Mon, 02 Sep 2024 09:36:29 +0300
+Message-ID: <fixture-0081@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил notifications, разбираюсь.
+Посмотрю.
+Ретро в четверг переносится.
+
+From elena.sokolova@acme.example Wed Sep 04 06:48:39 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 04 Sep 2024 09:48:39 +0300
+Message-ID: <fixture-0099@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз checkout в 14:00.
+Pr глянь, пожалуйста: !2942.
+Релиз notifications в 14:00.
+В auth подняли версию до 1.13.
+Спасибо!.
+
+From dmitry.orlov@acme.example Thu Sep 05 06:49:18 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Бюджет на железо
+Date: Thu, 05 Sep 2024 09:49:18 +0300
+Message-ID: <fixture-0078@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Stage опять кто-то сломал?.
+Да, видел.
+
+From ivan.petrov@acme.example Mon Sep 09 06:00:09 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Mon, 09 Sep 2024 09:00:09 +0300
+Message-ID: <fixture-0174@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+В reports подняли версию до 1.36.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ekaterina.morozova@acme.example Tue Sep 10 14:29:54 2024
+From: Екатерина Морозова <ekaterina.morozova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: logs
+Date: Tue, 10 Sep 2024 17:29:54 +0300
+Message-ID: <fixture-0006@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+Сколько храним логи?
+
+Спасибо!
+
+From petr.smirnov@acme.example Wed Sep 11 06:06:56 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 11 Sep 2024 09:06:56 +0300
+Message-ID: <fixture-0072@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у reports, разобрался.
+Супер.
+
+From elena.sokolova@acme.example Fri Sep 13 06:02:22 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 13 Sep 2024 09:02:22 +0300
+Message-ID: <fixture-0055@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил gateway на stage.
+Аппрув дал.
+Кто сегодня дежурит?.
+
+From ivan.petrov@acme.example Mon Sep 16 06:25:30 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 16 Sep 2024 09:25:30 +0300
+Message-ID: <fixture-0110@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ретро в четверг переносится.
+Откатил gateway, разбираюсь.
+У gateway алерт по latency, смотрю.
+Notifications на stage зелёный.
+В reports подняли версию до 1.39.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Tue Sep 17 06:28:30 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 17 Sep 2024 09:28:30 +0300
+Message-ID: <fixture-0042@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Заведи тикет ops-1366.
+В orders-service подняли версию до 1.4.
+Добавил алерт на 5xx у gateway.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From elena.sokolova@acme.example Thu Sep 19 06:23:05 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Thu, 19 Sep 2024 09:23:05 +0300
+Message-ID: <fixture-0140@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил gateway на stage.
+Спасибо!.
+Auth на stage зелёный.
+Созвон в 11:00?.
+Ну ок.
+
+From oleg.nikitin@acme.example Thu Sep 19 07:29:26 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Thu, 19 Sep 2024 10:29:26 +0300
+Message-ID: <fixture-0133@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил orders-service на stage.
+Обновил дашборд gateway.
+Супер.
+Аппрув дал.
+
+From elena.sokolova@acme.example Fri Sep 20 09:08:17 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 20 Sep 2024 12:08:17 +0300
+Message-ID: <fixture-0163@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+У checkout алерт по latency, смотрю.
+
+From ekaterina.morozova@acme.example Mon Sep 23 06:26:20 2024
+From: Екатерина Морозова <ekaterina.morozova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: etcd
+Date: Mon, 23 Sep 2024 09:26:20 +0300
+Message-ID: <fixture-0004@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+etcd тормозит, apiserver отвечает по 5 секунд
+
+Спасибо!
+
+From ivan.petrov@acme.example Wed Sep 25 06:00:51 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Ретро по инциденту
+Date: Wed, 25 Sep 2024 09:00:51 +0300
+Message-ID: <fixture-0139@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Задеплоил notifications на stage.
+В checkout подняли версию до 1.30.
+В reports подняли версию до 1.25.
+Посмотрю.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Fri Sep 27 06:45:29 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 27 Sep 2024 09:45:29 +0300
+Message-ID: <fixture-0052@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ретро в четверг переносится.
+Принял.
+Откатил search, разбираюсь.
+Да, видел.
+
+From ivan.petrov@acme.example Mon Sep 30 06:24:17 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Mon, 30 Sep 2024 09:24:17 +0300
+Message-ID: <fixture-0179@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Заведи тикет ops-403.
+Принял.
+Созвон в 13:00?.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Tue Oct 01 06:18:35 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 01 Oct 2024 09:18:35 +0300
+Message-ID: <fixture-0036@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ага.
+Я на дежурстве до понедельника.
+Ретро в четверг переносится.
+Откатил search, разбираюсь.
+
+From ivan.petrov@acme.example Tue Oct 01 14:43:27 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: План работ на квартал
+Date: Tue, 01 Oct 2024 17:43:27 +0300
+Message-ID: <fixture-0096@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил gateway, разбираюсь.
+Алерт по reports ушёл сам.
+Ок.
+Ретро в четверг переносится.
+В search подняли версию до 1.11.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Tue Oct 01 16:34:43 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Окно работ в субботу
+Date: Tue, 01 Oct 2024 19:34:43 +0300
+Message-ID: <fixture-0189@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+У notifications алерт по latency, смотрю.
+Созвон в 14:00?.
+Ночью был флап у orders-service, разобрался.
+
+From oleg.nikitin@acme.example Wed Oct 02 11:19:25 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Вопрос: oncall
+Date: Wed, 02 Oct 2024 14:19:25 +0300
+Message-ID: <fixture-0008@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, привет!
+
+Как устроены дежурства?
+
+Спасибо!
+
+From oleg.nikitin@acme.example Thu Oct 03 06:49:14 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Обновление кластера
+Date: Thu, 03 Oct 2024 09:49:14 +0300
+Message-ID: <fixture-0164@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Мерджу?.
+Спасибо!.
+
+From elena.sokolova@acme.example Fri Oct 04 15:00:00 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Fri, 04 Oct 2024 18:00:00 +0300
+Message-ID: <fixture-0100@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Алерт по notifications ушёл сам.
+
+From dmitry.orlov@acme.example Mon Oct 07 06:06:47 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Ретро по инциденту
+Date: Mon, 07 Oct 2024 09:06:47 +0300
+Message-ID: <fixture-0033@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
+Алерт по reports ушёл сам.
+Да, видел.
+Мерджу?.
+Задеплоил checkout на stage.
+Закрыл ops-1801.
+
+From ivan.petrov@acme.example Tue Oct 08 06:45:48 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Tue, 08 Oct 2024 09:45:48 +0300
+Message-ID: <fixture-0047@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Pr глянь, пожалуйста: !4510.
+Заведи тикет ops-599.
+Заведи тикет ops-4004.
+Релиз search в 14:00.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Wed Oct 09 06:15:58 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Wed, 09 Oct 2024 09:15:58 +0300
+Message-ID: <fixture-0054@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Добавил алерт на 5xx у gateway.
+Аппрув дал.
+
+From ivan.petrov@acme.example Fri Oct 11 06:13:17 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Окно работ в субботу
+Date: Fri, 11 Oct 2024 09:13:17 +0300
+Message-ID: <fixture-0193@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Search на stage зелёный.
+Ретро в четверг переносится.
+Обновил дашборд search.
+Закрыл ops-923.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From dmitry.orlov@acme.example Mon Oct 14 06:08:15 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: План работ на квартал
+Date: Mon, 14 Oct 2024 09:08:15 +0300
+Message-ID: <fixture-0190@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Я на дежурстве до понедельника.
++.
+
+From dmitry.orlov@acme.example Wed Oct 16 06:15:24 2024
+From: Дмитрий Орлов <dmitry.orlov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Бюджет на железо
+Date: Wed, 16 Oct 2024 09:15:24 +0300
+Message-ID: <fixture-0181@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Закрыл ops-2850.
+Задеплоил notifications на stage.
+Релиз reports в 14:00.
+Задеплоил notifications на stage.
+
+From oleg.nikitin@acme.example Thu Oct 17 06:18:35 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Thu, 17 Oct 2024 09:18:35 +0300
+Message-ID: <fixture-0149@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Спасибо!.
+Принял.
+Спасибо!.
+Ок.
+
+From oleg.nikitin@acme.example Fri Oct 18 06:27:15 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Бюджет на железо
+Date: Fri, 18 Oct 2024 09:27:15 +0300
+Message-ID: <fixture-0198@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у checkout, разобрался.
+У reports алерт по latency, смотрю.
+
+From elena.sokolova@acme.example Fri Oct 18 11:20:16 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Fri, 18 Oct 2024 14:20:16 +0300
+Message-ID: <fixture-0043@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Супер.
+Да, видел.
+Кто сегодня дежурит?.
+Обновил дашборд auth.
+
+From petr.smirnov@acme.example Mon Oct 21 06:13:41 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: План работ на квартал
+Date: Mon, 21 Oct 2024 09:13:41 +0300
+Message-ID: <fixture-0148@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз auth в 14:00.
+Обновил дашборд gateway.
+
+From elena.sokolova@acme.example Wed Oct 23 06:14:40 2024
+From: Елена Соколова <elena.sokolova@acme.example>
+To: Иван Петров <ivan.petrov@acme.example>
+Subject: Доступ на bastion
+Date: Wed, 23 Oct 2024 09:14:40 +0300
+Message-ID: <fixture-0012@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Иван, нужен доступ на bastion-1 для ночного окна.
+
+From ivan.petrov@acme.example Thu Oct 24 11:32:11 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Окно работ в субботу
+Date: Thu, 24 Oct 2024 14:32:11 +0300
+Message-ID: <fixture-0128@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Ночью был флап у orders-service, разобрался.
++.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From oleg.nikitin@acme.example Fri Oct 25 06:17:10 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Fri, 25 Oct 2024 09:17:10 +0300
+Message-ID: <fixture-0120@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил search, разбираюсь.
++.
+Созвон в 12:00?.
+Я на дежурстве до понедельника.
+Супер.
+
+From oleg.nikitin@acme.example Mon Oct 28 06:30:58 2024
+From: Олег Никитин <oleg.nikitin@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Еженедельный отчёт SRE
+Date: Mon, 28 Oct 2024 09:30:58 +0300
+Message-ID: <fixture-0166@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Аппрув дал.
+Посмотрю.
+Ночью был флап у auth, разобрался.
+
+From ivan.petrov@acme.example Tue Oct 29 06:05:29 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Пётр Смирнов <petr.smirnov@acme.example>
+Subject: Обновление кластера
+Date: Tue, 29 Oct 2024 09:05:29 +0300
+Message-ID: <fixture-0040@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Релиз notifications в 14:00.
+В billing-api подняли версию до 1.9.
+Релиз auth в 14:00.
+Я на дежурстве до понедельника.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From petr.smirnov@acme.example Wed Oct 30 06:49:27 2024
+From: Пётр Смирнов <petr.smirnov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Окно работ в субботу
+Date: Wed, 30 Oct 2024 09:49:27 +0300
+Message-ID: <fixture-0077@acme.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Откатил orders-service, разбираюсь.
+Задеплоил orders-service на stage.
+Откатил notifications, разбираюсь.
+Заведи тикет ops-676.
+Ага.
+Мерджу?.
+
+From ivan.petrov@acme.example Thu Oct 31 06:28:36 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Олег Никитин <oleg.nikitin@acme.example>
+Subject: Re: Вопрос: oncall
+Date: Thu, 31 Oct 2024 09:28:36 +0300
+Message-ID: <fixture-0009@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0008@acme.example>
+References: <fixture-0008@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: дежурства в PagerDuty, ротация недельная, смена в понедельник в 10:00.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> Как устроены дежурства?
+
+From ivan.petrov@acme.example Thu Oct 31 13:07:01 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Re: Вопрос: postgres
+Date: Thu, 31 Oct 2024 16:07:01 +0300
+Message-ID: <fixture-0001@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0000@acme.example>
+References: <fixture-0000@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: бэкапы постгреса идут в 03:00 через wal-g в s3://acme-backups/pg.
+
+Проверка восстановления — каждое первое воскресенье месяца.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> Где лежат бэкапы постгреса и когда они делаются?
+
+From ivan.petrov@acme.example Mon Nov 04 06:26:22 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Екатерина Морозова <ekaterina.morozova@acme.example>
+Subject: Re: Вопрос: secrets
+Date: Mon, 04 Nov 2024 09:26:22 +0300
+Message-ID: <fixture-0011@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0010@acme.example>
+References: <fixture-0010@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: пароли и токены храним только в Vault, путь secret/platform/.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> Куда класть пароли от сервисов?
+
+From ivan.petrov@acme.example Wed Nov 06 06:11:34 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Дмитрий Орлов <dmitry.orlov@acme.example>
+Subject: Re: Vault на stage
+Date: Wed, 06 Nov 2024 09:11:34 +0300
+Message-ID: <fixture-0015@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0014@acme.example>
+References: <fixture-0014@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Временный токен: hvs.wvpwWbgkAd63CSk12uoDJhy1
+Живёт 24 часа. Вопросы по доступам дальше — к Ане.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Fri Nov 08 06:39:47 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Екатерина Морозова <ekaterina.morozova@acme.example>
+Subject: Re: Вопрос: etcd
+Date: Fri, 08 Nov 2024 09:39:47 +0300
+Message-ID: <fixture-0005@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0004@acme.example>
+References: <fixture-0004@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: если etcd тормозит — первым делом смотри fsync latency дисков, на сетевых дисках etcd не живёт.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> etcd тормозит, apiserver отвечает по 5 секунд
+
+From ivan.petrov@acme.example Mon Nov 11 06:45:28 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Елена Соколова <elena.sokolova@acme.example>
+Subject: Re: Доступ на bastion
+Date: Mon, 11 Nov 2024 09:45:28 +0300
+Message-ID: <fixture-0013@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0012@acme.example>
+References: <fixture-0012@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Держи ключ, после окна удали его с ноутбука:
+
+-----BEGIN OPENSSH PRIVATE KEY-----
+Oh+Sh4Vkh8Fi9A2ve3D6M8ArHxC/mupb7gIJXORO3E+cZyqGi+jkJ2/dN2hsqYpGyV8e8T
+XmZqpd5oJqtai/TFGh1YnFFIn2SHSG1lLo1PhxxNMtXNE7cwc0/Bnl6YUZMVHfajRtkhzH
+ww4CwrQH5IH3XGR3a+3yUq9VBwkirIc27ZcQly4r7QGXfu1ZzPBzoz3JP3nU89tl683adf
+gUSPQKWIMzdBsDmcwJmB3F1wPfG6y5s30BiCWMPFF5WXeJaK4IVw02FSUy8qjp8aZBh1Tm
+/7X1WcbfKwfLECNEUZIRe0HmXFYhpeq2NcQ2ILstamFFAZ7k9hrm9m6lesZdjXi24av0Au
+FlCmqR0kYneIM6PKPJXGsYUV1AC0RjkFb7MYXT4TkPalNfMpqWOOstiYkiBptuR4Nk9NHq
+-----END OPENSSH PRIVATE KEY-----
+
+--
+Иван Петров
+Senior SRE, Acme
+
+From ivan.petrov@acme.example Tue Nov 12 08:35:45 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Екатерина Морозова <ekaterina.morozova@acme.example>
+Subject: Re: Вопрос: kubernetes
+Date: Tue, 12 Nov 2024 11:35:45 +0300
+Message-ID: <fixture-0003@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0002@acme.example>
+References: <fixture-0002@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: прод-кластер — prod-eu-1, контекст prod-eu-1-admin; stage — stage-eu-1.
+
+Контекст prod-eu-1-admin выдаётся только дежурным.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> Какие у нас кластеры и контексты kubectl?
+
+From ivan.petrov@acme.example Wed Nov 13 06:19:32 2024
+From: Иван Петров <ivan.petrov@acme.example>
+To: Екатерина Морозова <ekaterina.morozova@acme.example>
+Subject: Re: Вопрос: logs
+Date: Wed, 13 Nov 2024 09:19:32 +0300
+Message-ID: <fixture-0007@acme.example>
+MIME-Version: 1.0
+In-Reply-To: <fixture-0006@acme.example>
+References: <fixture-0006@acme.example>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Привет.
+
+Коротко: логи в Loki хранятся 14 дней, старше — в s3://acme-logs-archive.
+
+--
+Иван Петров
+Senior SRE, Acme
+
+> Сколько храним логи?
+

@@ -1,0 +1,21 @@
+tools: [kubectl, oc, k]
+value_flags: [-n, --namespace, --context, --cluster, --user, --kubeconfig, -l, --selector, -o, --output, -c, --container,
+  -f, --filename, --sort-by, --field-selector, --tail, --since, --since-time, -L, --label-columns, --as, --as-group,
+  --request-timeout, -s, --server, --token, --template, --type, -p, --patch, --replicas, --image, --timeout, --for,
+  --grace-period, --cascade, --selector, --max-log-requests, --address, -k, --kustomize, --subresource, --chunk-size]
+default: mutate
+bare: read
+overrides:
+  - { args: ["--dry-run", "--dry-run=client", "--dry-run=server"], class: read, why: "dry run" }
+  - { path: [delete], args: ["--all", "-A", "--all-namespaces"], class: destructive, why: "mass delete" }
+  - { path: [apply], args: ["--prune", "--force"], class: destructive, why: "apply with prune/force deletes objects" }
+  - { path: [replace], args: ["--force"], class: destructive, why: "replace --force deletes and recreates" }
+tree:
+  get|describe|logs|top|explain|api-resources|api-versions|version|cluster-info|diff|events|wait|port-forward|proxy|completion|plugin|kustomize|alpha: read
+  auth: { _: read, reconcile: mutate }
+  config: { _: read, use-context|set-context|set-cluster|set-credentials|set|unset|rename-context|delete-context|delete-cluster|delete-user: local }
+  rollout: { _: mutate, status|history: read }
+  certificate: mutate
+  apply|create|edit|patch|replace|label|annotate|set|scale|autoscale|expose|run|cordon|uncordon|taint|cp|attach|exec|debug: mutate
+  delete: { _: destructive, pod|pods|po: mutate }
+  drain: destructive

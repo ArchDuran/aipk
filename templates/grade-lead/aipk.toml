@@ -1,0 +1,11 @@
+# Манера и пределы грейда «Lead / Architect». Не компетенция: шаблоны компетенций наследуют его (docs/v2/ARCHITECTURE.md §10).
+[twin]
+id            = "grade-lead"
+display_name  = "Грейд: Lead / Architect"
+kind          = "base"
+version       = "1.0.0"
+grade         = "lead"
+languages     = ["ru", "en"]
+
+[lifecycle]
+status        = "active"

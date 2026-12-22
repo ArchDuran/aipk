@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-service
+  namespace: orders
+  labels: { app: orders-service }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: orders-service } }
+  template:
+    metadata:
+      labels: { app: orders-service }
+    spec:
+      initContainers:
+        - name: migrate
+          image: registry.acme.internal/orders-service:3.8.0
+          command: ["alembic", "upgrade", "head"]
+          env:
+            - name: PGOPTIONS
+              value: "-c lock_timeout=5s"   # без этого миграция кладёт checkout
+      containers:
+        - name: orders-service
+          image: registry.acme.internal/orders-service:3.8.0
+          ports: [{ containerPort: 8000 }]

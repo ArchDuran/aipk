@@ -1,0 +1,13 @@
+{
+  "name": "aipk",
+  "version": "0.3.0",
+  "description": "AIPK — a digital twin of your senior engineer for Claude Code, Codex and other agents (downloads the aipk binary)",
+  "bin": { "aipk": "bin/aipk.js" },
+  "files": ["bin/aipk.js", "checksums.json", "README.md"],
+  "engines": { "node": ">=18" },
+  "os": ["linux", "darwin", "win32"],
+  "cpu": ["x64", "arm64"],
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://aipk.dev",
+  "repository": { "type": "git", "url": "https://github.com/ArchDuran/aipk" }
+}

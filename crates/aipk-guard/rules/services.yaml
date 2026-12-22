@@ -1,0 +1,45 @@
+- tools: [systemctl]
+  value_flags: [-H, --host, -M, --machine, -t, --type, --state, -p, --property, -n, --lines, -o, --output]
+  default: mutate
+  bare: read
+  tree:
+    status|is-active|is-enabled|is-failed|is-system-running|list-units|list-unit-files|list-sockets|list-timers|list-jobs|list-dependencies|show|cat|help|get-default|show-environment: read
+    start|stop|restart|reload|try-restart|reload-or-restart|enable|disable|reenable|mask|unmask|daemon-reload|daemon-reexec|kill|reset-failed|edit|set-property|set-environment|unset-environment|preset|link|revert: mutate
+    isolate|poweroff|reboot|halt|kexec|rescue|emergency|default|suspend|hibernate|soft-reboot: destructive
+- tools: [service]
+  default: mutate
+  overrides:
+    - { path: ["*", status], args: [], class: read, why: "status" }
+- tools: [journalctl]
+  value_flags: [-u, --unit, -n, --lines, --since, --until, -p, --priority, -o, --output, -b, --boot, -t, --identifier, -D, --directory]
+  default: read
+  overrides:
+    - { args: ["--vacuum-size", "--vacuum-size=*", "--vacuum-time", "--vacuum-time=*", "--vacuum-files", "--vacuum-files=*", "--rotate", "--flush"], class: mutate, why: "changes journal files" }
+- tools: [shutdown, reboot, poweroff, halt]
+  default: destructive
+  overrides:
+    - { args: ["-c", "--help"], class: read, why: "cancel or help" }
+- tools: [crontab]
+  default: mutate
+  overrides:
+    - { args: ["-r"], class: destructive, why: "removes the crontab" }
+    - { args: ["-l"], class: read, why: "list" }
+- tools: [kill, pkill, killall]
+  default: mutate
+  overrides:
+    - { args: ["-l", "-L"], class: read, why: "list signals" }
+- tools: [iptables, ip6tables, nft]
+  default: mutate
+  overrides:
+    - { args: ["-L", "--list", "-S", "--list-rules", "list"], class: read, why: "list rules" }
+    - { args: ["-F", "--flush", "-X", "flush"], class: destructive, why: "flushes firewall rules" }
+- tools: [ip]
+  default: read
+  overrides:
+    - { args: ["add", "del", "delete", "set", "flush", "change", "replace"], class: mutate, why: "changes network config" }
+- tools: [ansible, ansible-playbook]
+  value_flags: [-i, --inventory, -l, --limit, -u, --user, -e, --extra-vars, -m, --module-name, -a, --args, -t, --tags, --skip-tags, -f, --forks, --vault-password-file, -b, --become-user, -c, --connection]
+  default: mutate
+  overrides:
+    - { args: ["--check", "-C", "--syntax-check", "--list-hosts", "--list-tasks", "--list-tags", "--version"], class: read, why: "dry run or listing" }
+    - { args: ["ping", "setup"], class: read, why: "fact gathering module" }

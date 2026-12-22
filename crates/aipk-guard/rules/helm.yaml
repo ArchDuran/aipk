@@ -1,0 +1,15 @@
+tools: [helm]
+value_flags: [-n, --namespace, --kube-context, --kubeconfig, -f, --values, --set, --set-string, --set-file, --version,
+  -o, --output, --timeout, --repo, --revision, --max, --post-renderer, --description]
+default: unknown
+bare: read
+overrides:
+  - { args: ["--dry-run", "--dry-run=*"], class: read, why: "dry run" }
+tree:
+  list|ls|status|get|history|hist|template|lint|show|inspect|search|version|env|verify|completion: read
+  diff: read
+  repo: { _: local, list|ls: read }
+  dependency|dep: { _: local, list|ls: read }
+  pull|fetch|package|create|plugin|registry|push: local
+  install|upgrade|rollback: mutate
+  uninstall|delete|del|un: destructive

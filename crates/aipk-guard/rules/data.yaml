@@ -1,0 +1,61 @@
+- tools: [redis-cli, valkey-cli, keydb-cli]
+  value_flags: [-h, -p, -s, -a, -u, -n, --user, --pass, -r, -i, --tls, --cacert, --cert, --key, -c]
+  case_insensitive: true
+  bare: unknown
+  default: mutate
+  overrides:
+    - { args: ["--scan", "--bigkeys", "--memkeys", "--hotkeys", "--latency", "--latency-history", "--stat", "--version", "--help"], class: read, why: "inspection mode" }
+    - { args: ["--rdb", "--pipe"], class: unknown, why: "dump or bulk load" }
+  tree:
+    info|ping|get|mget|keys|scan|ttl|pttl|type|exists|dbsize|strlen|llen|lrange|lindex|hget|hgetall|hmget|hkeys|hvals|hlen|hexists|smembers|scard|sismember|zrange|zrevrange|zcard|zscore|zrank|xlen|xrange|xinfo|monitor|slowlog|latency|lastsave|time|role|echo|object|dump|getrange|bitcount|pubsub|command|lolwut|hello|randomkey|sscan|hscan|zscan|xread: read
+    client: { _: mutate, list|info|getname|id: read }
+    memory: { _: read, purge: mutate }
+    cluster: { _: mutate, info|nodes|slots|shards|keyslot|countkeysinslot|getkeysinslot|myid: read, reset: destructive }
+    config: { _: mutate, get: read }
+    flushall|flushdb|shutdown|debug|swapdb|failover: destructive
+    replicaof|slaveof: destructive
+- tools: [etcdctl]
+  value_flags: [--endpoints, --cacert, --cert, --key, --user, --password, -w, --write-out, --command-timeout, --dial-timeout]
+  default: mutate
+  tree:
+    get|watch|version|check|endpoint|alarm: read
+    member: { _: mutate, list: read }
+    user|role: { _: mutate, list|get: read }
+    lease: { _: mutate, list|timetolive: read }
+    snapshot: { _: read, save: local, restore: destructive }
+    put|txn|compaction|defrag|lock|elect|move-leader|auth: mutate
+    del: destructive
+- tools: [vault]
+  value_flags: [-address, -namespace, -format, -field, -mount]
+  default: mutate
+  tree:
+    status|read|list|version|path-help|print|login: read
+    token: { _: mutate, lookup|capabilities: read, revoke: destructive }
+    kv: { _: mutate, get|list|metadata: read, delete|destroy|metadata-delete: destructive }
+    secrets|auth|policy|audit: { _: mutate, list|read: read, disable: destructive }
+    write|unwrap|operator: mutate
+    delete: destructive
+- tools: [kafka-topics, kafka-topics.sh]
+  value_flags: [--bootstrap-server, --command-config, --topic, --partitions, --replication-factor, --config]
+  default: read
+  overrides:
+    - { args: ["--delete"], class: destructive, why: "deletes a topic" }
+    - { args: ["--create", "--alter"], class: mutate, why: "changes topics" }
+- tools: [kafka-consumer-groups, kafka-consumer-groups.sh]
+  value_flags: [--bootstrap-server, --command-config, --group, --topic, --to-offset, --to-datetime, --by-duration, --shift-by]
+  default: read
+  overrides:
+    - { args: ["--delete", "--delete-offsets"], class: destructive, why: "deletes a group or its offsets" }
+    - { all: ["--reset-offsets", "--execute"], class: mutate, why: "resets offsets" }
+- tools: [kafka-configs, kafka-configs.sh]
+  default: read
+  overrides:
+    - { args: ["--alter"], class: mutate, why: "changes config" }
+- tools: [argocd]
+  value_flags: [--server, --auth-token, --grpc-web-root-path, --revision, -o, --output, --project, -l, --selector, --dest-namespace]
+  default: mutate
+  tree:
+    app: { _: mutate, list|get|diff|history|manifests|resources|logs|wait: read, delete: destructive }
+    cluster|proj|repo|repocreds|cert|gpg|account: { _: mutate, list|get: read, rm|delete: destructive }
+    version|context|completion: read
+    login|logout|relogin: local

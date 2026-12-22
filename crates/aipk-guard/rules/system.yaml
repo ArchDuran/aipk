@@ -1,0 +1,31 @@
+# Everyday programs. `analyzer: paths` decides by arguments: absolute paths outside /tmp make it mutate
+# (with -r/-R: destructive for rm/chmod/chown), relative paths stay local.
+- tools: [ls, pwd, whoami, id, date, uptime, hostname, uname, history, df, free, top, htop, ps, which, type, whereis, echo, printf,
+          clear, tree, du, cat, less, more, head, tail, wc, file, stat, bat, grep, egrep, fgrep, rg, ag, ack, fd, jq, sort, uniq, diff,
+          cmp, comm, cut, tr, awk, gawk, column, nl, rev, tac, base64, xxd, hexdump, od, strings, sha1sum, sha256sum, sha512sum,
+          md5sum, cksum, dig, nslookup, host, ping, ping6, traceroute, tracepath, mtr, ss, netstat, lsof, dmesg, openssl, "true",
+          "false", test, "[", sleep, tmux, screen, stern, k9s, kubectx, kubens, aipk, man, info, help, env, printenv, nproc, lscpu,
+          lsblk, blkid, findmnt, mount, vmstat, iostat, iotop, watch, realpath, dirname, basename, readlink, seq, yes, expr, bc,
+          locale, tty, groups, last, w, who, getent, nc, telnet, curlie, httpie, http, xargs, time, ssh-add, cal,
+          kubeconform, kubeval, conftest, shellcheck, hadolint, yamllint, promtool, amtool, logcli]
+  default: read
+  overrides:
+    - { path: [tmux], args: ["kill-server", "kill-session"], class: local, why: "local session" }
+- tools: [vim, vi, nvim, nano, emacs, code, codium, subl, micro, hx, cargo, rustc, rustup, go, pip, pip3, pytest, ruff, mypy,
+          black, isort, flake8, pylint, pyright, tox, nox, coverage, dotnet, java, javac, gcc, g++, clang, cmake, ninja, tsc,
+          eslint, prettier, stylelint, jest, vitest, mocha, playwright, cypress, vite, webpack, rollup, esbuild, turbo, next,
+          storybook, lint-staged, pre-commit, direnv, asdf, mise, brew, kind, minikube, k3d, sops, age, cosign, trivy, grype,
+          syft, ssh-keygen, gpg]
+  default: local
+# File utilities: decided by their path arguments (analyzer `paths`).
+- tools: [mkdir, touch, cp, mv, ln, install, rsync, scp, tee, wget, sed, yq, tar, unzip, zip, gzip, gunzip, bzip2, xz, zstd, patch,
+          chmod, chown, chgrp, rm, rmdir, unlink, find, truncate, dd]
+  default: local
+  analyzer: paths
+- tools: [mkfs, mkfs.ext4, mkfs.xfs, mkfs.btrfs, mkfs.vfat, mke2fs, mkswap, wipefs, shred, fdisk, sfdisk, gdisk, sgdisk, parted, cryptsetup, lvremove, vgremove, pvremove, zpool, zfs]
+  default: destructive
+  overrides:
+    - { args: ["-l", "--list", "list", "status", "--help"], class: read, why: "listing" }
+- tools: [curl]
+  default: read
+  analyzer: curl

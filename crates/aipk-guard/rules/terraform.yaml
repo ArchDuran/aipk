@@ -1,0 +1,15 @@
+tools: [terraform, tofu, terragrunt]
+value_flags: [-var, -var-file, -target, -replace, -out, -state, -backend-config, -lock-timeout, -parallelism]
+default: unknown
+bare: read
+overrides:
+  - { path: [apply], args: ["-destroy"], class: destructive, why: "apply -destroy" }
+  - { path: [plan], args: ["-destroy"], class: read, why: "plan only" }
+  - { path: [fmt], args: ["-check", "-diff"], class: read, why: "fmt check" }
+tree:
+  validate|plan|show|output|providers|graph|version|console|login|logout|metadata|test: read
+  init|get|fmt: local
+  state: { _: read, list|show|pull: read, mv|replace-provider: mutate, rm|push: destructive }
+  workspace: { _: read, list|show|select: read, new: mutate, delete: destructive }
+  apply|import|taint|untaint|refresh|force-unlock: mutate
+  destroy: destructive

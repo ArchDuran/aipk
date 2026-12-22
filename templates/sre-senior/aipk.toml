@@ -1,0 +1,14 @@
+# Базовый сотрудник: SRE уровня senior (docs/v2/ARCHITECTURE.md §10, VISION §3.6).
+# Знания и запреты — из официальной документации и публичных постмортемов, каждый claim с URL и цитатой.
+[twin]
+id            = "sre-senior"
+display_name  = "SRE (senior)"
+kind          = "base"
+version       = "1.0.0"
+grade         = "senior"
+competencies  = ["sre", "kubernetes", "postgres", "kafka", "linux", "observability", "incident-response"]
+languages     = ["ru", "en"]
+extends       = ["template:grade-senior@^1"]
+
+[lifecycle]
+status        = "draft"

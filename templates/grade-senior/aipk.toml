@@ -1,0 +1,11 @@
+# Манера и пределы грейда «Senior». Не компетенция: шаблоны компетенций наследуют его (docs/v2/ARCHITECTURE.md §10).
+[twin]
+id            = "grade-senior"
+display_name  = "Грейд: Senior"
+kind          = "base"
+version       = "1.0.0"
+grade         = "senior"
+languages     = ["ru", "en"]
+
+[lifecycle]
+status        = "active"

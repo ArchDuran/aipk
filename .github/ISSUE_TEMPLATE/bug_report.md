@@ -16,7 +16,7 @@ labels: bug
 **Environment**
 - AIPK version (`aipk --version`):
 - OS/arch:
-- Backend (ollama / vLLM / OpenAI-compatible / other):
+- Agent and its version (Claude Code / Codex / Cursor / Gemini CLI / Hermes / VS Code):
 
 **Logs / output**
 

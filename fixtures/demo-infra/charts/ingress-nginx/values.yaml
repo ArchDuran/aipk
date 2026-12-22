@@ -1,0 +1,8 @@
+# helm upgrade ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx -f values.yaml --atomic --timeout 10m
+# Без --atomic однажды остались без ингресса на 15 минут.
+controller:
+  replicaCount: 3
+  config:
+    proxy-read-timeout: "3600"   # websocket чата поддержки
+  metrics:
+    enabled: true

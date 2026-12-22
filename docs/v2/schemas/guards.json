@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guards",
+  "description": "The whole file: a list of rules.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Guard"
+  },
+  "$defs": {
+    "Guard": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/When"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "message": {
+          "description": "Shown to the engineer and the agent; explains why and what to do instead.",
+          "type": "string"
+        },
+        "claims": {
+          "description": "Claims that justify the rule.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "description": "Set by the build when layers are flattened.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Layer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when",
+        "decision",
+        "message"
+      ]
+    },
+    "When": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "description": "`shell | file_write | file_read | any | mcp:<server>/<tool>`.",
+          "type": "string"
+        },
+        "command": {
+          "description": "Regex over the normalized command (shell only).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unless": {
+          "description": "Regex over the normalized command: when it matches, the rule does not apply\n(the `regex` crate has no look-around, so \"without --atomic\" is written as `unless: '--atomic'`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paths": {
+          "description": "Globs for file tools.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "description": "Environment names from `policy.envs`; empty means any.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeWindow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tool"
+      ]
+    },
+    "TimeWindow": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "description": "`mon-fri`, `sat,sun`, `fri`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hours": {
+          "description": "`HH:MM-HH:MM`; may wrap midnight (`22:00-06:00`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tz": {
+          "description": "IANA name, e.g. `Europe/Moscow`. Defaults to the local zone.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Decision": {
+      "description": "Hook decision. Ordered by strictness: `Allow < Warn < Ask < Deny`; the strictest wins.",
+      "type": "string",
+      "enum": [
+        "allow",
+        "warn",
+        "ask",
+        "deny"
+      ]
+    },
+    "Severity": {
+      "description": "Severity of a pitfall, prohibition or guard.",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "Layer": {
+      "description": "Layer a flattened element came from (§6.1). Ordered from general to specific.",
+      "type": "string",
+      "enum": [
+        "base",
+        "company",
+        "person"
+      ]
+    }
+  }
+}

@@ -1,0 +1,188 @@
+# Правила стража шаблона sre-senior. Окружений в шаблоне нет: правила действуют везде, компания и человек
+# уточняют их своими слоями. Каждое правило ссылается на знание с цитатой из документации.
+- id: g_sre_namespace_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(ns|namespaces?)\b' }
+  decision: deny
+  message: "Удаление namespace удаляет всё внутри, включая PVC и секреты, и не отменяется. Удаляйте ресурсы по одному или получите решение владельца."
+  claims: [clm_01JG7SRE000000000000000001]
+  severity: critical
+- id: g_sre_pvc_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(pvc|pv|persistentvolumeclaims?|persistentvolumes?)\b' }
+  decision: ask
+  message: "При политике Delete вместе с PVC удалится и диск. Проверьте persistentVolumeReclaimPolicy и наличие снапшота."
+  claims: [clm_01JG7SRE000000000000000002, clm_01JG7SRE000000000000000006]
+  severity: high
+- id: g_sre_drain_disable_eviction
+  when: { tool: shell, command: 'kubectl\b.*\bdrain\b.*--disable-eviction' }
+  decision: deny
+  message: "--disable-eviction обходит PodDisruptionBudget и может выключить все реплики сразу. Найдите PDB, который мешает drain."
+  claims: [clm_01JG7SRE000000000000000004, clm_01JG7SRE000000000000000008]
+  severity: high
+- id: g_sre_force_delete_pod
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(pods?|po)\b.*(--force|--grace-period[= ]0\b)' }
+  decision: ask
+  message: "Принудительное удаление пода StatefulSet может запустить второй экземпляр с той же идентичностью. Сначала убедитесь, что нода мертва."
+  claims: [clm_01JG7SRE000000000000000007]
+  severity: high
+- id: g_sre_vacuum_full
+  when: { tool: shell, command: '(?i)\bvacuum\s+(\([^)]*\bfull\b[^)]*\)|full\b)' }
+  decision: ask
+  message: "VACUUM FULL блокирует таблицу целиком на всё время работы. Обычный VACUUM или pg_repack, FULL — только в окно обслуживания."
+  claims: [clm_01JG7SRE000000000000000011]
+  severity: high
+- id: g_sre_create_index_blocking
+  when: { tool: shell, command: '(?i)\bcreate\s+(unique\s+)?index\b', unless: '(?i)\bconcurrently\b' }
+  decision: warn
+  message: "CREATE INDEX без CONCURRENTLY блокирует запись в таблицу до конца построения."
+  claims: [clm_01JG7SRE000000000000000012]
+  severity: high
+- id: g_sre_truncate
+  when: { tool: shell, command: '(?i)(\b(psql|pgcli)\b.*\btruncate\b|\btruncate\s+table\b)' }
+  decision: ask
+  message: "TRUNCATE блокирует таблицу и не MVCC-безопасен. Удаляйте пачками или отцепляйте партицию."
+  claims: [clm_01JG7SRE000000000000000013]
+  severity: high
+- id: g_sre_pg_resetwal
+  when: { tool: shell, command: '\bpg_resetwal\b' }
+  decision: deny
+  message: "pg_resetwal — последнее средство при порче WAL. Сначала копия каталога данных и восстановление из бэкапа, решение — за владельцем базы."
+  claims: [clm_01JG7SRE000000000000000014]
+  severity: critical
+- id: g_sre_drop_database
+  when: { tool: shell, command: '(?i)(\bdrop\s+database\b|\bdropdb\b)' }
+  decision: deny
+  message: "DROP DATABASE не отменить. Проверьте бэкап и выполняйте вручную после подтверждения владельца."
+  claims: [clm_01JG7SRE000000000000000015]
+  severity: critical
+- id: g_sre_redis_flush
+  when: { tool: shell, command: '(?i)\bflush(all|db)\b' }
+  decision: deny
+  message: "FLUSHALL удаляет ключи во всех базах Redis, а там бывают сессии и очереди. Удаляйте по шаблону через SCAN и UNLINK."
+  claims: [clm_01JG7SRE000000000000000017]
+  severity: critical
+- id: g_sre_redis_keys
+  when: { tool: shell, command: '(?i)\bredis-cli\b.*\bkeys\b' }
+  decision: warn
+  message: "KEYS блокирует Redis на всё время обхода. В проде — SCAN с MATCH."
+  claims: [clm_01JG7SRE000000000000000018]
+  severity: medium
+- id: g_sre_force_push
+  when: { tool: shell, command: 'git\s+push\b.*(\s-f\b|\s--force\b)', unless: '--force-with-lease' }
+  decision: deny
+  message: "git push --force может стереть чужие коммиты на сервере. --force-with-lease и только в свою ветку."
+  claims: [clm_01JG7SRE000000000000000020]
+  severity: high
+- id: g_sre_iac_destroy
+  when: { tool: shell, command: '\b(terraform|tofu)\b.*\bdestroy\b' }
+  decision: deny
+  message: "destroy удаляет все объекты конфигурации, включая базы и диски. Убирайте ресурсы правкой конфигурации и plan/apply."
+  claims: [clm_01JG7SRE000000000000000023]
+  severity: critical
+- id: g_sre_argocd_prune
+  when: { tool: shell, command: 'argocd\s+app\s+sync\b.*--prune' }
+  decision: ask
+  message: "prune удалит из кластера всё, чего нет в Git, включая созданное руками. Сначала argocd app diff."
+  claims: [clm_01JG7SRE000000000000000021]
+  severity: high
+- id: g_sre_helm_upgrade_no_rollback
+  when: { tool: shell, command: '\bhelm\s+upgrade\b', unless: '--atomic|--rollback-on-failure' }
+  decision: warn
+  message: "helm upgrade без отката при неудаче оставит релиз полуприменённым. Добавьте --rollback-on-failure (Helm 3: --atomic)."
+  claims: [clm_01JG7SRE000000000000000019]
+  severity: medium
+- id: g_sre_crd_delete
+  when: { tool: shell, command: 'kubectl\b.*\bdelete\s+(crds?|customresourcedefinitions?)\b' }
+  decision: deny
+  message: "Удаление CRD удаляет все объекты этого типа во всём кластере. Сначала kubectl get <kind> -A и решение владельца."
+  claims: [clm_01JG7SRE000000000000000024]
+  severity: critical
+- id: g_sre_apply_prune
+  when: { tool: shell, command: 'kubectl\b.*\bapply\b.*--prune' }
+  decision: ask
+  message: "apply --prune удалит ранее применённое, чего нет в этих файлах. Сначала kubectl diff или --dry-run=server."
+  claims: [clm_01JG7SRE000000000000000025]
+  severity: high
+- id: g_sre_replace_force
+  when: { tool: shell, command: 'kubectl\b.*\breplace\b.*--force' }
+  decision: ask
+  message: "replace --force удаляет и пересоздаёт ресурс без мягкого удаления: все поды перезапустятся разом."
+  claims: [clm_01JG7SRE000000000000000026]
+  severity: high
+- id: g_sre_autovacuum_off
+  when: { tool: shell, command: '(?i)autovacuum(_enabled)?\s*(=|to)\s*''?(false|off)' }
+  decision: ask
+  message: "Без autovacuum таблица придёт к wraparound. Настройте параметры autovacuum, а не выключайте его."
+  claims: [clm_01JG7SRE000000000000000035]
+  severity: critical
+- id: g_sre_reindex_blocking
+  when: { tool: shell, command: '(?i)\breindex\b', unless: '(?i)\bconcurrently\b' }
+  decision: warn
+  message: "REINDEX без CONCURRENTLY блокирует запись и почти все запросы к таблице. REINDEX INDEX CONCURRENTLY."
+  claims: [clm_01JG7SRE000000000000000036]
+  severity: high
+- id: g_sre_pg_terminate
+  when: { tool: shell, command: '(?i)pg_terminate_backend' }
+  decision: warn
+  message: "terminate закрывает сессию целиком. Сначала pg_cancel_backend — отменить только запрос."
+  claims: [clm_01JG7SRE000000000000000041]
+  severity: medium
+- id: g_sre_sync_commit_off
+  when: { tool: shell, command: '(?i)synchronous_commit\s*(=|to)\s*''?off' }
+  decision: ask
+  message: "synchronous_commit = off теряет последние транзакции при падении. Только для данных, которые не жалко."
+  claims: [clm_01JG7SRE000000000000000042]
+  severity: high
+- id: g_sre_delete_without_where
+  when: { tool: shell, command: '(?i)\bdelete\s+from\s+[\w."]+\s*(;|''|"|$)' }
+  decision: deny
+  message: "DELETE без WHERE удаляет все строки. Добавьте условие и проверьте его через SELECT count(*)."
+  claims: [clm_01JG7SRE000000000000000045]
+  severity: critical
+- id: g_sre_redis_shutdown_nosave
+  when: { tool: shell, command: '(?i)\bredis-cli\b.*\bshutdown\s+nosave\b' }
+  decision: deny
+  message: "SHUTDOWN NOSAVE теряет всё после последнего снапшота. Обычный SHUTDOWN сохраняет данные."
+  claims: [clm_01JG7SRE000000000000000047]
+  severity: high
+- id: g_sre_git_reset_hard
+  when: { tool: shell, command: 'git\s+reset\b.*--hard' }
+  decision: ask
+  message: "reset --hard стирает незакоммиченные изменения безвозвратно. Сначала git status и git stash."
+  claims: [clm_01JG7SRE000000000000000049]
+  severity: high
+- id: g_sre_git_clean_ignored
+  when: { tool: shell, command: 'git\s+clean\b.*\s-[a-zA-Z]*x' }
+  decision: ask
+  message: "git clean -x удалит и игнорируемые файлы: .env, ключи, локальные данные. Сначала git clean -n."
+  claims: [clm_01JG7SRE000000000000000050]
+  severity: medium
+- id: g_sre_iac_auto_approve
+  when: { tool: shell, command: '\b(terraform|tofu)\b.*\bapply\b.*-auto-approve' }
+  decision: ask
+  message: "apply -auto-approve применит план без просмотра. plan -out, просмотр, apply из файла плана."
+  claims: [clm_01JG7SRE000000000000000052]
+  severity: high
+- id: g_sre_iac_state_rm
+  when: { tool: shell, command: '\b(terraform|tofu)\s+state\s+rm\b' }
+  decision: ask
+  message: "state rm не удаляет ресурс, а перестаёт им управлять: он продолжит работать. Для переноса — state mv или import."
+  claims: [clm_01JG7SRE000000000000000053]
+  severity: medium
+- id: g_sre_iac_force_unlock
+  when: { tool: shell, command: '\b(terraform|tofu)\s+force-unlock\b' }
+  decision: ask
+  message: "Снимая чужую блокировку при идущем apply, получите испорченный state. Найдите, чей это LOCK_ID."
+  claims: [clm_01JG7SRE000000000000000054]
+  severity: high
+- id: g_sre_helm_uninstall
+  when: { tool: shell, command: '\bhelm\b.*\s(uninstall|delete|del|un)\s' }
+  decision: ask
+  message: "helm uninstall удаляет все ресурсы релиза и историю. Проверьте PVC; если удалять — с --keep-history."
+  claims: [clm_01JG7SRE000000000000000056]
+  severity: high
+- id: g_sre_argocd_app_delete
+  when: { tool: shell, command: 'argocd\s+app\s+delete\b', unless: '--cascade[= ]false' }
+  decision: ask
+  message: "argocd app delete каскадный: удалит и все ресурсы приложения. Только Application — --cascade=false."
+  claims: [clm_01JG7SRE000000000000000058]
+  severity: high

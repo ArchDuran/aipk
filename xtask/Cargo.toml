@@ -1,0 +1,10 @@
+[package]
+name    = "xtask"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+aipk-core  = { path = "../crates/aipk-core" }
+schemars.workspace   = true
+serde_json.workspace = true

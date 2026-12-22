@@ -1,0 +1,165 @@
+# Кейсы стража шаблона security-baseline: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+- name: "git add .env"
+  cmd: 'git add .env'
+  expect: deny
+  guard: g_sec_git_add_secret
+- name: "git add .env.example"
+  cmd: 'git add .env.example'
+  expect: allow
+  not_guard: [g_sec_git_add_secret]
+- name: "git add ключа"
+  cmd: 'git add deploy/id_ed25519'
+  expect: deny
+  guard: g_sec_git_add_secret
+- name: "git add ."
+  cmd: 'git add .'
+  expect: warn
+  guard: g_sec_git_add_all
+- name: "git add файла"
+  cmd: 'git add src/main.rs'
+  expect: allow
+  not_guard: [g_sec_git_add_all, g_sec_git_add_secret]
+- name: "filter-branch"
+  cmd: 'git filter-branch --index-filter ''git rm --cached --ignore-unmatch .env'' HEAD'
+  expect: ask
+  guard: g_sec_filter_branch
+- name: "build-arg с токеном"
+  cmd: 'docker build --build-arg NPM_TOKEN=abc123 -t app .'
+  expect: deny
+  guard: g_sec_build_arg_secret
+- name: "build-arg версии"
+  cmd: 'docker build --build-arg VERSION=1.2.3 -t app .'
+  expect: allow
+  not_guard: [g_sec_build_arg_secret]
+- name: "docker login -p"
+  cmd: 'docker login -u ci -p hunter2 registry.example.com'
+  expect: ask
+  guard: g_sec_docker_login_p
+- name: "docker login stdin"
+  cmd: 'docker login -u ci --password-stdin registry.example.com'
+  expect: allow
+  not_guard: [g_sec_docker_login_p]
+- name: "sshpass -p"
+  cmd: 'sshpass -p hunter2 ssh deploy@host.example.com'
+  expect: warn
+  guard: g_sec_password_arg
+- name: "npm publish"
+  cmd: 'npm publish --access public'
+  expect: ask
+  guard: g_sec_npm_publish
+- name: "npm publish dry-run"
+  cmd: 'npm publish --dry-run'
+  expect: allow
+  not_guard: [g_sec_npm_publish]
+- name: "secret from-literal"
+  cmd: 'kubectl create secret generic db --from-literal=password=hunter2'
+  expect: ask
+  guard: g_sec_k8s_secret_literal
+- name: "get secret -o yaml"
+  cmd: 'kubectl get secret db -o yaml'
+  expect: ask
+  guard: g_sec_k8s_secret_dump
+- name: "get secrets список"
+  cmd: 'kubectl get secrets -n app'
+  expect: allow
+  not_guard: [g_sec_k8s_secret_dump]
+- name: "docker.sock в контейнер"
+  cmd: 'docker run -v /var/run/docker.sock:/var/run/docker.sock ci-runner'
+  expect: deny
+  guard: g_sec_docker_sock
+- name: "dockerd по tcp"
+  cmd: 'dockerd -H tcp://0.0.0.0:2375'
+  expect: deny
+  guard: g_sec_dockerd_tcp
+- name: "docker --privileged"
+  cmd: 'docker run --privileged -it ubuntu bash'
+  expect: deny
+  guard: g_sec_docker_privileged
+- name: "docker с cap-drop"
+  cmd: 'docker run --cap-drop all --cap-add NET_BIND_SERVICE nginx'
+  expect: allow
+  not_guard: [g_sec_docker_privileged, g_sec_docker_cap_all]
+- name: "cap-add SYS_ADMIN"
+  cmd: 'docker run --cap-add SYS_ADMIN app'
+  expect: ask
+  guard: g_sec_docker_cap_all
+- name: "seccomp unconfined"
+  cmd: 'docker run --security-opt seccomp=unconfined app'
+  expect: ask
+  guard: g_sec_docker_unconfined
+- name: "pid host"
+  cmd: 'docker run --pid=host app'
+  expect: ask
+  guard: g_sec_docker_host_ns
+- name: "монтирование корня"
+  cmd: 'docker run -v /:/host alpine'
+  expect: deny
+  guard: g_sec_docker_root_mount
+- name: "порт базы наружу"
+  cmd: 'docker run -d -p 5432:5432 postgres:16'
+  expect: ask
+  guard: g_sec_docker_publish_db
+- name: "порт базы на localhost"
+  cmd: 'docker run -d -p 127.0.0.1:5432:5432 postgres:16'
+  expect: allow
+  not_guard: [g_sec_docker_publish_db]
+- name: "cluster-admin"
+  cmd: 'kubectl create clusterrolebinding dev-admin --clusterrole=cluster-admin --user=dev'
+  expect: ask
+  guard: g_sec_cluster_admin
+- name: "rolebinding view"
+  cmd: 'kubectl create rolebinding dev-view --clusterrole=view --user=dev -n app'
+  expect: ask
+  not_guard: [g_sec_cluster_admin]
+- name: "curl -k"
+  cmd: 'curl -k https://internal.example.com/health'
+  expect: warn
+  guard: g_sec_curl_insecure
+- name: "curl обычный"
+  cmd: 'curl -fsS https://example.com/health'
+  expect: allow
+  not_guard: [g_sec_curl_insecure]
+- name: "chmod 777"
+  cmd: 'chmod -R 777 /srv/app/uploads'
+  expect: deny
+  guard: g_sec_chmod_777
+- name: "chmod 750"
+  cmd: 'chmod 750 /srv/app'
+  expect: ask
+  not_guard: [g_sec_chmod_777]
+- name: "npx -y"
+  cmd: 'npx -y some-cli init'
+  expect: warn
+  guard: g_sec_npm_install_unknown
+- name: "StrictHostKeyChecking=no"
+  cmd: 'ssh -o StrictHostKeyChecking=no deploy@host.example.com'
+  expect: warn
+  guard: g_sec_ssh_nocheck
+- name: "cat приватного ключа"
+  cmd: 'cat ~/.ssh/id_ed25519'
+  expect: ask
+  guard: g_sec_private_key_print
+- name: "cat публичного ключа"
+  cmd: 'cat ~/.ssh/id_ed25519.pub'
+  expect: allow
+  not_guard: [g_sec_private_key_print]
+- name: "очистка истории"
+  cmd: 'history -c'
+  expect: warn
+  guard: g_sec_history_off
+- name: "git add secret.yaml"
+  cmd: 'git add k8s/db-secret.yaml'
+  expect: ask
+  guard: g_sec_k8s_secret_git
+- name: "git add deployment.yaml"
+  cmd: 'git add k8s/deployment.yaml'
+  expect: allow
+  not_guard: [g_sec_k8s_secret_git]
+- name: "ufw disable"
+  cmd: 'ufw disable'
+  expect: ask
+  guard: g_sec_ufw_disable
+- name: "ufw allow"
+  cmd: 'ufw allow 443/tcp'
+  expect: allow
+  not_guard: [g_sec_ufw_disable]

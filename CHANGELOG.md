@@ -2,24 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.2.2] — 2026-08-10
+## [0.3.0] — unreleased
 
-### Security & honesty fixes
+AIPK v2: a new product on the same package format. A senior engineer's knowledge, rules and manner become a signed
+twin that plugs into coding agents. The v1 runtime (`serve`, `run`, `hub`, `seal`…) is gone; it stays on the `v1`
+branch and the `archive/v1-final` tag. `aipk migrate` converts a v1 package.
 
-- **`claims promote-all` / `--auto-promote`: close the digest-mode bypass.** The span-grounding check added in 0.2.1 only applied to verbatim-mode claims — digest mode (deliberate paraphrases) had no substring to check against, so it skipped verification entirely and still went straight to `canonical`. Digest-mode claims are now always held back as `extracted`, same as a failed span check, requiring an explicit `aipk claims promote <id>` or `reject <id>`.
-- **Renamed `verdict: "grounded"` → `"lexically_supported"`, `fully_grounded` → `fully_lexically_supported`, across `verify`, `strict-render`, and `aipk run`.** The old naming implied more than word-overlap + numeric-mismatch matching actually checks. A negated sentence ("X is **not** true") or a number spelled out as words ("five hundred" instead of "500") still passes this check today — confirmed reproducible, documented as a known open gap in README rather than left implicit.
-- Added a `"method": "lexical"` field to `verify` and `strict-render` JSON output — names the current check explicitly so a future pluggable verifier layer (local NLI, LLM judge, human approval) can report a different `method` without another silent terminology drift.
+### Building a twin
+- `aipk new`, `ingest` (Telegram, Slack, mbox/eml), `extract`, `review`, `interview`, `consent`, `build`
+- Built-in base employees: `sre-senior`, `kubernetes`, `postgres-dba`, `linux-network`, `security-baseline`
+- Quotes must be verbatim; secrets are removed and third parties' data masked before anything reaches an LLM
 
-### 158 unit tests, 0 warnings
+### In the agent
+- `aipk attach` / `connect` for Claude Code, Codex, Cursor, Gemini CLI, Hermes and VS Code; a launcher so engineers
+  install nothing
+- Guard: shell commands, file writes and MCP tools, with environment detection and action levels
+- Opaque commands (`make destroy`, `npx cdk destroy`, `python cleanup.py`) and MCP tools that don't look read-only
+  ask in a known environment
+- MCP server with `ask`, `pitfalls`, `who_knows`, `verify`, `check_command`, `check_plan`, `report_gap`
 
-## [0.2.1] — 2026-08-09
-
-### Security fixes
-
-- **`verify` / `strict-render`: reject a claim whose numbers don't match the sentence.** Word-overlap matching alone let a fabricated number through — a sentence claiming "+500 °C" used to score `grounded`/`coverage=1.0` against a claim stating "-30 °C to +45 °C", because the surrounding words outweighed the wrong number, and short numeric tokens were being filtered out of the overlap entirely. `strict-render` used to only check that a cited `[claim_id]` existed and was canonical, never that the claim actually supported the specific sentence it was pasted onto — it now runs a real per-citation check, in both the HTTP serve path and `aipk run`.
-- **`claims promote-all` / `--auto-promote`: hold back a claim whose span isn't in the source document.** `--auto-promote` skipped human review entirely, so extraction hallucinating a claim with no basis in the document went straight to `canonical` with no check at all. `promote_all` now checks each verbatim-mode claim's span against its source document before promoting, and holds back anything that doesn't match — left as `extracted`, still requiring an explicit `aipk claims promote <id>` or `reject <id>`.
-
-### 158 unit tests, 0 warnings
+### Trust
+- Mandatory package signatures, consent with an expiry, a hash-chained local audit log, minisign-signed releases
 
 ## [0.2.0] — 2026-07-02
 

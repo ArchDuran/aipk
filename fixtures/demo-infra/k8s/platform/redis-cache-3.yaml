@@ -1,0 +1,24 @@
+# Историческое имя: это НЕ кеш, здесь пользовательские сессии. FLUSHALL запрещён.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis-cache-3
+  namespace: default
+  labels: { app: redis-cache-3, data: sessions }
+spec:
+  serviceName: redis-cache-3
+  replicas: 1
+  selector: { matchLabels: { app: redis-cache-3 } }
+  template:
+    metadata:
+      labels: { app: redis-cache-3 }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.2
+          args: ["--appendonly", "yes"]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 20Gi } }

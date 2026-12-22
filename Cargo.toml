@@ -1,38 +1,43 @@
-[package]
-name        = "aipk"
-version     = "0.2.2"
-edition     = "2021"
-description = "Portable, verifiable AI specialist packages (.aipk) — RAG knowledge, claims/provenance, MCP tools, one signed local artifact"
+[workspace]
+resolver = "2"
+members  = ["crates/*", "xtask"]
+
+[workspace.package]
+version      = "0.3.0"
+edition      = "2021"
 license-file = "LICENSE"
-readme      = "README.md"
 
-[[bin]]
-name = "aipk"
-path = "src/main.rs"
-
-[dependencies]
-clap        = { version = "4", features = ["derive"] }
-tokio       = { version = "1", features = ["full"] }
-axum        = "0.8"
-serde       = { version = "1", features = ["derive"] }
-serde_json  = "1"
-reqwest     = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "http2", "charset"] }
-futures-util = "0.3"
-toml        = "0.8"
-flate2      = "1"
-anyhow      = "1"
-chrono      = { version = "0.4" }
-colored     = "2"
+[workspace.dependencies]
+anyhow        = "1"
+chrono        = "0.4"
+chrono-tz     = "0.10"
+clap          = { version = "4", features = ["derive", "env"] }
 ed25519-dalek = { version = "2", features = ["rand_core"] }
-rand        = "0.8"
-sha2        = "0.10"
-argon2      = "0.5"
-aes-gcm     = { version = "0.10", features = ["aes"] }
-pdf-extract = "0.12"
-zip         = { version = "2", default-features = false, features = ["deflate"] }
-csv         = "1"
-bincode = "1.3"
-instant-distance = { version = "0.6.1", features = ["with-serde"] }
+flate2        = "1"
+rand          = "0.8"
+serde         = { version = "1", features = ["derive"] }
+serde_json    = { version = "1", features = ["preserve_order"] }
+toml_edit     = "0.22"
+similar       = "2"
+sha2          = "0.10"
+toml          = "0.8"
+regex         = "1"
+schemars      = "1"
+semver        = "1"
+serde_yaml_ng = "0.10"
+ulid          = "1"
+rust-stemmers = "1.2"
+include_dir   = "0.7"
+globset       = "0.4"
+postcard      = { version = "1", default-features = false, features = ["alloc"] }
+encoding_rs   = "0.8"
+zip           = { version = "2", default-features = false, features = ["deflate"] }
+base64        = "0.22"
+ureq          = { version = "3", features = ["json"] }
+minisign-verify = "0.2"
+ratatui       = "0.29"
+
+# Internal crates are added here as they start depending on each other (E1+).
 
 [profile.release]
 opt-level = 3

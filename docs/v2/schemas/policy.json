@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "$ref": "#/$defs/Identity",
+      "default": {
+        "source": "git_email"
+      }
+    },
+    "groups": {
+      "description": "Group name → email globs.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "envs": {
+      "description": "Environment name → how to recognise it.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/EnvDetect"
+      }
+    },
+    "visibility": {
+      "$ref": "#/$defs/VisibilityPolicy",
+      "default": {
+        "default_max": "team"
+      }
+    },
+    "actions": {
+      "$ref": "#/$defs/Actions",
+      "default": {
+        "default_level": 1
+      }
+    },
+    "answers": {
+      "$ref": "#/$defs/AnswersPolicy",
+      "default": {
+        "min_confidence": 0.550000011920929,
+        "on_uncovered": "escalate",
+        "draft_claims": "mark"
+      }
+    },
+    "escalation": {
+      "description": "Who to send uncovered questions to, in order.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "layers": {
+      "$ref": "#/$defs/LayersPolicy",
+      "default": {}
+    },
+    "hints": {
+      "description": "What the twin adds to the agent's context on its own (E4-08).",
+      "$ref": "#/$defs/HintsPolicy",
+      "default": {
+        "session": true,
+        "prompts": true
+      }
+    },
+    "audit": {
+      "description": "What goes into the local audit log (§8.3, E8-02).",
+      "$ref": "#/$defs/AuditPolicy",
+      "default": {
+        "allow": false,
+        "questions": false,
+        "commands": true
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Identity": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/IdentitySource",
+          "default": "git_email"
+        }
+      },
+      "additionalProperties": false
+    },
+    "IdentitySource": {
+      "oneOf": [
+        {
+          "description": "Local mode: `git config user.email`.",
+          "type": "string",
+          "const": "git_email"
+        },
+        {
+          "description": "Stage 2: the server's SSO.",
+          "type": "string",
+          "const": "sso"
+        }
+      ]
+    },
+    "EnvDetect": {
+      "description": "Every list is a set of globs; an environment matches when any detector matches.",
+      "type": "object",
+      "properties": {
+        "kube_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hostname": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "git_branch": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aws_profile": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "VisibilityPolicy": {
+      "type": "object",
+      "properties": {
+        "default_max": {
+          "description": "What an unknown user sees.",
+          "$ref": "#/$defs/Visibility",
+          "default": "team"
+        },
+        "grants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VisibilityGrant"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Visibility": {
+      "description": "Visibility of a claim or source. Ordered: `Public < Team < Restricted < Secret`.\n`Secret` is never written into a package (§5.2).",
+      "type": "string",
+      "enum": [
+        "public",
+        "team",
+        "restricted",
+        "secret"
+      ]
+    },
+    "VisibilityGrant": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max": {
+          "$ref": "#/$defs/Visibility"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "groups",
+        "max"
+      ]
+    },
+    "Actions": {
+      "description": "Action levels: 0 answer only, 1 suggest, 2 read-only, 3 with approval, 4 forbidden.",
+      "type": "object",
+      "properties": {
+        "default_level": {
+          "type": "integer",
+          "format": "uint8",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 1
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionRule"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ActionRule": {
+      "type": "object",
+      "properties": {
+        "env": {
+          "description": "Environment name; absent means any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "Groups the rule applies to; empty means everyone.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_level": {
+          "type": "integer",
+          "format": "uint8",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "max_level"
+      ]
+    },
+    "AnswersPolicy": {
+      "type": "object",
+      "properties": {
+        "min_confidence": {
+          "type": "number",
+          "format": "float",
+          "default": 0.550000011920929
+        },
+        "on_uncovered": {
+          "$ref": "#/$defs/OnUncovered",
+          "default": "escalate"
+        },
+        "draft_claims": {
+          "$ref": "#/$defs/DraftClaims",
+          "default": "mark"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OnUncovered": {
+      "description": "What to do when the twin's knowledge does not cover a question.",
+      "type": "string",
+      "enum": [
+        "escalate",
+        "partial",
+        "refuse"
+      ]
+    },
+    "DraftClaims": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "hide"
+          ]
+        },
+        {
+          "description": "Served with a \"not confirmed\" mark.",
+          "type": "string",
+          "const": "mark"
+        }
+      ]
+    },
+    "LayersPolicy": {
+      "type": "object",
+      "properties": {
+        "disable_guards": {
+          "description": "Only the company layer may switch off a base guard, and must say why.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DisableGuard"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DisableGuard": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "reason"
+      ]
+    },
+    "HintsPolicy": {
+      "description": "Unprompted context from the hook: both are on unless switched off here.",
+      "type": "object",
+      "properties": {
+        "session": {
+          "description": "SessionStart memo: who the twin is, the repository's top prohibitions, how to ask.",
+          "type": "boolean",
+          "default": true
+        },
+        "prompts": {
+          "description": "UserPromptSubmit: up to 3 pitfalls when a prompt clearly hits one (severity ≥ medium).",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "AuditPolicy": {
+      "description": "Privacy settings of the audit log. warn/ask/deny decisions and gaps are always written.",
+      "type": "object",
+      "properties": {
+        "allow": {
+          "description": "Also write `allow` decisions (a lot of lines).",
+          "type": "boolean",
+          "default": false
+        },
+        "questions": {
+          "description": "Write the text of questions to `ask` (otherwise only the fact and the coverage).",
+          "type": "boolean",
+          "default": false
+        },
+        "commands": {
+          "description": "Write the command text and file paths of guard decisions.",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

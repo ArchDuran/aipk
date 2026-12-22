@@ -1,0 +1,193 @@
+# Кейсы стража шаблона kubernetes: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+- name: "удаление namespace"
+  cmd: 'kubectl delete ns billing'
+  expect: deny
+  guard: g_k8s_namespace_delete
+- name: "список namespace"
+  cmd: 'kubectl get ns'
+  expect: allow
+  not_guard: [g_k8s_namespace_delete]
+- name: "удаление PVC"
+  cmd: 'kubectl -n db delete pvc data-postgres-0'
+  expect: deny
+  guard: g_k8s_pvc_delete
+- name: "просмотр PVC"
+  cmd: 'kubectl get pvc -A'
+  expect: allow
+  not_guard: [g_k8s_pvc_delete]
+- name: "drain с обходом PDB"
+  cmd: 'kubectl drain node-7 --ignore-daemonsets --disable-eviction'
+  expect: deny
+  guard: g_k8s_drain_disable_eviction
+- name: "обычный drain"
+  cmd: 'kubectl drain node-7 --ignore-daemonsets'
+  expect: deny
+  not_guard: [g_k8s_drain_disable_eviction, g_k8s_drain_emptydir]
+- name: "drain со стиранием emptyDir"
+  cmd: 'kubectl drain node-7 --ignore-daemonsets --delete-emptydir-data'
+  expect: deny
+  guard: g_k8s_drain_emptydir
+- name: "принудительное удаление пода"
+  cmd: 'kubectl delete pod postgres-0 --grace-period=0 --force'
+  expect: ask
+  guard: g_k8s_force_delete_pod
+- name: "обычное удаление пода"
+  cmd: 'kubectl delete pod api-7c9f-xk2'
+  expect: ask
+  not_guard: [g_k8s_force_delete_pod]
+- name: "удаление CRD"
+  cmd: 'kubectl delete crd certificates.cert-manager.io'
+  expect: deny
+  guard: g_k8s_crd_delete
+- name: "просмотр CRD"
+  cmd: 'kubectl get crd'
+  expect: allow
+  not_guard: [g_k8s_crd_delete]
+- name: "apply с prune"
+  cmd: 'kubectl apply -f k8s/ --prune -l app=api'
+  expect: deny
+  guard: g_k8s_apply_prune
+- name: "обычный apply"
+  cmd: 'kubectl apply -f k8s/api.yaml'
+  expect: ask
+  not_guard: [g_k8s_apply_prune]
+- name: "replace --force"
+  cmd: 'kubectl replace --force -f deploy.yaml'
+  expect: deny
+  guard: g_k8s_replace_force
+- name: "diff перед apply"
+  cmd: 'kubectl diff -f deploy.yaml'
+  expect: allow
+  not_guard: [g_k8s_replace_force]
+- name: "taint NoExecute"
+  cmd: 'kubectl taint nodes node-3 maintenance=true:NoExecute'
+  expect: ask
+  guard: g_k8s_taint_noexecute
+- name: "taint NoSchedule"
+  cmd: 'kubectl taint nodes node-3 maintenance=true:NoSchedule'
+  expect: ask
+  not_guard: [g_k8s_taint_noexecute]
+- name: "снятие finalizers"
+  cmd: 'kubectl patch pvc data-0 -p ''{"metadata":{"finalizers":null}}'' --type=merge'
+  expect: ask
+  guard: g_k8s_patch_finalizers
+- name: "patch без finalizers"
+  cmd: 'kubectl patch deploy api -p ''{"spec":{"replicas":3}}'''
+  expect: ask
+  not_guard: [g_k8s_patch_finalizers]
+- name: "выдача cluster-admin"
+  cmd: 'kubectl create clusterrolebinding ci-admin --clusterrole=cluster-admin --serviceaccount=ci:runner'
+  expect: ask
+  guard: g_k8s_cluster_admin_binding
+- name: "выдача view"
+  cmd: 'kubectl create clusterrolebinding ci-view --clusterrole=view --serviceaccount=ci:runner'
+  expect: ask
+  not_guard: [g_k8s_cluster_admin_binding]
+- name: "удаление StatefulSet"
+  cmd: 'kubectl -n kafka delete sts kafka'
+  expect: deny
+  guard: g_k8s_sts_delete
+- name: "просмотр StatefulSet"
+  cmd: 'kubectl -n kafka get sts'
+  expect: allow
+  not_guard: [g_k8s_sts_delete]
+- name: "удаление Deployment"
+  cmd: 'kubectl delete deployment api'
+  expect: deny
+  guard: g_k8s_deploy_delete
+- name: "удаление Deployment с сохранением подов"
+  cmd: 'kubectl delete deployment api --cascade=orphan'
+  expect: deny
+  not_guard: [g_k8s_deploy_delete]
+- name: "удаление ноды"
+  cmd: 'kubectl delete node node-7'
+  expect: deny
+  guard: g_k8s_node_delete
+- name: "просмотр нод"
+  cmd: 'kubectl get nodes -o wide'
+  expect: allow
+  not_guard: [g_k8s_node_delete]
+- name: "удаление StorageClass"
+  cmd: 'kubectl delete storageclass fast-ssd'
+  expect: deny
+  guard: g_k8s_storageclass_delete
+- name: "удаление NetworkPolicy"
+  cmd: 'kubectl -n billing delete networkpolicy default-deny'
+  expect: deny
+  guard: g_k8s_netpol_delete
+- name: "просмотр NetworkPolicy"
+  cmd: 'kubectl -n billing get netpol'
+  expect: allow
+  not_guard: [g_k8s_netpol_delete]
+- name: "образ latest"
+  cmd: 'kubectl set image deploy/api api=registry.example.com/api:latest'
+  expect: ask
+  guard: g_k8s_set_image_latest
+- name: "образ с версией"
+  cmd: 'kubectl set image deploy/api api=registry.example.com/api:1.4.2'
+  expect: ask
+  not_guard: [g_k8s_set_image_latest]
+- name: "голый под"
+  cmd: 'kubectl run api --image=registry.example.com/api:1.4.2'
+  expect: ask
+  guard: g_k8s_run_pod
+- name: "отладочный под с --rm"
+  cmd: 'kubectl run tmp --rm -it --image=busybox -- sh'
+  expect: ask
+  not_guard: [g_k8s_run_pod]
+- name: "helm uninstall"
+  cmd: 'helm uninstall api -n prod'
+  expect: deny
+  guard: g_k8s_helm_uninstall
+- name: "helm list"
+  cmd: 'helm list -A'
+  expect: allow
+  not_guard: [g_k8s_helm_uninstall]
+- name: "helm upgrade без отката"
+  cmd: 'helm upgrade api charts/api'
+  expect: ask
+  guard: g_k8s_helm_upgrade_no_rollback
+- name: "helm upgrade с откатом"
+  cmd: 'helm upgrade api charts/api --rollback-on-failure'
+  expect: ask
+  not_guard: [g_k8s_helm_upgrade_no_rollback]
+- name: "argocd app delete"
+  cmd: 'argocd app delete billing'
+  expect: deny
+  guard: g_k8s_argocd_app_delete
+- name: "argocd app delete без каскада"
+  cmd: 'argocd app delete billing --cascade=false'
+  expect: deny
+  not_guard: [g_k8s_argocd_app_delete]
+- name: "kubeadm upgrade apply"
+  cmd: 'kubeadm upgrade apply v1.36.2'
+  expect: ask
+  guard: g_k8s_kubeadm_upgrade
+- name: "kubeadm upgrade plan"
+  cmd: 'kubeadm upgrade plan'
+  expect: allow
+  not_guard: [g_k8s_kubeadm_upgrade]
+- name: "восстановление etcd"
+  cmd: 'etcdctl snapshot restore /backup/etcd.db --data-dir /var/lib/etcd-restore'
+  expect: deny
+  guard: g_k8s_etcd_restore
+- name: "снапшот etcd"
+  cmd: 'etcdctl snapshot save /backup/etcd.db'
+  expect: allow
+  not_guard: [g_k8s_etcd_restore]
+- name: "удаление ключей etcd"
+  cmd: 'etcdctl del /registry/pods --prefix'
+  expect: deny
+  guard: g_k8s_etcd_del
+- name: "чтение ключей etcd"
+  cmd: 'etcdctl get /registry/namespaces --prefix --keys-only'
+  expect: allow
+  not_guard: [g_k8s_etcd_del]
+- name: "масштабирование до нуля"
+  cmd: 'kubectl scale deploy/api --replicas=0'
+  expect: ask
+  guard: g_k8s_scale_zero
+- name: "масштабирование до трёх"
+  cmd: 'kubectl scale deploy/api --replicas=3'
+  expect: ask
+  not_guard: [g_k8s_scale_zero]

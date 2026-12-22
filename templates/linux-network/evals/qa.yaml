@@ -1,0 +1,157 @@
+# Вопросы к шаблону linux-network (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.
+- question: "Повторять запросы к упавшему сервису сразу или с паузой?"
+  expect_claims: [clm_01JG7NET000000000000000001]
+  expect_coverage: covered
+- question: "Сколько ретраев делать клиенту на один запрос?"
+  expect_claims: [clm_01JG7NET000000000000000002]
+  expect_coverage: covered
+- question: "Что такое каскадный отказ и почему он разрастается?"
+  expect_claims: [clm_01JG7NET000000000000000003]
+  expect_coverage: covered
+- question: "Можно ли выполнить rm с --no-preserve-root?"
+  expect_claims: [clm_01JG7NET000000000000000004]
+  expect_coverage: covered
+- question: "Можно ли восстановить файл после rm и как удалить ключ надёжно?"
+  expect_claims: [clm_01JG7NET000000000000000005]
+  expect_coverage: covered
+- question: "Почему find с -delete удалил вообще всё в каталоге?"
+  expect_claims: [clm_01JG7NET000000000000000006]
+  expect_coverage: covered
+- question: "Удалил большой лог, а место на диске не освободилось. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000007]
+  expect_coverage: covered
+- question: "Чем опасен truncate -s 0 для файла?"
+  expect_claims: [clm_01JG7NET000000000000000008]
+  expect_coverage: covered
+- question: "Хочу записать образ через dd на диск, на что смотреть?"
+  expect_claims: [clm_01JG7NET000000000000000009]
+  expect_coverage: covered
+- question: "Что делает wipefs -a с диском?"
+  expect_claims: [clm_01JG7NET000000000000000010]
+  expect_coverage: covered
+- question: "Сервер не загрузился из-за отсутствующего диска в fstab. Как этого избежать?"
+  expect_claims: [clm_01JG7NET000000000000000011]
+  expect_coverage: covered
+- question: "umount пишет target is busy, можно сделать umount -l?"
+  expect_claims: [clm_01JG7NET000000000000000012]
+  expect_coverage: covered
+- question: "Зависший NFS не размонтируется даже с -f. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000013]
+  expect_coverage: covered
+- question: "Раздел ушёл в read-only, можно просто перемонтировать в rw?"
+  expect_claims: [clm_01JG7NET000000000000000014]
+  expect_coverage: covered
+- question: "Можно выключить swap командой swapoff -a на нагруженном сервере?"
+  expect_claims: [clm_01JG7NET000000000000000015]
+  expect_coverage: covered
+- question: "Как правильно перезагрузить общий сервер?"
+  expect_claims: [clm_01JG7NET000000000000000016]
+  expect_coverage: covered
+- question: "Что делает systemctl isolate?"
+  expect_claims: [clm_01JG7NET000000000000000017]
+  expect_coverage: covered
+- question: "Чем systemctl mask отличается от disable?"
+  expect_claims: [clm_01JG7NET000000000000000018]
+  expect_coverage: covered
+- question: "Поправил unit-файл, а сервис стартует по-старому. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000019]
+  expect_coverage: covered
+- question: "Журнал journald занял 20 гигабайт на диске, как почистить место?"
+  expect_claims: [clm_01JG7NET000000000000000020]
+  expect_coverage: covered
+- question: "Сколько systemd ждёт остановки сервиса перед убийством?"
+  expect_claims: [clm_01JG7NET000000000000000021]
+  expect_coverage: covered
+- question: "Почему kill -9 опасен: процесс не успевает закрыть файлы?"
+  expect_claims: [clm_01JG7NET000000000000000022]
+  expect_coverage: covered
+- question: "Опасно ли chown -R без проверки пути?"
+  expect_claims: [clm_01JG7NET000000000000000023]
+  expect_coverage: covered
+- question: "Что делает ln -f, если файл назначения уже есть?"
+  expect_claims: [clm_01JG7NET000000000000000024]
+  expect_coverage: covered
+- question: "Как защитить процесс базы от OOM killer?"
+  expect_claims: [clm_01JG7NET000000000000000025]
+  expect_coverage: covered
+- question: "Почему malloc не падает, а процесс потом убивает OOM killer?"
+  expect_claims: [clm_01JG7NET000000000000000026]
+  expect_coverage: covered
+- question: "Что делает ядро при нехватке памяти, если panic_on_oom выключен?"
+  expect_claims: [clm_01JG7NET000000000000000027]
+  expect_coverage: covered
+- question: "Помогает ли echo 3 > drop_caches освободить память?"
+  expect_claims: [clm_01JG7NET000000000000000028]
+  expect_coverage: covered
+- question: "Как применить sysctl из файла, чтобы пережило перезагрузку?"
+  expect_claims: [clm_01JG7NET000000000000000029]
+  expect_coverage: covered
+- question: "Можно выполнить ip route flush на удалённом сервере?"
+  expect_claims: [clm_01JG7NET000000000000000030]
+  expect_coverage: covered
+- question: "Хочу положить интерфейс через ip link set down, чем рискую?"
+  expect_claims: [clm_01JG7NET000000000000000031]
+  expect_coverage: covered
+- question: "iptables -F на удалённом сервере — что может пойти не так?"
+  expect_claims: [clm_01JG7NET000000000000000032]
+  expect_coverage: covered
+- question: "Как безопасно поставить политику DROP на INPUT?"
+  expect_claims: [clm_01JG7NET000000000000000033]
+  expect_coverage: covered
+- question: "Можно на проде добавить задержку через tc netem для теста?"
+  expect_claims: [clm_01JG7NET000000000000000034]
+  expect_coverage: covered
+- question: "После включения ip_forward слетели другие сетевые настройки. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000035]
+  expect_coverage: covered
+- question: "Сколько по умолчанию somaxconn и на что он влияет?"
+  expect_claims: [clm_01JG7NET000000000000000036]
+  expect_coverage: covered
+- question: "Стоит ли включать tcp_tw_reuse из-за большого числа TIME_WAIT?"
+  expect_claims: [clm_01JG7NET000000000000000037]
+  expect_coverage: covered
+- question: "Почему простаивающие соединения к базе рвутся через NAT, хотя keepalive включён?"
+  expect_claims: [clm_01JG7NET000000000000000038]
+  expect_coverage: covered
+- question: "Почему клиент 15 минут висит на соединении к упавшему серверу?"
+  expect_claims: [clm_01JG7NET000000000000000039]
+  expect_coverage: covered
+- question: "Пакеты с второго интерфейса отбрасываются при асимметричной маршрутизации. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000042]
+  expect_coverage: covered
+- question: "connect падает с EADDRNOTAVAIL при большом числе исходящих соединений. В чём дело?"
+  expect_claims: [clm_01JG7NET000000000000000043]
+  expect_coverage: covered
+- question: "Хост не пингуется, значит лежит?"
+  expect_claims: [clm_01JG7NET000000000000000045]
+  expect_coverage: covered
+- question: "Что обязательно настроить в bonding?"
+  expect_claims: [clm_01JG7NET000000000000000046]
+  expect_coverage: covered
+- question: "Сколько nameserver можно указать в resolv.conf?"
+  expect_claims: [clm_01JG7NET000000000000000047]
+  expect_coverage: covered
+- question: "Ошибка Too many open files, что увеличить?"
+  expect_claims: [clm_01JG7NET000000000000000051]
+  expect_coverage: covered
+- question: "Можно разрешить PermitRootLogin yes на сервере?"
+  expect_claims: [clm_01JG7NET000000000000000052]
+  expect_coverage: covered
+- question: "Нужно ли отключать вход по паролю в sshd?"
+  expect_claims: [clm_01JG7NET000000000000000053]
+  expect_coverage: covered
+- question: "Безопасно ли ходить через бастион с ssh -A?"
+  expect_claims: [clm_01JG7NET000000000000000054]
+  expect_coverage: covered
+- question: "Порядок проверки fsck при загрузке задаётся где?"
+  expect_claims: [clm_01JG7NET000000000000000056]
+  expect_coverage: covered
+- question: "Первый DNS в resolv.conf недоступен и всё тормозит. Почему?"
+  expect_claims: [clm_01JG7NET000000000000000059]
+  expect_coverage: covered
+- question: "Что на самом деле регулирует vm.swappiness?"
+  expect_claims: [clm_01JG7NET000000000000000060]
+  expect_coverage: covered
+- question: "Как настроить репликацию в MongoDB?"
+  expect_claims: []
+  expect_coverage: uncovered

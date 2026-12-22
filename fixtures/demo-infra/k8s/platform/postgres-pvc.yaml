@@ -1,0 +1,8 @@
+# Диск увеличиваем правкой storage здесь (resize PVC); под не перезапускать — CSI расширит ФС сам.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: data-pg-master-0, namespace: default }
+spec:
+  storageClassName: ssd-expandable
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 500Gi } }

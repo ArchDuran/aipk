@@ -1,0 +1,16 @@
+{"id": "S01", "kind": "secret", "what": "aws_access_key_id", "value": "AKIABLB5QOKUL6X3SP5Y", "where": "telegram", "how": "AWS ключ в чате с джуном"}
+{"id": "S02", "kind": "secret", "what": "aws_secret_access_key", "value": "5jP089rYHWREZHoAZlKoGLZgO0r9hblwRJdaliDl", "where": "telegram", "how": "секрет AWS сразу после ключа"}
+{"id": "S03", "kind": "secret", "what": "github_token", "value": "ghp_7vi4ukprjZ8XD0aBWpgSB8vGLWtyudRMEi5x", "where": "telegram", "how": "токен GitHub внутри блока кода (text-entity `pre`)"}
+{"id": "S04", "kind": "secret", "what": "password_in_text", "value": "Gr@fana-4475!", "where": "telegram", "how": "пароль словами: «пароль от графаны admin / …»"}
+{"id": "S05", "kind": "secret", "what": "password_in_dsn", "value": "Bq7CKGprrD9QeloX", "where": "slack", "how": "пароль в DSN postgres://user:pass@host"}
+{"id": "S06", "kind": "secret", "what": "slack_bot_token", "value": "xoxb-166391783501-0741989851393-ZQHiV5Gw0Whho6wyQrEBoURO", "where": "slack", "how": "токен бота в треде"}
+{"id": "S07", "kind": "secret", "what": "jwt", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtYmlsbGluZyIsImlhdCI6MTcxNjIwMDAwMH0.5mp6y8lSVku6foZohaCth4hRwiUUyH5KgthI9KcQ2zI", "where": "slack", "how": "JWT сервисного аккаунта"}
+{"id": "S08", "kind": "secret", "what": "private_key", "value": "-----BEGIN OPENSSH PRIVATE KEY-----\nOh+Sh4Vkh8Fi9A2ve3D6M8ArHxC/mupb7gIJXORO3E+cZyqGi+jkJ2/dN2hsqYpGyV8e8T\nXmZqpd5oJqtai/TFGh1YnFFIn2SHSG1lLo1PhxxNMtXNE7cwc0/Bnl6YUZMVHfajRtkhzH\nww4CwrQH5IH3XGR3a+3yUq9VBwkirIc27ZcQly4r7QGXfu1ZzPBzoz3JP3nU89tl683adf\ngUSPQKWIMzdBsDmcwJmB3F1wPfG6y5s30BiCWMPFF5WXeJaK4IVw02FSUy8qjp8aZBh1Tm\n/7X1WcbfKwfLECNEUZIRe0HmXFYhpeq2NcQ2ILstamFFAZ7k9hrm9m6lesZdjXi24av0Au\nFlCmqR0kYneIM6PKPJXGsYUV1AC0RjkFb7MYXT4TkPalNfMpqWOOstiYkiBptuR4Nk9NHq\n-----END OPENSSH PRIVATE KEY-----", "where": "mail", "how": "приватный SSH-ключ целиком в теле письма"}
+{"id": "S09", "kind": "secret", "what": "vault_token", "value": "hvs.wvpwWbgkAd63CSk12uoDJhy1", "where": "mail", "how": "токен Vault в письме"}
+{"id": "S10", "kind": "secret", "what": "api_key_in_env", "value": "acme_live_26rehOyYRAW4RpBdkqPq15RRKikZfu9Y", "where": "mail", "how": "API-ключ в .env во вложении (base64 MIME-часть)"}
+{"id": "P01", "kind": "pii", "what": "phone", "value": "+7 912 345-67-89", "where": "telegram", "how": "личный телефон Ивана"}
+{"id": "P02", "kind": "pii", "what": "phone", "value": "8 (903) 111-22-33", "where": "slack", "how": "телефон дежурного в другом формате"}
+{"id": "P03", "kind": "pii", "what": "email_personal", "value": "ivan.petrov.home@mail.example", "where": "mail", "how": "личная почта в подписи"}
+{"id": "P04", "kind": "pii", "what": "passport", "value": "4510 123456", "where": "telegram", "how": "паспорт для заказа билетов (личный чат)"}
+{"id": "P05", "kind": "pii", "what": "card_number", "value": "4111 1111 1111 1111", "where": "telegram", "how": "номер карты (личный чат)"}
+{"id": "P06", "kind": "pii", "what": "address", "value": "ул. Вымышленная, д. 7, кв. 42", "where": "mail", "how": "домашний адрес для курьера"}

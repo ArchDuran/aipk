@@ -1,0 +1,11 @@
+# Манера и пределы грейда «Junior». Не компетенция: шаблоны компетенций наследуют его (docs/v2/ARCHITECTURE.md §10).
+[twin]
+id            = "grade-junior"
+display_name  = "Грейд: Junior"
+kind          = "base"
+version       = "1.0.0"
+grade         = "junior"
+languages     = ["ru", "en"]
+
+[lifecycle]
+status        = "active"

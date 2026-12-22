@@ -1,0 +1,14 @@
+# Базовый сотрудник: Kubernetes (senior) (docs/v2/ARCHITECTURE.md §10). Файлы шаблона собирает
+# fixtures/gen/templates/build.py из fixtures/gen/templates/kubernetes.py — правьте спецификацию, а не эти файлы.
+[twin]
+id            = "kubernetes"
+display_name  = "Kubernetes (senior)"
+kind          = "base"
+version       = "1.0.0"
+grade         = "senior"
+competencies  = ["kubernetes", "helm", "argocd", "etcd", "rbac", "storage"]
+languages     = ["ru", "en"]
+extends       = ["template:grade-senior@^1"]
+
+[lifecycle]
+status        = "draft"

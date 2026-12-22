@@ -1,0 +1,21 @@
+# Programs that run something else: a target, a script, a package's command (E4-09, D-022).
+# `analyzer: runner` looks at what is run: a script file or a target named like a dangerous action is
+# `unknown` (asks in a known environment, stays silent outside), `npx X` / `uv run X` is judged as X.
+- tools: [make, gmake, just, task, mvn, gradle]
+  value_flags: [-C, --directory, -f, --file, --makefile, -I, --justfile, --working-directory, -d, --dir, -t, --taskfile,
+    -pl, --projects, -p, --project-dir, -b, --build-file]
+  analyzer: runner
+- tools: [npm, pnpm, yarn, bun, npx, bunx, uvx]
+  value_flags: [--prefix, -w, --workspace, -C, --dir, --cwd, --filter, -F, -p, --package, --from, --with, --python]
+  analyzer: runner
+- tools: [uv, poetry, pipx]
+  value_flags: [--with, --with-requirements, --with-editable, --python, -p, --package, --extra, --group, --directory,
+    --project, --env-file, -C, --spec, --from]
+  analyzer: runner
+- tools: [python, python3, node, deno]
+  value_flags: [-W, -X, -r, --require, --import, --loader, --env-file, -c, --config]
+  analyzer: runner
+# These act on the current cluster, whatever it is.
+- tools: [skaffold, tilt]
+  default: local
+  tree: { "run|dev|debug|deploy|apply|delete|up|down|ci|trigger": unknown }

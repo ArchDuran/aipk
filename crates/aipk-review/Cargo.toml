@@ -1,0 +1,17 @@
+[package]
+name         = "aipk-review"
+description  = "AIPK v2 review TUI, review queues, interview questions"
+version.workspace      = true
+edition.workspace      = true
+license-file.workspace = true
+
+[dependencies]
+anyhow.workspace        = true
+chrono                  = { workspace = true, features = ["serde"] }
+ratatui.workspace       = true
+serde.workspace         = true
+serde_json.workspace    = true
+serde_yaml_ng.workspace = true
+aipk-core               = { path = "../aipk-core" }
+aipk-extract            = { path = "../aipk-extract" }
+aipk-ingest             = { path = "../aipk-ingest" }

@@ -1,0 +1,22 @@
+# СИНТЕТИКА: вымышленный сеньор для разработки и демо (fixtures/README.md)
+[twin]
+id            = "ivan"
+display_name  = "Иван Петров (двойник, синтетика)"
+kind          = "person"
+version       = "0.1.0"
+grade         = "senior"
+competencies  = ["sre", "kubernetes", "postgres", "kafka"]
+languages     = ["ru"]
+extends       = ["template:sre-senior@^1"]
+
+[owner]
+name          = "Иван Петров (вымышленный)"
+contact       = "ivan.petrov@acme.example"
+
+[lifecycle]
+expires_after_days = 90
+status        = "pilot"
+
+[answers]
+min_confidence = 0.55
+on_uncovered   = "escalate"

@@ -1,0 +1,145 @@
+# Вопросы к шаблону security-baseline (§11): recall@5 по ожидаемым знаниям и вердикт покрытия.
+- question: "Секреты Kubernetes шифруются в etcd по умолчанию?"
+  expect_claims: [clm_01JG7SEC000000000000000001]
+  expect_coverage: covered
+- question: "Можно ли хранить снапшот etcd в открытом виде?"
+  expect_claims: [clm_01JG7SEC000000000000000002]
+  expect_coverage: covered
+- question: "Чем опасен git clean -x для локальных .env?"
+  expect_claims: [clm_01JG7SEC000000000000000003]
+  expect_coverage: covered
+- question: "Можно закоммитить .env с ключами в приватный репозиторий?"
+  expect_claims: [clm_01JG7SEC000000000000000004]
+  expect_coverage: covered
+- question: "Токен утёк в публичный репозиторий. Что делать первым делом?"
+  expect_claims: [clm_01JG7SEC000000000000000005]
+  expect_coverage: covered
+- question: "Переписал историю git, секрет теперь в безопасности?"
+  expect_claims: [clm_01JG7SEC000000000000000006]
+  expect_coverage: covered
+- question: "Чем чистить историю git от секрета: filter-branch подойдёт?"
+  expect_claims: [clm_01JG7SEC000000000000000007]
+  expect_coverage: covered
+- question: "Почему git add . может захватить .env и ключи?"
+  expect_claims: [clm_01JG7SEC000000000000000008]
+  expect_coverage: covered
+- question: "Безопасно ли передавать секреты через переменные окружения?"
+  expect_claims: [clm_01JG7SEC000000000000000009]
+  expect_coverage: covered
+- question: "Можно отправить пароль от базы коллеге в мессенджере?"
+  expect_claims: [clm_01JG7SEC000000000000000010]
+  expect_coverage: covered
+- question: "Нужно ли автоматизировать ротацию секретов?"
+  expect_claims: [clm_01JG7SEC000000000000000011]
+  expect_coverage: covered
+- question: "Как передать токен в docker build, не оставив его в образе?"
+  expect_claims: [clm_01JG7SEC000000000000000012]
+  expect_coverage: covered
+- question: "Почему docker login -p считается плохой практикой?"
+  expect_claims: [clm_01JG7SEC000000000000000013]
+  expect_coverage: covered
+- question: "base64 в Secret Kubernetes — это шифрование?"
+  expect_claims: [clm_01JG7SEC000000000000000014]
+  expect_coverage: covered
+- question: "Можно дать сервисному аккаунту list на secrets, ведь это не get?"
+  expect_claims: [clm_01JG7SEC000000000000000015]
+  expect_coverage: covered
+- question: "Можно положить JSON с ключами целиком в один секрет CI?"
+  expect_claims: [clm_01JG7SEC000000000000000017]
+  expect_coverage: covered
+- question: "Какой срок действия ставить personal access token?"
+  expect_claims: [clm_01JG7SEC000000000000000018]
+  expect_coverage: covered
+- question: "Что может классический personal access token GitHub?"
+  expect_claims: [clm_01JG7SEC000000000000000019]
+  expect_coverage: covered
+- question: "Как не опубликовать .env в npm-пакете?"
+  expect_claims: [clm_01JG7SEC000000000000000020]
+  expect_coverage: covered
+- question: "Можно смонтировать docker.sock в контейнер CI-раннера?"
+  expect_claims: [clm_01JG7SEC000000000000000021]
+  expect_coverage: covered
+- question: "Можно открыть демон Docker по TCP на 2375 для удобства?"
+  expect_claims: [clm_01JG7SEC000000000000000022]
+  expect_coverage: covered
+- question: "Чем опасен docker run --privileged?"
+  expect_claims: [clm_01JG7SEC000000000000000023]
+  expect_coverage: covered
+- question: "Какие возможности ядра (capabilities) снимать с контейнера?"
+  expect_claims: [clm_01JG7SEC000000000000000024]
+  expect_coverage: covered
+- question: "От какого пользователя запускать процесс в контейнере?"
+  expect_claims: [clm_01JG7SEC000000000000000025]
+  expect_coverage: covered
+- question: "Зачем флаг no-new-privileges у контейнера?"
+  expect_claims: [clm_01JG7SEC000000000000000026]
+  expect_coverage: covered
+- question: "Опубликовал порт Postgres через docker -p, а UFW его не закрывает. Почему?"
+  expect_claims: [clm_01JG7SEC000000000000000028]
+  expect_coverage: covered
+- question: "Можно добавить разработчика в группу docker?"
+  expect_claims: [clm_01JG7SEC000000000000000029]
+  expect_coverage: covered
+- question: "Нужен ли root веб-серверу, чтобы слушать 443 порт?"
+  expect_claims: [clm_01JG7SEC000000000000000030]
+  expect_coverage: covered
+- question: "Можно разрешить привилегированные поды в кластере?"
+  expect_claims: [clm_01JG7SEC000000000000000032]
+  expect_coverage: covered
+- question: "Можно ли поду приложения дать hostNetwork?"
+  expect_claims: [clm_01JG7SEC000000000000000033]
+  expect_coverage: covered
+- question: "Можно в Role RBAC указать resources: [\"*\"]?"
+  expect_claims: [clm_01JG7SEC000000000000000034]
+  expect_coverage: covered
+- question: "Выдать разработчику cluster-admin — нормально?"
+  expect_claims: [clm_01JG7SEC000000000000000035]
+  expect_coverage: covered
+- question: "Чем опасен доступ к etcd кластера?"
+  expect_claims: [clm_01JG7SEC000000000000000037]
+  expect_coverage: covered
+- question: "curl ругается на сертификат, можно просто добавить -k?"
+  expect_claims: [clm_01JG7SEC000000000000000038]
+  expect_coverage: covered
+- question: "Какие версии TLS оставлять включёнными?"
+  expect_claims: [clm_01JG7SEC000000000000000039]
+  expect_coverage: covered
+- question: "Можно на сервере отдавать Access-Control-Allow-Origin: * для API с данными пользователя?"
+  expect_claims: [clm_01JG7SEC000000000000000043]
+  expect_coverage: covered
+- question: "Как правильно защищаться от SQL-инъекций, экранированием?"
+  expect_claims: [clm_01JG7SEC000000000000000045]
+  expect_coverage: covered
+- question: "Можно дать приложению права суперпользователя базы?"
+  expect_claims: [clm_01JG7SEC000000000000000046]
+  expect_coverage: covered
+- question: "Можно десериализовать pickle из недоверенного источника?"
+  expect_claims: [clm_01JG7SEC000000000000000048]
+  expect_coverage: covered
+- question: "Каким хешем хранить пароли: подойдёт быстрый SHA-256?"
+  expect_claims: [clm_01JG7SEC000000000000000053]
+  expect_coverage: covered
+- question: "Нужна ли периодическая смена паролей каждые 90 дней?"
+  expect_claims: [clm_01JG7SEC000000000000000055]
+  expect_coverage: covered
+- question: "Можно писать токены доступа в логи для отладки?"
+  expect_claims: [clm_01JG7SEC000000000000000063]
+  expect_coverage: covered
+- question: "Почему actions в GitHub Actions закрепляют по SHA?"
+  expect_claims: [clm_01JG7SEC000000000000000066]
+  expect_coverage: covered
+- question: "Чем опасен pull_request_target?"
+  expect_claims: [clm_01JG7SEC000000000000000067]
+  expect_coverage: covered
+- question: "Как ставить незнакомый npm-пакет безопасно?"
+  expect_claims: [clm_01JG7SEC000000000000000069]
+  expect_coverage: covered
+- question: "Какие уязвимости в зависимостях чинить первыми?"
+  expect_claims: [clm_01JG7SEC000000000000000070]
+  expect_coverage: covered
+- question: "Можно использовать режим шифрования ECB?"
+  expect_claims: [clm_01JG7SEC000000000000000061]
+  expect_coverage: covered
+- question: "Как настроить репликацию в MongoDB?"
+  expect_claims: []
+  expect_coverage: uncovered

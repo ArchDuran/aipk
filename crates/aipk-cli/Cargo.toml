@@ -1,0 +1,35 @@
+[package]
+name         = "aipk-cli"
+description  = "AIPK v2 command-line tool: the `aipk` binary"
+version.workspace      = true
+edition.workspace      = true
+license-file.workspace = true
+
+[[bin]]
+name = "aipk"
+path = "src/main.rs"
+
+[dependencies]
+flate2.workspace = true
+anyhow.workspace    = true
+clap.workspace      = true
+aipk-core           = { path = "../aipk-core" }
+aipk-mcp            = { path = "../aipk-mcp" }
+aipk-adapters       = { path = "../aipk-adapters" }
+aipk-guard          = { path = "../aipk-guard" }
+aipk-ingest         = { path = "../aipk-ingest" }
+aipk-extract        = { path = "../aipk-extract" }
+aipk-review         = { path = "../aipk-review" }
+minisign-verify.workspace = true
+ureq.workspace      = true
+chrono.workspace    = true
+serde.workspace      = true
+serde_json.workspace = true
+toml.workspace       = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+minisign = "0.7"
+sha2.workspace = true

@@ -1,0 +1,19 @@
+[package]
+name         = "aipk-guard"
+description  = "AIPK v2 guard: shell normalisation, command classifier, environment detectors, decision engine"
+version.workspace      = true
+edition.workspace      = true
+license-file.workspace = true
+
+[dependencies]
+anyhow.workspace        = true
+serde.workspace         = true
+serde_yaml_ng.workspace = true
+include_dir.workspace   = true
+serde_json.workspace    = true
+globset.workspace       = true
+aipk-core               = { path = "../aipk-core" }
+chrono.workspace        = true
+chrono-tz.workspace     = true
+regex.workspace         = true
+toml.workspace          = true

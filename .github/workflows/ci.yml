@@ -2,50 +2,100 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [second_master, master]
   pull_request:
-    branches: [main, master]
+    branches: [second_master, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
 
 jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: JSON Schemas are current
+        run: cargo xtask schemas --check
+      - name: Fixtures are reproducible
+        run: |
+          python3 -I fixtures/gen/generate.py
+          python3 -I fixtures/gen/benign.py
+          python3 -m pip install --quiet pyyaml && python3 -I fixtures/gen/twin.py
+          git diff --exit-code -- fixtures
+
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
-          restore-keys: ${{ runner.os }}-cargo-
-
-      - name: Format check
-        run: cargo fmt --check
-
-      - name: Build
-        run: cargo build
-
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Test
-        run: cargo test
+        run: cargo test --workspace
 
-      - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+  build:
+    name: Build ${{ matrix.target }}
+    needs: lint
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,    target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { os: macos-13,         target: x86_64-apple-darwin }
+          - { os: macos-14,         target: aarch64-apple-darwin }
+          - { os: windows-latest,   target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - name: Build
+        run: cargo build --release -p aipk-cli --target ${{ matrix.target }}
+      - name: Smoke test
+        shell: bash
+        run: target/${{ matrix.target }}/release/aipk --version
+
+  # E10-01: guard cases, benign corpus, QA recall@5, public incidents, package size (§11).
+  eval:
+    name: Eval (fixture twin and templates)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p aipk-cli
+      - name: Eval
+        run: |
+          target/release/aipk eval fixtures/twins/ivan
+          templates=$(target/release/aipk templates list | awk '/claims/ && $3 > 0 {print $1}')
+          test -n "$templates"
+          for t in $templates; do
+            target/release/aipk eval "template:$t"
+          done
 
   audit:
     name: Dependency audit
@@ -65,26 +115,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-          key: sbom-cargo-${{ hashFiles('Cargo.lock') }}
-
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Install cargo-cyclonedx
         run: cargo install cargo-cyclonedx --locked
-
       - name: Generate SBOM
-        run: cargo cyclonedx --format json
-
+        run: cargo cyclonedx --format json --all
       - name: Upload SBOM
         uses: actions/upload-artifact@v4
         with:
           name: sbom
-          path: "*.cdx.json"
+          path: "**/*.cdx.json"

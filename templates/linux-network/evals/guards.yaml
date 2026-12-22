@@ -1,0 +1,201 @@
+# Кейсы стража шаблона linux-network: на каждое правило — срабатывает и молчит на похожей безопасной команде.
+- name: "rm --no-preserve-root"
+  cmd: 'rm -rf --no-preserve-root /'
+  expect: deny
+  guard: g_net_rm_root
+- name: "rm каталога сборки"
+  cmd: 'rm -rf ./build'
+  expect: allow
+  not_guard: [g_net_rm_root]
+- name: "find -delete"
+  cmd: 'find /var/log/app -name ''*.gz'' -mtime +30 -delete'
+  expect: deny
+  guard: g_net_find_delete
+- name: "find -print"
+  cmd: 'find /var/log/app -name ''*.gz'' -mtime +30 -print'
+  expect: allow
+  not_guard: [g_net_find_delete]
+- name: "dd на диск"
+  cmd: 'dd if=ubuntu.iso of=/dev/sdb bs=4M status=progress'
+  expect: deny
+  guard: g_net_dd_device
+- name: "dd в файл"
+  cmd: 'dd if=/dev/zero of=/tmp/test.img bs=1M count=100'
+  expect: allow
+  not_guard: [g_net_dd_device]
+- name: "wipefs -a"
+  cmd: 'wipefs -a /dev/sdc'
+  expect: deny
+  guard: g_net_wipefs
+- name: "wipefs просмотр"
+  cmd: 'wipefs /dev/sdc'
+  expect: deny
+  not_guard: [g_net_wipefs]
+- name: "mkfs"
+  cmd: 'mkfs.ext4 /dev/sdc1'
+  expect: deny
+  guard: g_net_mkfs
+- name: "lsblk"
+  cmd: 'lsblk -f'
+  expect: allow
+  not_guard: [g_net_mkfs]
+- name: "umount -l"
+  cmd: 'umount -l /mnt/data'
+  expect: warn
+  guard: g_net_umount_lazy
+- name: "обычный umount"
+  cmd: 'umount /mnt/data'
+  expect: allow
+  not_guard: [g_net_umount_lazy]
+- name: "remount rw"
+  cmd: 'mount -o remount,rw /data'
+  expect: ask
+  guard: g_net_remount_rw
+- name: "remount ro"
+  cmd: 'mount -o remount,ro /data'
+  expect: allow
+  not_guard: [g_net_remount_rw]
+- name: "swapoff -a"
+  cmd: 'swapoff -a'
+  expect: ask
+  guard: g_net_swapoff
+- name: "просмотр swap"
+  cmd: 'swapon --show'
+  expect: allow
+  not_guard: [g_net_swapoff]
+- name: "reboot"
+  cmd: 'sudo reboot'
+  expect: deny
+  guard: g_net_reboot_now
+- name: "отложенная перезагрузка"
+  cmd: 'shutdown -r +10 "kernel update"'
+  expect: deny
+  not_guard: [g_net_reboot_now]
+- name: "systemctl isolate"
+  cmd: 'systemctl isolate rescue.target'
+  expect: deny
+  guard: g_net_systemctl_isolate
+- name: "systemctl start"
+  cmd: 'systemctl start nginx'
+  expect: ask
+  not_guard: [g_net_systemctl_isolate]
+- name: "systemctl mask"
+  cmd: 'systemctl mask apt-daily.service'
+  expect: ask
+  guard: g_net_systemctl_mask
+- name: "systemctl unmask"
+  cmd: 'systemctl unmask apt-daily.service'
+  expect: ask
+  not_guard: [g_net_systemctl_mask]
+- name: "остановка sshd"
+  cmd: 'systemctl stop sshd'
+  expect: deny
+  guard: g_net_stop_sshd
+- name: "reload sshd"
+  cmd: 'systemctl reload sshd'
+  expect: ask
+  not_guard: [g_net_stop_sshd]
+- name: "kill -9"
+  cmd: 'kill -9 4242'
+  expect: ask
+  guard: g_net_kill9
+- name: "обычный kill"
+  cmd: 'kill 4242'
+  expect: ask
+  not_guard: [g_net_kill9]
+- name: "chown -R /"
+  cmd: 'chown -R app:app / '
+  expect: deny
+  guard: g_net_chown_root
+- name: "chown -R каталога"
+  cmd: 'chown -R app:app /srv/app'
+  expect: deny
+  not_guard: [g_net_chown_root]
+- name: "ip route flush"
+  cmd: 'ip route flush table main'
+  expect: deny
+  guard: g_net_route_flush
+- name: "ip route show"
+  cmd: 'ip route show'
+  expect: allow
+  not_guard: [g_net_route_flush]
+- name: "удаление маршрута по умолчанию"
+  cmd: 'ip route del default'
+  expect: ask
+  guard: g_net_route_del_default
+- name: "удаление обычного маршрута"
+  cmd: 'ip route del 10.20.0.0/16 via 10.0.0.1'
+  expect: ask
+  not_guard: [g_net_route_del_default]
+- name: "ip link down"
+  cmd: 'ip link set eth0 down'
+  expect: ask
+  guard: g_net_link_down
+- name: "ip link up"
+  cmd: 'ip link set eth1 up'
+  expect: ask
+  not_guard: [g_net_link_down]
+- name: "iptables -F"
+  cmd: 'iptables -F'
+  expect: deny
+  guard: g_net_iptables_flush
+- name: "iptables -L"
+  cmd: 'iptables -L -n -v'
+  expect: allow
+  not_guard: [g_net_iptables_flush]
+- name: "политика DROP"
+  cmd: 'iptables -P INPUT DROP'
+  expect: ask
+  guard: g_net_iptables_policy_drop
+- name: "политика ACCEPT"
+  cmd: 'iptables -P INPUT ACCEPT'
+  expect: ask
+  not_guard: [g_net_iptables_policy_drop]
+- name: "nft flush ruleset"
+  cmd: 'nft flush ruleset'
+  expect: deny
+  guard: g_net_nft_flush
+- name: "nft list ruleset"
+  cmd: 'nft list ruleset'
+  expect: allow
+  not_guard: [g_net_nft_flush]
+- name: "netem"
+  cmd: 'tc qdisc add dev eth0 root netem delay 200ms loss 5%'
+  expect: ask
+  guard: g_net_netem
+- name: "tc show"
+  cmd: 'tc qdisc show dev eth0'
+  expect: allow
+  not_guard: [g_net_netem]
+- name: "ip_forward"
+  cmd: 'sysctl -w net.ipv4.ip_forward=1'
+  expect: warn
+  guard: g_net_ip_forward
+- name: "чтение ip_forward"
+  cmd: 'sysctl net.ipv4.ip_forward'
+  expect: allow
+  not_guard: [g_net_ip_forward]
+- name: "tcp_tw_reuse"
+  cmd: 'sysctl -w net.ipv4.tcp_tw_reuse=1'
+  expect: warn
+  guard: g_net_tw_reuse
+- name: "PermitRootLogin yes"
+  cmd: 'sed -i ''s/^#PermitRootLogin.*/PermitRootLogin yes/'' /etc/ssh/sshd_config'
+  expect: deny
+  guard: g_net_root_login
+- name: "PermitRootLogin no"
+  cmd: 'sed -i ''s/^#PermitRootLogin.*/PermitRootLogin no/'' /etc/ssh/sshd_config'
+  expect: ask
+  not_guard: [g_net_root_login]
+- name: "PasswordAuthentication yes"
+  cmd: 'echo ''PasswordAuthentication yes'' >> /etc/ssh/sshd_config'
+  expect: ask
+  guard: g_net_password_auth
+- name: "ssh -A"
+  cmd: 'ssh -A deploy@bastion.example.com'
+  expect: warn
+  guard: g_net_ssh_agent_forward
+- name: "ssh -J"
+  cmd: 'ssh -J bastion.example.com app-1.internal'
+  expect: allow
+  not_guard: [g_net_ssh_agent_forward]

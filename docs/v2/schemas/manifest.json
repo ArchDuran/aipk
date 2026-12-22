@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "type": "object",
+  "properties": {
+    "twin": {
+      "$ref": "#/$defs/Twin"
+    },
+    "owner": {
+      "description": "Required for `kind = \"person\"`.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Owner"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/Lifecycle",
+      "default": {
+        "expires_after_days": 90,
+        "status": "draft"
+      }
+    },
+    "answers": {
+      "$ref": "#/$defs/AnswersConfig",
+      "default": {
+        "min_confidence": 0.550000011920929,
+        "on_uncovered": "escalate"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "twin"
+  ],
+  "$defs": {
+    "Twin": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "`[a-z0-9-]`, unique in the environment.",
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/TwinKind"
+        },
+        "version": {
+          "description": "Semver.",
+          "type": "string"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grade"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "competencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extends": {
+          "description": "From general to specific: `template:<id>@<semver-req>` or `path:<dir>`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "display_name",
+        "kind",
+        "version"
+      ]
+    },
+    "TwinKind": {
+      "type": "string",
+      "enum": [
+        "base",
+        "company",
+        "person"
+      ]
+    },
+    "Grade": {
+      "type": "string",
+      "enum": [
+        "junior",
+        "middle",
+        "senior",
+        "lead"
+      ]
+    },
+    "Owner": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "contact": {
+          "description": "Not published outside the company package.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    },
+    "Lifecycle": {
+      "type": "object",
+      "properties": {
+        "expires_after_days": {
+          "description": "The person layer is switched off when consent is older than this.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "default": 90
+        },
+        "status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "draft"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LifecycleStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pilot",
+        "active",
+        "paused",
+        "revoked"
+      ]
+    },
+    "AnswersConfig": {
+      "type": "object",
+      "properties": {
+        "min_confidence": {
+          "type": "number",
+          "format": "float",
+          "default": 0.550000011920929
+        },
+        "on_uncovered": {
+          "$ref": "#/$defs/OnUncovered",
+          "default": "escalate"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OnUncovered": {
+      "description": "What to do when the twin's knowledge does not cover a question.",
+      "type": "string",
+      "enum": [
+        "escalate",
+        "partial",
+        "refuse"
+      ]
+    }
+  }
+}

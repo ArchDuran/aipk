@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: reconciliation
+  namespace: billing
+  annotations:
+    acme.example/owner: "Пётр Смирнов"
+    acme.example/warning: "не идемпотентный — не перезапускать руками"
+spec:
+  schedule: "30 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: reconciliation
+              image: registry.acme.internal/billing-reconciliation:2.1.0

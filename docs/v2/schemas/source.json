@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique id referenced from `claims[].sources[].src`, e.g. `src_tg_0042`.",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/SourceKind"
+    },
+    "title": {
+      "description": "Human-readable: chat or channel name, mail subject, interview topic.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "from": {
+      "description": "RFC 3339 of the first and last message in the source.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "description": "sha256 of the normalized thread text in staging; lets `build` notice a changed source.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quotes": {
+      "description": "Verbatim excerpts that claims quote. The build checks every claim quote against these\nwhen the raw source is not available.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "url": {
+      "description": "Public page the quotes come from (templates: official docs, postmortems, advisories).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "description": "SPDX id of the license the page is published under (`CC-BY-4.0`, `PostgreSQL`…).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "visibility": {
+      "$ref": "#/$defs/Visibility",
+      "default": "team"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind"
+  ],
+  "$defs": {
+    "SourceKind": {
+      "type": "string",
+      "enum": [
+        "telegram",
+        "slack",
+        "mail",
+        "interview",
+        "document",
+        "manual"
+      ]
+    },
+    "Visibility": {
+      "description": "Visibility of a claim or source. Ordered: `Public < Team < Restricted < Secret`.\n`Secret` is never written into a package (§5.2).",
+      "type": "string",
+      "enum": [
+        "public",
+        "team",
+        "restricted",
+        "secret"
+      ]
+    }
+  }
+}

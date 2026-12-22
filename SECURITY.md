@@ -1,58 +1,44 @@
-# Security Policy
+# Security policy
 
 ## Supported versions
 
-AIPK is pre-1.0 and has no versioned releases yet — there is a single line of
-development on `master`. Security fixes land there; there is no older branch
-to backport to.
+Fixes go into the latest `0.3.x` release. `0.2.x` and earlier are AIPK v1, a different product line that is frozen
+and no longer updated.
 
 ## Reporting a vulnerability
 
-Email **support@aipk.dev** with a description of the issue and, if
-possible, steps to reproduce. Please do not open a public issue for anything
-that isn't already public knowledge.
+Email **support@aipk.dev** with a description and, if possible, steps to reproduce. Please don't open a public issue
+for something that isn't public yet. Expect a first response within 72 hours. There is no bug bounty.
 
-You should get an initial response within 72 hours. There is no bug bounty at
-this stage.
+## Threat model
 
-## Threat model and known limitations
+AIPK v2 stops a coding agent's mistakes. It does not stop a malicious person or a compromised machine.
 
-AIPK can sign and encrypt `.aipk` packages, but it does not sandbox what a
-package can do once you run it:
+**What it does**
 
-- **Package signatures are optional, except for sealed packages.** A
-  package *may* be signed with Ed25519; `aipk verify` reports whether a
-  signature is present and valid, but an ordinary unsigned package still
-  runs — treat it as untrusted input. A **sealed** package (`aipk seal`)
-  is different: it always carries a mandatory Ed25519 signature, and the
-  runtime refuses to load it if that signature is missing or invalid.
-  Either way, a valid signature only proves the bytes match what some key
-  signed (integrity) — it says nothing about whether that key's owner, or
-  the knowledge/tools inside, are trustworthy.
-- **Passphrase encryption** (`aipk encrypt`) protects package content with
-  AES-256-GCM, with the key derived from a user-supplied passphrase via
-  Argon2id (OWASP-recommended parameters) and a random per-package salt.
-  Passphrase strength is the user's responsibility.
-- **Sealing** (`aipk seal`) is a different mechanism from encryption: it
-  produces an opaque, author-controlled package using a key derived from a
-  random salt embedded in the package itself — not a human passphrase.
-  Sealing is meant for controlled distribution (like model weights), not
-  for protecting a file from someone who holds the whole runtime; it is
-  not DRM and won't stop a determined attacker who can inspect or modify
-  the open-source runtime.
-- **MCP tools run unsandboxed.** A package can declare MCP tools that execute
-  external commands on your machine. AIPK shows you what a tool is about to
-  run and asks for confirmation before the first use — but once approved, the
-  tool can do anything your user account can do. There is no seccomp/container
-  sandbox yet.
+- Loads only packages signed (Ed25519) by a key you trust: your own, `~/.aipk/trust.toml`, or the repository's
+  `.aipk/trust.toml`. An unsigned, foreign or modified package is refused, and the guard then asks a person instead
+  of switching itself off. `--allow-unsigned` and `AIPK_ALLOW_UNSIGNED=1` turn this check off.
+- Checks shell commands, file writes and MCP tool calls against the package's rules before the agent runs them.
+- Keeps a local, hash-chained log of guard decisions (`aipk audit verify`).
+- Signs releases with minisign. The launcher pins the sha256 of each binary.
 
-**Practical takeaway:** treat an unfamiliar `.aipk` file the way you would an
-email attachment or a shell script from someone you don't already trust — the
-signature tells you who signed it, not whether you should run it.
+**What it does not do**
+
+- **The guard is soft.** It is an agent hook: it can be removed from the agent's config, and a person can run the same
+  command in a terminal. Don't give agents production credentials because a guard is installed.
+- **`.aipk/trust.toml` is part of the repository.** Whoever can change the repository can change the twin and its
+  trusted keys. Review changes under `.aipk/` like code.
+- **Opaque commands are not analysed.** Scripts and make targets with risky names, and MCP tools that don't look
+  read-only, lead to a question in a known environment. Outside one they run.
+- **MCP tools are judged by name only.** A name is a hint, not proof.
+- **Some agents have no hooks**, and Codex, Gemini CLI and Hermes can't ask from a hook, so `ask` becomes a refusal.
+- **If a package can't be loaded** (missing or damaged), commands run, with a note on stderr, unless the environment
+  or the command looks like production. Use `--on-error ask` for strict behaviour.
+- **Secret removal during `ingest` is pattern-based.** The senior's review of every card is the second check.
+
+More detail: [docs/user/security.md](docs/user/security.md).
 
 ## Dependencies
 
-`cargo audit` runs in CI on every push against the RustSec advisory database,
-and a CycloneDX SBOM is generated on every build. Known high-severity
-advisories in direct or transitive dependencies are treated as release
-blockers.
+`cargo audit` runs in CI against the RustSec database, and a CycloneDX SBOM is generated for each build.

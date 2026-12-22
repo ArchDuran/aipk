@@ -1,0 +1,16 @@
+tools: [docker, podman, nerdctl]
+value_flags: [-H, --host, --context, --config, -l, --log-level, -f, --file, -p, --project-name, --env-file, --profile]
+default: local
+bare: read
+overrides:
+  - { path: [system, prune], args: [], class: destructive, why: "removes all unused data" }
+  - { path: [compose, down], args: ["-v", "--volumes"], class: destructive, why: "removes volumes with data" }
+  - { path: [rm], args: ["-v", "--volumes"], class: destructive, why: "removes volumes with data" }
+tree:
+  ps|images|logs|inspect|stats|version|info|top|port|diff|history|events|search: read
+  compose: { _: local, ps|logs|config|ls|images|top|version|port|events: read }
+  container|image|network|context|buildx|builder|plugin: { _: local, ls|list|inspect|logs|history|diff|top|port|stats: read }
+  volume: { _: local, ls|list|inspect: read, rm|prune: destructive }
+  system: { _: read, prune: destructive }
+  push: mutate
+  build|pull|run|create|start|stop|restart|exec|cp|tag|login|logout|kill|rm|rmi|pause|unpause|rename|update|commit|save|load|import|export|attach|wait: local

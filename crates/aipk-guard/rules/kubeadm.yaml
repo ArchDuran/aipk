@@ -1,0 +1,12 @@
+# kubeadm: cluster lifecycle. Plans, versions and printed config only read; upgrades, joins and
+# certificate renewals change the cluster; reset wipes the node.
+tools: [kubeadm]
+value_flags: [--config, --kubeconfig, -v, --v]
+default: mutate
+tree:
+  version|help|completion: read
+  config: { _: read, migrate: local }
+  upgrade: { _: mutate, plan|diff: read }
+  certs: { _: mutate, check-expiration|certificate-key: read }
+  token: { _: mutate, list: read }
+  reset: destructive
