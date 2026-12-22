@@ -1,6 +1,6 @@
 //! Guard proposals (docs/v2/ARCHITECTURE.md §9.2 stage 9, E6-11): `prohibition` and `pitfall`
 //! candidates with `severity: high|critical` that name a command become draft rules of the
-//! «проверка действий». Each draft is run over the corpus of everyday commands
+//! action check. Each draft is run over the corpus of everyday commands
 //! (`fixtures/benign`); a draft that stops any of them is marked for a closer look.
 //! The senior confirms every draft in review; nothing here reaches `guards.yaml` by itself.
 
@@ -37,16 +37,29 @@ fn without_re() -> Regex {
     Regex::new(r"(?i)\b(?:без|without)\s+(--?[a-z][a-z0-9-]*)").unwrap()
 }
 
+/// English words that end a command inside a sentence ("kubectl delete namespace in prod").
+/// In Russian text the change of alphabet does it.
+const PROSE: &[&str] = &[
+    "a", "after", "against", "alone", "always", "an", "and", "are", "as", "at", "because",
+    "before", "but", "by", "can", "cannot", "during", "for", "from", "if", "in", "into", "is",
+    "it", "may", "must", "never", "not", "on", "only", "or", "over", "should", "since", "so",
+    "than", "that", "the", "then", "this", "to", "unless", "until", "was", "when", "while", "will",
+    "with", "without", "you", "your",
+];
+
 /// A command pattern named in the text: tokens of the command line.
 pub fn command_tokens(text: &str) -> Option<Vec<String>> {
-    if let Some(c) = tool_re().captures(text) {
+    for c in tool_re().captures_iter(text) {
         let mut toks = vec![c[1].to_lowercase()];
-        for t in c[2].split_whitespace().take(3) {
-            let t = t.trim_end_matches([':', ',', '.', ';']);
-            if t.is_empty() {
+        for raw in c[2].split_whitespace().take(3) {
+            let t = raw.trim_end_matches([':', ',', '.', ';']);
+            if t.is_empty() || PROSE.contains(&t.to_lowercase().as_str()) {
                 break;
             }
             toks.push(t.to_string());
+            if t.len() < raw.len() {
+                break; // the end of a phrase
+            }
         }
         if toks.len() >= 2 {
             return Some(toks);
@@ -187,7 +200,7 @@ pub fn write(root: &Path, ps: &[Proposal]) -> anyhow::Result<()> {
     std::fs::write(
         aipk_ingest::staging(root).join(GUARDS_YAML),
         format!(
-            "# Черновики правил проверки действий из `aipk extract`. Каждое подтверждается в `aipk review`.\n{}",
+            "# Draft guard rules from `aipk extract`. Each one is confirmed in `aipk review`.\n{}",
             serde_yaml_ng::to_string(ps)?
         ),
     )?;
@@ -216,6 +229,37 @@ mod tests {
                 .unwrap(),
             "/var/lib/docker"
         );
+    }
+
+    #[test]
+    fn english_prose_ends_the_command() {
+        let t = |s: &str| command_tokens(s).map(|t| t.join(" "));
+        for (text, want) in [
+            (
+                "Run terraform apply on prod-network only from a reviewed plan file",
+                "terraform apply",
+            ),
+            (
+                "No git push --force to shared branches.",
+                "git push --force",
+            ),
+            (
+                "Never kubectl delete namespace in prod",
+                "kubectl delete namespace",
+            ),
+            (
+                "Do not use terraform destroy. Last year we lost the NAT gateway",
+                "terraform destroy",
+            ),
+            (
+                "nginx must stay up, so never systemctl stop nginx by hand",
+                "systemctl stop nginx",
+            ),
+            ("Never run helm upgrade without --atomic", "helm upgrade"),
+        ] {
+            assert_eq!(t(text).as_deref(), Some(want), "{text}");
+        }
+        assert_eq!(t("The docker is the last thing to blame"), None);
     }
 
     #[test]

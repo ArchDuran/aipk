@@ -92,9 +92,9 @@ fn render(t: &StagedThread, n: usize) -> String {
     let kind = match t.channel {
         aipk_ingest::model::Channel::Telegram => "Telegram",
         aipk_ingest::model::Channel::Slack => "Slack",
-        aipk_ingest::model::Channel::Mail => "почта",
+        aipk_ingest::model::Channel::Mail => "mail",
     };
-    format!("### T{n} — {kind} «{}»\n{}\n", t.chat, t.transcript())
+    format!("### T{n} — {kind} \"{}\"\n{}\n", t.chat, t.transcript())
 }
 
 /// Groups threads into calls of about `chars` characters.
@@ -153,7 +153,7 @@ pub fn schema() -> Value {
 pub fn request(threads: &[&StagedThread], topics: &[String]) -> Req {
     let mut prompt = String::new();
     if !topics.is_empty() {
-        prompt.push_str(&format!("Словарь тем: {}\n\n", topics.join(", ")));
+        prompt.push_str(&format!("Topic vocabulary: {}\n\n", topics.join(", ")));
     }
     for (i, t) in threads.iter().enumerate() {
         prompt.push_str(&render(t, i + 1));

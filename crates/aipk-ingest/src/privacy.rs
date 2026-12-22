@@ -49,6 +49,29 @@ const BUILTIN: &[&str] = &[
     "откат",
     "latency",
     "api",
+    "production",
+    "staging",
+    "deploy",
+    "release",
+    "cluster",
+    "server",
+    "node",
+    "database",
+    "backup",
+    "incident",
+    "alert",
+    "monitoring",
+    "logs",
+    "config",
+    "migration",
+    "on-call",
+    "oncall",
+    "review",
+    "ticket",
+    "outage",
+    "postmortem",
+    "replica",
+    "service",
 ];
 
 impl WorkTerms {
@@ -101,6 +124,7 @@ const NOISE_CHANNELS: &[&str] = &[
     "болталка",
     "флуд",
     "оффтоп",
+    "watercooler",
     "kitchen",
     "food",
 ];
@@ -139,13 +163,13 @@ pub fn filter(
         } else if first.chat_kind == ChatKind::Channel || first.chat_kind == ChatKind::Group {
             NOISE_CHANNELS
                 .contains(&name.as_str())
-                .then(|| format!("канал «{}» без рабочих тем", first.chat))
+                .then(|| format!("channel \"{}\" has no work topics", first.chat))
         } else if first.chat_kind == ChatKind::Personal {
             let work = list.iter().filter(|m| terms.hits(&m.text)).count();
             let share = work as f64 / list.len() as f64;
             (share < min_work_share).then(|| {
                 format!(
-                    "личный чат: рабочих сообщений {:.0}% (порог {:.0}%)",
+                    "personal chat: {:.0}% work messages (threshold {:.0}%)",
                     share * 100.0,
                     min_work_share * 100.0
                 )

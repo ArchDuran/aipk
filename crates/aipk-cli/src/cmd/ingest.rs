@@ -67,15 +67,15 @@ pub fn run(a: Args) -> Result<()> {
     if a.show_excluded {
         let ex = aipk_ingest::read_excluded(root)?;
         if ex.is_empty() {
-            println!("Ничего не исключено (или `aipk ingest` ещё не запускался).");
+            println!("Nothing is excluded (or `aipk ingest` has not been run yet).");
         }
         for e in ex {
-            println!("{:<30} {:>6} сообщ.  {}", e.chat, e.messages, e.reason);
+            println!("{:<30} {:>6} msgs  {}", e.chat, e.messages, e.reason);
         }
         return Ok(());
     }
     if a.exports.is_empty() {
-        anyhow::bail!("укажите выгрузки: aipk ingest result.json slack.zip mail.mbox");
+        anyhow::bail!("name the exports: aipk ingest result.json slack.zip mail.mbox");
     }
     let o = aipk_ingest::Options {
         me: a.me.clone(),
@@ -92,30 +92,30 @@ pub fn run(a: Args) -> Result<()> {
     let r = aipk_ingest::ingest(root, &a.exports, &o).context("ingest")?;
     if r.me_guessed && !a.yes {
         eprintln!(
-            "Вы не указали --me, поэтому сеньором считается самый частый автор: {}.\n\
-             Если это не вы, запустите снова с --me <имя или e-mail>.",
+            "You did not give --me, so the most frequent author is taken as the senior: {}.\n\
+             If that is not you, run it again with --me <name or e-mail>.",
             r.me.join(", ")
         );
     }
     let staging = aipk_ingest::staging(root);
-    println!("Импорт в {}:", staging.display());
-    println!("  сеньор: {}", r.me.join(", "));
+    println!("Imported into {}:", staging.display());
+    println!("  senior: {}", r.me.join(", "));
     for (ch, s) in &r.per_channel {
         println!(
-            "  {:<9} сообщений {:>6}, чатов {:>4}, разговоров {:>5}, с вашими ответами {:>5}",
+            "  {:<9} messages {:>6}, chats {:>4}, conversations {:>5}, with your replies {:>5}",
             ch, s.messages, s.chats, s.threads, s.kept_threads
         );
     }
     println!(
-        "  отобрано разговоров: {} ({} сообщений, ваших {})",
+        "  conversations selected: {} ({} messages, {} yours)",
         r.kept_threads, r.kept_messages, r.senior_messages
     );
     println!(
-        "  исключено чатов: {} ({} сообщений) — подробнее: aipk ingest --show-excluded",
+        "  chats excluded: {} ({} messages); details: aipk ingest --show-excluded",
         r.excluded_chats, r.excluded_messages
     );
     if r.redacted.is_empty() {
-        println!("  секретов и личных данных не найдено");
+        println!("  no secrets or personal data found");
     } else {
         let (sec, pii): (Vec<_>, Vec<_>) = r
             .redacted
@@ -128,14 +128,12 @@ pub fn run(a: Args) -> Result<()> {
                 .join(", ")
         };
         if !sec.is_empty() {
-            println!("  скрыто секретов: {}", fmt(&sec));
+            println!("  secrets hidden: {}", fmt(&sec));
         }
         if !pii.is_empty() {
-            println!("  скрыто личных данных: {}", fmt(&pii));
+            println!("  personal data hidden: {}", fmt(&pii));
         }
     }
-    println!(
-        "\nСырые тексты остаются только в staging/ на этом компьютере. Дальше: `aipk extract`."
-    );
+    println!("\nRaw texts stay only in staging/ on this computer. Next: `aipk extract`.");
     Ok(())
 }

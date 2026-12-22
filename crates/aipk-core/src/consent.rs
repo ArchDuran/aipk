@@ -19,30 +19,25 @@ use std::path::{Path, PathBuf};
 pub const FILE: &str = "consent.json";
 pub const REVOKED: &str = "revoked.json";
 /// Version of the consent text; a new text needs a new signature.
-pub const TEXT_VERSION: &str = "draft-2026-12";
+pub const TEXT_VERSION: &str = "draft-2026-12-en";
 
 /// The text shown before signing. `{name}`, `{twin}`, `{days}` are filled in.
 pub fn text(name: &str, twin: &str, days: u32) -> String {
     format!(
-        "СОГЛАСИЕ НА СОЗДАНИЕ ЦИФРОВОГО ДВОЙНИКА (черновик {TEXT_VERSION}; окончательный текст — с юристом)\n\
+        "CONSENT TO BUILD A DIGITAL TWIN (draft {TEXT_VERSION}; the final text comes from the lawyer)\n\
          \n\
-         Я, {name}, разрешаю собрать цифрового двойника «{twin}» из моих рабочих материалов.\n\
+         I, {name}, allow the digital twin \"{twin}\" to be built from my work materials.\n\
          \n\
-         1. Что собирается: выгрузки рабочих переписок и почты, которые я сам выбрал и передал в aipk ingest.\n\
-            Секреты и личные данные вырезаются автоматически; я просматриваю каждое знание перед публикацией.\n\
-         2. Что попадает в пакет: только знания, которые я одобрил на ревью, с цитатами-источниками,\n\
-            и описание моей манеры общения (личностный слой). Сырые переписки не покидают мой компьютер.\n\
-         3. Где используется: в средах разработки моей команды (Claude Code, Codex и др.); двойник\n\
-            всегда называет себя двойником и не выдаёт себя за меня.\n\
-         4. Срок: {days} дней с подписания. После этого личностный слой отключается сам; базовые знания\n\
-            компании продолжают работать.\n\
-         5. Отзыв: команда `aipk consent revoke` в любой момент. После отзыва новые пакеты не собираются,\n\
-            выданные перестают работать по истечении срока (с сервером команды — сразу).\n\
-         \n\
-         CONSENT TO BUILD A DIGITAL TWIN (draft; the final text comes from the lawyer)\n\
-         I, {name}, allow the twin «{twin}» to be built from work exports I chose, with secrets and\n\
-         personal data removed and every item reviewed by me; it is used in my team's agent tools,\n\
-         always says it is a twin, expires in {days} days, and I can revoke it with `aipk consent revoke`.\n"
+         1. What is collected: exports of work chats and mail that I chose and passed to aipk ingest myself.\n\
+            Secrets and personal data are cut out automatically; I review every item before it is published.\n\
+         2. What goes into the package: only knowledge I approved in review, with source quotes, and a\n\
+            description of how I communicate (the personal layer). Raw messages never leave my computer.\n\
+         3. Where it is used: in my team's agent tools (Claude Code, Codex and others); the twin always\n\
+            says it is a twin and does not pass itself off as me.\n\
+         4. Term: {days} days from signing. After that the personal layer switches itself off; the company's\n\
+            base knowledge keeps working.\n\
+         5. Withdrawal: `aipk consent revoke` at any time. After that no new packages are built, and the ones\n\
+            already handed out stop working when they expire (with a team server, at once).\n"
     )
 }
 
@@ -240,7 +235,7 @@ mod tests {
         let now = chrono::Utc::now();
         assert!(valid(&root, "ivan", now).is_err());
         let c = sign(&root, "ivan", "Иван Петров", 90, &key).unwrap();
-        assert!(c.text.contains("Иван Петров") && c.text.contains("90 дней"));
+        assert!(c.text.contains("Иван Петров") && c.text.contains("90 days"));
         valid(&root, "ivan", now).unwrap();
         assert!(valid(&root, "petr", now)
             .unwrap_err()

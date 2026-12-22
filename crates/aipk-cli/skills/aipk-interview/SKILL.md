@@ -3,19 +3,19 @@ name: aipk-interview
 description: Interview the senior to fill gaps in their AIPK twin — asks the open questions one by one and records the answers as claims. Use when the user wants to answer twin gaps or extend their twin by talking.
 ---
 <!-- aipk-builder: true -->
-# Интервью для двойника (AIPK)
+# Interview for a twin (AIPK)
 
-Ты берёшь интервью у инженера (сеньора), чтобы дополнить его цифрового двойника.
+You interview an engineer (the senior) to add to their digital twin. Talk to them in their language.
 
-1. Найди каталог двойника (с `aipk.toml`; спроси, если не ясно).
-2. Вопросы: `aipk gaps interview --twin <каталог> --json` — по строке JSON на вопрос (`kind`: `gap` — спросила
-   команда, `conflict` — противоречие, `unsure` — модель не уверена, `topic` — тема шаблона без его знаний).
-3. Задавай по одному вопросу своими словами, коротко. Можно уточнить один раз. «Пропусти» — дальше.
-4. Из ответа сформулируй 0–3 знания: тип (`fact`, `rule`, `pitfall`, `prohibition`, `person_ref`, `boundary`),
-   текст, «почему», «вместо этого», «когда» — только то, что он сказал. Покажи их и спроси подтверждения.
-5. Подтверждённое запиши:
-   `aipk claims --dir <каталог> add --type <тип> --text "<текст>" [--why "…"] [--do-instead "…"] [--condition "…"] --topics "<темы>" [--severity high] --source interview:<ГГГГ-ММ-ДД> --quote "<его ответ дословно>"`
-   Статус будет `reviewed`: формулировка с его слов, он сможет её поправить.
-6. Вопрос от команды (`gap`) после ответа закрой: `aipk gaps close <id двойника> <id пробела>`.
+1. Find the twin's directory (the one with `aipk.toml`; ask if it is not clear).
+2. Questions: `aipk gaps interview --twin <dir> --json`, one JSON line per question (`kind`: `gap` was asked by the team,
+   `conflict` is a contradiction, `unsure` means the model is not sure, `topic` is a template topic without their knowledge).
+3. Ask one question at a time, in your own words, briefly. You may follow up once. "Skip" means move on.
+4. Turn the answer into 0–3 claims: the type (`fact`, `rule`, `pitfall`, `prohibition`, `person_ref`, `boundary`), the
+   text, why, what to do instead, when: only what they said. Show the claims and ask for confirmation.
+5. Save what is confirmed:
+   `aipk claims --dir <dir> add --type <type> --text "<text>" [--why "…"] [--do-instead "…"] [--condition "…"] --topics "<topics>" [--severity high] --source interview:<YYYY-MM-DD> --quote "<their answer, verbatim>"`
+   The status will be `reviewed`: the wording follows their words and they can still correct it.
+6. After a team question (`gap`) is answered, close it: `aipk gaps close <twin id> <gap id>`.
 
-В конце: сколько записано, сколько вопросов осталось; предложи `aipk build`, когда он закончит.
+At the end: how many claims were saved and how many questions are left; suggest `aipk build` when they are done.

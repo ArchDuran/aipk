@@ -58,5 +58,5 @@ aipk detach john --repo ~/work/infra   # removes only aipk's entries; with the l
 
 ## Without a repo
 
-An engineer can connect a twin to their own agents at user level: `npx aipk connect john.aipk`.
+An engineer can connect a twin to their own agents at user level: `aipk connect john.aipk`.
 To remove it: `aipk disconnect john`.

@@ -34,21 +34,21 @@ pub enum Effect {
 
 pub fn type_name(t: ClaimType) -> &'static str {
     match t {
-        ClaimType::Fact => "ФАКТ",
-        ClaimType::Rule => "ПРАВИЛО",
-        ClaimType::Pitfall => "ПОДВОДНЫЙ КАМЕНЬ",
-        ClaimType::Prohibition => "ЗАПРЕТ",
-        ClaimType::PersonRef => "К КОМУ ИДТИ",
-        ClaimType::Boundary => "ГРАНИЦА",
+        ClaimType::Fact => "FACT",
+        ClaimType::Rule => "RULE",
+        ClaimType::Pitfall => "PITFALL",
+        ClaimType::Prohibition => "PROHIBITION",
+        ClaimType::PersonRef => "WHO TO ASK",
+        ClaimType::Boundary => "BOUNDARY",
     }
 }
 
 fn sev(s: Option<Severity>) -> &'static str {
     match s {
-        Some(Severity::Critical) => " · критично",
-        Some(Severity::High) => " · высокая важность",
-        Some(Severity::Medium) => " · средняя важность",
-        Some(Severity::Low) => " · низкая важность",
+        Some(Severity::Critical) => " · critical",
+        Some(Severity::High) => " · high severity",
+        Some(Severity::Medium) => " · medium severity",
+        Some(Severity::Low) => " · low severity",
         None => "",
     }
 }
@@ -164,7 +164,7 @@ fn card(s: &Session, item: &Item) -> Vec<Line<'static>> {
             l.push(Line::from(vec![
                 Span::raw(type_name(c.kind)).bold(),
                 Span::raw(format!(
-                    "{} · темы: {} · видно: {}",
+                    "{} · topics: {} · visible to: {}",
                     sev(c.severity),
                     c.topics.join(", "),
                     vis_name(s.visibility_of(c))
@@ -175,9 +175,9 @@ fn card(s: &Session, item: &Item) -> Vec<Line<'static>> {
             l.push(Line::from(
                 Span::raw(c.text.clone()).add_modifier(Modifier::BOLD),
             ));
-            field(&mut l, "Когда", &c.condition);
-            field(&mut l, "Почему", &c.why);
-            field(&mut l, "Вместо этого", &c.do_instead);
+            field(&mut l, "When", &c.condition);
+            field(&mut l, "Why", &c.why);
+            field(&mut l, "Do instead", &c.do_instead);
             l.push(Line::raw(""));
             for q in c.sources.iter().take(3) {
                 l.push(Line::from(vec![
@@ -186,17 +186,17 @@ fn card(s: &Session, item: &Item) -> Vec<Line<'static>> {
                 ]));
             }
             if c.sources.len() > 3 {
-                l.push(Line::raw(format!("…и ещё {} цитат", c.sources.len() - 3)).dim());
+                l.push(Line::raw(format!("…and {} more quotes", c.sources.len() - 3)).dim());
             }
             let mut extra = vec![];
             if c.merged > 1 {
-                extra.push(format!("встречается {} раз", c.merged));
+                extra.push(format!("seen {} times", c.merged));
             }
             if !c.from_senior {
-                extra.push("цитата не из ваших сообщений".into());
+                extra.push("the quote is not from your messages".into());
             }
             if c.confidence < 0.5 {
-                extra.push(format!("уверенность {:.0} %", c.confidence * 100.0));
+                extra.push(format!("confidence {:.0} %", c.confidence * 100.0));
             }
             if !extra.is_empty() {
                 l.push(Line::raw(extra.join(" · ")).dim());
@@ -204,7 +204,7 @@ fn card(s: &Session, item: &Item) -> Vec<Line<'static>> {
             for id in &c.conflicts {
                 if let Some(o) = s.cands.iter().find(|x| &x.id == id) {
                     l.push(Line::from(vec![
-                        Span::raw("Противоречит: ").red(),
+                        Span::raw("Contradicts: ").red(),
                         Span::raw(o.text.clone()),
                     ]));
                 }
@@ -212,83 +212,78 @@ fn card(s: &Session, item: &Item) -> Vec<Line<'static>> {
         }
         Item::Priority(i) => {
             let p = &s.persona.priorities[*i];
-            l.push(Line::raw("ПРИОРИТЕТ (профиль)").bold());
+            l.push(Line::raw("PRIORITY (profile)").bold());
             l.push(Line::raw(""));
             l.push(Line::raw(p.text.clone()).bold());
-            l.push(Line::raw(format!("Подтверждения: {}", p.evidence.join(", "))).dim());
+            l.push(Line::raw(format!("Evidence: {}", p.evidence.join(", "))).dim());
         }
         Item::Phrase(p) => {
-            l.push(Line::raw("ФИРМЕННАЯ ФРАЗА (профиль)").bold());
+            l.push(Line::raw("SIGNATURE PHRASE (profile)").bold());
             l.push(Line::raw(""));
             l.push(Line::raw(format!("«{p}»")).bold());
             l.push(
                 Line::raw(
-                    "Двойник будет иногда говорить так. Одобрить, поправить (e) или убрать (r).",
+                    "The twin will sometimes say this. Approve it, edit it (e) or remove it (r).",
                 )
                 .dim(),
             );
         }
         Item::Guard(i) => {
             let p = &s.proposals[*i];
-            l.push(
-                Line::raw(
-                    format!("ПРАВИЛО ПРОВЕРКИ ДЕЙСТВИЙ · {:?}", p.guard.decision).to_uppercase(),
-                )
-                .bold(),
-            );
+            l.push(Line::raw(format!("GUARD RULE · {:?}", p.guard.decision).to_uppercase()).bold());
             l.push(Line::raw(""));
             l.push(Line::raw(p.guard.message.clone()).bold());
             l.push(Line::raw(format!(
-                "Команда: {}",
+                "Command: {}",
                 p.guard.when.command.clone().unwrap_or_default()
             )));
             if let Some(u) = &p.guard.when.unless {
-                l.push(Line::raw(format!("Кроме: {u}")));
+                l.push(Line::raw(format!("Except: {u}")));
             }
             if p.false_positives > 0 {
                 l.push(
                     Line::raw(format!(
-                        "Сработает и на обычных командах ({}): {}",
+                        "Also fires on everyday commands ({}): {}",
                         p.false_positives,
                         p.examples.join("; ")
                     ))
                     .red(),
                 );
             } else {
-                l.push(Line::raw("На 1066 обычных командах не срабатывает.").dim());
+                l.push(Line::raw("Does not fire on 1066 everyday commands.").dim());
             }
         }
         Item::Chat(i) => {
             let e = &s.excluded[*i];
-            l.push(Line::raw("ИСКЛЮЧЁННЫЙ ЧАТ").bold());
+            l.push(Line::raw("EXCLUDED CHAT").bold());
             l.push(Line::raw(""));
-            l.push(Line::raw(format!("{} — {} сообщений", e.chat, e.messages)).bold());
-            l.push(Line::raw(format!("Причина: {}", e.reason)));
-            l.push(Line::raw("a — вернуть в разбор, r — оставить исключённым.").dim());
+            l.push(Line::raw(format!("{} · {} messages", e.chat, e.messages)).bold());
+            l.push(Line::raw(format!("Reason: {}", e.reason)));
+            l.push(Line::raw("a: bring it back, r: keep it excluded.").dim());
         }
         Item::Thread(id, reason) => {
-            l.push(Line::raw("ЛИЧНЫЙ РАЗГОВОР (по оценке модели)").bold());
+            l.push(Line::raw("PERSONAL CONVERSATION (as the model sees it)").bold());
             l.push(Line::raw(""));
             l.push(Line::raw(id.clone()));
-            l.push(Line::raw(format!("Причина: {reason}")));
-            l.push(Line::raw("a — разобрать заново, r — оставить исключённым.").dim());
+            l.push(Line::raw(format!("Reason: {reason}")));
+            l.push(Line::raw("a: process it again, r: keep it excluded.").dim());
         }
     }
     l
 }
 
-const HELP: &str = "a — одобрить (станет знанием двойника)\n\
-e — править в $EDITOR, затем одобрить\n\
-r — отклонить (с причиной)\n\
-d — одобрить как черновик\n\
-v — видимость: всем / команде / ограниченно / секрет\n\
-s или → — пропустить\n\
-u — отменить последнее действие\n\
-t — тема целиком: проверить 5 карточек темы, остальные одобрить разом\n\
-/ — фильтр по теме\n\
-Tab, 1–5 — очереди: знания, противоречия, личность, правила, исключённое\n\
-q — выйти (всё уже сохранено)\n\n\
-Любая клавиша — назад.";
+const HELP: &str = "a      approve (becomes the twin's knowledge)\n\
+e      edit in $EDITOR, then approve\n\
+r      reject (with a reason)\n\
+d      approve as a draft\n\
+v      visibility: public / team / restricted / secret\n\
+s, →   skip\n\
+u      undo the last action\n\
+t      whole topic: check 5 of its cards, approve the rest at once\n\
+/      filter by topic\n\
+Tab, 1–5  queues: knowledge, conflicts, persona, rules, excluded\n\
+q      quit (everything is already saved)\n\n\
+Any key: back.";
 
 pub fn draw(f: &mut Frame, app: &App) {
     let s = &app.s;
@@ -305,13 +300,13 @@ pub fn draw(f: &mut Frame, app: &App) {
         .median()
         .map(|m| {
             format!(
-                " · медиана {m:.0} с · осталось ~{:.0} мин",
+                " · median {m:.0} s · ~{:.0} min left",
                 m * left as f32 / 60.0
             )
         })
         .unwrap_or_default();
     f.render_widget(
-        Paragraph::new(format!("aipk review · {} · осталось {left}{eta}", s.owner)).bold(),
+        Paragraph::new(format!("aipk review · {} · {left} left{eta}", s.owner)).bold(),
         head,
     );
     let mut spans = vec![];
@@ -332,9 +327,9 @@ pub fn draw(f: &mut Frame, app: &App) {
         match s.current() {
             Some(item) => card(s, &item),
             None => vec![Line::raw(match s.queue {
-                Queue::Candidates if s.batch.is_some() => "Выборка пройдена.".to_string(),
+                Queue::Candidates if s.batch.is_some() => "The sample is done.".to_string(),
                 _ => format!(
-                    "В очереди «{}» пусто. Tab — следующая очередь, q — выход.",
+                    "The \"{}\" queue is empty. Tab: next queue, q: quit.",
                     s.queue.title()
                 ),
             })],
@@ -347,13 +342,13 @@ pub fn draw(f: &mut Frame, app: &App) {
         body,
     );
     let st = match &app.mode {
-        Mode::Reason(b) => format!("Причина отказа: {b}▏ (Enter — готово, Esc — отмена)"),
-        Mode::Filter(b) => format!("Тема: {b}▏ (Enter — применить, пусто — снять)"),
+        Mode::Reason(b) => format!("Reason for rejecting: {b}▏ (Enter: done, Esc: cancel)"),
+        Mode::Filter(b) => format!("Topic: {b}▏ (Enter: apply, empty: clear)"),
         _ => s.status.clone(),
     };
     f.render_widget(Paragraph::new(st).style(Style::default().yellow()), status);
     f.render_widget(
-        Paragraph::new("a одобрить  e править  r отклонить  d черновик  v видимость  s дальше\nu отменить  t тема целиком  / фильтр  Tab очередь  ? помощь  q выход")
+        Paragraph::new("a approve  e edit  r reject  d draft  v visibility  s skip\nu undo  t whole topic  / filter  Tab queue  ? help  q quit")
             .dim(),
         foot,
     );
@@ -373,7 +368,7 @@ fn edit_external(text: &str, dir: &Path) -> Result<String> {
     let out = std::fs::read_to_string(&path).unwrap_or_default();
     let _ = std::fs::remove_file(&path);
     if !status.success() {
-        anyhow::bail!("редактор завершился с ошибкой");
+        anyhow::bail!("the editor exited with an error");
     }
     Ok(out)
 }
@@ -382,7 +377,7 @@ fn edit_external(text: &str, dir: &Path) -> Result<String> {
 pub fn run(root: &Path) -> Result<()> {
     let mut app = App::new(Session::open(root)?);
     if app.s.total_left() == 0 {
-        println!("Ревьюить нечего: кандидатов нет или все решены. Сначала `aipk extract`.");
+        println!("Nothing to review: there are no candidates, or all are decided. Run `aipk extract` first.");
         return Ok(());
     }
     let mut term = ratatui::init();
@@ -416,11 +411,11 @@ pub fn run(root: &Path) -> Result<()> {
     result?;
     let decided = app.s.cands.iter().filter(|c| c.review.is_some()).count();
     println!(
-        "Решено {decided} из {} кандидатов{}. Дальше: `aipk build`.",
+        "Decided {decided} of {} candidates{}. Next: `aipk build`.",
         app.s.cands.len(),
         app.s
             .median()
-            .map(|m| format!(", медиана {m:.1} с на карточку"))
+            .map(|m| format!(", median {m:.1} s per card"))
             .unwrap_or_default()
     );
     Ok(())

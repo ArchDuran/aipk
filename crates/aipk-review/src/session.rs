@@ -46,11 +46,11 @@ impl Queue {
     ];
     pub fn title(self) -> &'static str {
         match self {
-            Queue::Candidates => "Знания",
-            Queue::Conflicts => "Противоречия",
-            Queue::Persona => "Личность",
-            Queue::Guards => "Правила",
-            Queue::Excluded => "Исключённое",
+            Queue::Candidates => "Knowledge",
+            Queue::Conflicts => "Conflicts",
+            Queue::Persona => "Persona",
+            Queue::Guards => "Rules",
+            Queue::Excluded => "Excluded",
         }
     }
 }
@@ -359,13 +359,13 @@ impl Session {
 
     pub fn undo(&mut self) -> Result<()> {
         if self.undo.is_empty() {
-            self.status = "Отменять нечего.".into();
+            self.status = "Nothing to undo.".into();
             return Ok(());
         }
         self.restore_last()?;
         self.dec.seconds.pop();
         self.save()?;
-        self.status = "Отменено.".into();
+        self.status = "Undone.".into();
         Ok(())
     }
 
@@ -424,7 +424,7 @@ impl Session {
         };
         let claim = self.claim_from(c, status, &action, "");
         if let Err(e) = claim.validate() {
-            bail!("Не хватает полей ({e}) — нажмите e и допишите.");
+            bail!("Some fields are missing ({e}): press e and fill them in.");
         }
         aipk_core::twin::append_claim(&self.root, &claim)?;
         for s in &claim.sources {
@@ -438,7 +438,7 @@ impl Session {
             batch: batch.is_some(),
             seconds: Some(self.shown.elapsed().as_secs_f32()),
         });
-        Ok(format!("Записано знание {}.", claim.id))
+        Ok(format!("Saved claim {}.", claim.id))
     }
 
     fn after_batch_step(&mut self) {
@@ -453,13 +453,13 @@ impl Session {
             });
             if bad {
                 self.status = format!(
-                    "В выборке по теме «{}» есть ошибка — тема идёт по одной карточке.",
+                    "The sample for topic \"{}\" has a mistake: the topic goes card by card.",
                     b.topic
                 );
                 self.batch = None;
             } else if left == 0 {
                 self.status = format!(
-                    "Выборка по теме «{}» верна. Enter — одобрить остальные {} в теме, Esc — нет.",
+                    "The sample for topic \"{}\" is right. Enter: approve the other {} in the topic, Esc: no.",
                     b.topic,
                     self.topic_rest(&b.topic).len()
                 );
@@ -487,7 +487,7 @@ impl Session {
     /// `t`: a sample of 5 cards of the current card's topic.
     pub fn start_batch(&mut self) {
         let Some(Item::Cand(i)) = self.current() else {
-            self.status = "Пакетный режим — в очереди знаний.".into();
+            self.status = "Batch mode works in the knowledge queue.".into();
             return;
         };
         let Some(topic) = self
@@ -495,13 +495,13 @@ impl Session {
             .clone()
             .or_else(|| self.cands[i].topics.first().cloned())
         else {
-            self.status = "У карточки нет темы.".into();
+            self.status = "The card has no topic.".into();
             return;
         };
         let rest = self.topic_rest(&topic);
         if rest.len() <= SAMPLE {
             self.status = format!(
-                "В теме «{topic}» всего {} карточек — проще по одной.",
+                "Topic \"{topic}\" has only {} cards: go one by one.",
                 rest.len()
             );
             return;
@@ -516,12 +516,12 @@ impl Session {
             sample,
         });
         self.cursor = 0;
-        self.status = format!("Тема «{topic}»: проверьте {SAMPLE} карточек. Если все верны, остальные {} одобрятся разом.", rest.len() - SAMPLE);
+        self.status = format!("Topic \"{topic}\": check {SAMPLE} cards. If all are right, the other {} are approved at once.", rest.len() - SAMPLE);
     }
 
     pub fn cancel_batch(&mut self) {
         if self.batch.take().is_some() {
-            self.status = "Пакетный режим выключен.".into();
+            self.status = "Batch mode is off.".into();
         }
     }
 
@@ -545,9 +545,9 @@ impl Session {
                 }
             }
             Ok(format!(
-                "Тема «{topic}»: одобрено пакетом {ok}{}.",
+                "Topic \"{topic}\": approved {ok} in a batch{}.",
                 if left > 0 {
-                    format!(", {left} требуют правки и остались в очереди")
+                    format!(", {left} need an edit and stay in the queue")
                 } else {
                     String::new()
                 }
@@ -579,7 +579,7 @@ impl Session {
         match self.current() {
             Some(Item::Cand(i)) => self.act(|s| s.approve_cand(i, Decision::Draft, None)),
             _ => {
-                self.status = "Черновик — только для знаний.".into();
+                self.status = "Drafts are only for knowledge.".into();
                 Ok(())
             }
         }
@@ -601,35 +601,35 @@ impl Session {
                         batch: false,
                         seconds: Some(s.shown.elapsed().as_secs_f32()),
                     });
-                    "Отклонено.".into()
+                    "Rejected.".into()
                 }
                 Item::Priority(i) => {
                     s.dec
                         .persona
                         .insert(format!("priority:{i}"), "rejected".into());
-                    "Пункт профиля отклонён.".into()
+                    "Profile point rejected.".into()
                 }
                 Item::Phrase(p) => {
                     s.dec
                         .persona
                         .insert(format!("phrase:{p}"), "rejected".into());
-                    "Фраза отклонена.".into()
+                    "Phrase rejected.".into()
                 }
                 Item::Guard(i) => {
                     s.dec
                         .guards
                         .insert(s.proposals[i].guard.id.clone(), "rejected".into());
-                    "Правило отклонено.".into()
+                    "Rule rejected.".into()
                 }
                 Item::Chat(i) => {
                     s.dec
                         .excluded
                         .insert(format!("chat:{}", s.excluded[i].chat), "kept".into());
-                    "Остаётся исключённым.".into()
+                    "Stays excluded.".into()
                 }
                 Item::Thread(id, _) => {
                     s.dec.excluded.insert(format!("thread:{id}"), "kept".into());
-                    "Остаётся исключённым.".into()
+                    "Stays excluded.".into()
                 }
             })
         });
@@ -655,7 +655,7 @@ impl Session {
         };
         self.cands[i].visibility = Some(next);
         self.save()?;
-        self.status = format!("Видимость: {}.", vis_name(next));
+        self.status = format!("Visibility: {}.", vis_name(next));
         Ok(())
     }
 
@@ -680,8 +680,8 @@ impl Session {
         self.filter = (!f.is_empty()).then_some(f);
         self.cursor = 0;
         self.status = match &self.filter {
-            Some(f) => format!("Фильтр по теме: {f}"),
-            None => "Фильтр снят.".into(),
+            Some(f) => format!("Topic filter: {f}"),
+            None => "Filter cleared.".into(),
         };
     }
 
@@ -703,12 +703,12 @@ impl Session {
                     visibility: self.visibility_of(c),
                 };
                 Some(format!(
-                    "# Правка знания. Сохраните и закройте редактор; пустой файл — отмена.\n# type: fact | rule | pitfall | prohibition | person_ref | boundary\n{}",
+                    "# Editing a claim. Save and close the editor; an empty file cancels.\n# type: fact | rule | pitfall | prohibition | person_ref | boundary\n{}",
                     serde_yaml_ng::to_string(&e).ok()?
                 ))
             }
             Item::Guard(i) => Some(format!(
-                "# Правка правила проверки действий. Пустой файл — отмена.\n{}",
+                "# Editing a guard rule. An empty file cancels.\n{}",
                 serde_yaml_ng::to_string(&self.proposals[i].guard).ok()?
             )),
             Item::Priority(i) => Some(self.persona.priorities[i].text.clone()),
@@ -723,7 +723,7 @@ impl Session {
             .lines()
             .all(|l| l.trim().is_empty() || l.trim_start().starts_with('#'))
         {
-            self.status = "Правка отменена.".into();
+            self.status = "Edit cancelled.".into();
             return Ok(());
         }
         let Some(item) = self.current() else {
@@ -732,7 +732,7 @@ impl Session {
         let r = match item {
             Item::Cand(i) => {
                 let e: Editable = serde_yaml_ng::from_str(text)
-                    .map_err(|e| anyhow!("не разобрать правку: {e}"))?;
+                    .map_err(|e| anyhow!("cannot parse the edit: {e}"))?;
                 self.act(|s| {
                     let c = &mut s.cands[i];
                     c.kind = e.kind;
@@ -748,7 +748,7 @@ impl Session {
             }
             Item::Guard(i) => {
                 let g: aipk_core::model::Guard = serde_yaml_ng::from_str(text)
-                    .map_err(|e| anyhow!("не разобрать правку: {e}"))?;
+                    .map_err(|e| anyhow!("cannot parse the edit: {e}"))?;
                 self.act(|s| {
                     s.proposals[i].guard = g;
                     s.guard_add(i)
@@ -803,7 +803,7 @@ impl Session {
             self.dec
                 .persona
                 .insert(format!("priority:{i}"), "approved".into());
-            "Приоритет добавлен в persona.yaml."
+            "Priority added to persona.yaml."
         } else {
             let ph = phrase.unwrap_or_default();
             if !p.style.signature_phrases.contains(&ph) {
@@ -813,7 +813,7 @@ impl Session {
                 .persona
                 .entry(format!("phrase:{ph}"))
                 .or_insert_with(|| "approved".into());
-            "Фраза добавлена в persona.yaml."
+            "Phrase added to persona.yaml."
         };
         std::fs::write(&path, serde_yaml_ng::to_string(&p)?)?;
         Ok(msg.into())
@@ -826,14 +826,14 @@ impl Session {
             .cands
             .iter()
             .position(|c| c.id == p.candidate)
-            .ok_or_else(|| anyhow!("нет кандидата {}", p.candidate))?;
+            .ok_or_else(|| anyhow!("no candidate {}", p.candidate))?;
         if self.cands[ci].review.is_none() {
             self.approve_cand(ci, Decision::Approved, None)?;
         }
         let r = self.cands[ci].review.clone().unwrap();
         let claim = match (r.decision, r.claim) {
             (Decision::Rejected, _) | (_, None) => {
-                bail!("знание для этого правила отклонено — сначала верните его")
+                bail!("the claim behind this rule was rejected: bring it back first")
             }
             (_, Some(c)) => c,
         };
@@ -857,13 +857,13 @@ impl Session {
         text.push_str(&item);
         let parsed: Vec<aipk_core::model::Guard> = serde_yaml_ng::from_str(&text)?;
         if parsed.len() != list.len() {
-            bail!("guards.yaml не удалось дополнить");
+            bail!("could not add to guards.yaml");
         }
         std::fs::write(&path, text)?;
         self.dec
             .guards
             .insert(p.guard.id.clone(), "approved".into());
-        Ok(format!("Правило {} добавлено в guards.yaml.", g.id))
+        Ok(format!("Rule {} added to guards.yaml.", g.id))
     }
 
     fn restore_chat(&mut self, i: usize) -> Result<String> {
@@ -881,7 +881,7 @@ impl Session {
             .excluded
             .insert(format!("chat:{chat}"), "restored".into());
         Ok(format!(
-            "«{chat}» вернётся при следующем `aipk ingest`, затем `aipk extract`."
+            "\"{chat}\" comes back with the next `aipk ingest`, then `aipk extract`."
         ))
     }
 
@@ -896,16 +896,16 @@ impl Session {
         self.dec
             .excluded
             .insert(format!("thread:{id}"), "restored".into());
-        Ok("Разговор разберётся заново при следующем `aipk extract`.".into())
+        Ok("The next `aipk extract` will process this conversation again.".into())
     }
 }
 
 pub fn vis_name(v: Visibility) -> &'static str {
     match v {
-        Visibility::Public => "всем",
-        Visibility::Team => "команде",
-        Visibility::Restricted => "ограниченно",
-        Visibility::Secret => "секрет (в пакет не попадёт)",
+        Visibility::Public => "public",
+        Visibility::Team => "team",
+        Visibility::Restricted => "restricted",
+        Visibility::Secret => "secret (never goes into a package)",
     }
 }
 

@@ -203,8 +203,8 @@ pub fn read<R: Read + Seek>(r: R, on: &mut dyn FnMut(Message)) -> Result<Export>
                 .unwrap_or_else(|| user.clone());
             let mut text = markup.plain(m["text"].as_str().unwrap_or(""), &names);
             for file in m["files"].as_array().into_iter().flatten() {
-                let n = file["name"].as_str().unwrap_or("файл");
-                text.push_str(&format!(" [файл: {n}]"));
+                let n = file["name"].as_str().unwrap_or("file");
+                text.push_str(&format!(" [file: {n}]"));
             }
             let msg_ts = m["ts"].as_str().unwrap_or_default();
             let thread = m["thread_ts"].as_str().map(|t| format!("{chat_id}/{t}"));

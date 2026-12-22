@@ -41,16 +41,16 @@ pub struct Twin {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Lang {
     #[default]
-    Ru,
     En,
+    Ru,
 }
 
 impl Twin {
-    /// The first of `languages`: Russian for `ru…` or when none is given, English otherwise.
+    /// The first of `languages`: Russian for `ru…`, English otherwise.
     pub fn lang(&self) -> Lang {
         match self.languages.first() {
-            Some(l) if !l.to_lowercase().starts_with("ru") => Lang::En,
-            _ => Lang::Ru,
+            Some(l) if l.to_lowercase().starts_with("ru") => Lang::Ru,
+            _ => Lang::En,
         }
     }
 }

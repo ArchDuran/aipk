@@ -77,7 +77,7 @@ pub fn build(
                 out.push(Question {
                     kind: Kind::Conflict,
                     text: format!(
-                        "Как на самом деле: «{}» или «{}»? Или верно в разных случаях — в каких?",
+                        "Which one is right: \"{}\" or \"{}\"? Or are both right in different cases, and in which?",
                         c.text, o.text
                     ),
                     topic: c.topics.first().cloned(),
@@ -94,7 +94,7 @@ pub fn build(
         out.push(Question {
             kind: Kind::Unsure,
             text: format!(
-                "Верно ли: «{}»? Если да — почему так и что делать вместо этого?",
+                "Is this right: \"{}\"? If so, why, and what should people do instead?",
                 c.text
             ),
             topic: c.topics.first().cloned(),
@@ -122,7 +122,7 @@ pub fn build(
         out.push(Question {
             kind: Kind::Topic,
             text: format!(
-                "Тема «{t}»: что у вас устроено не так, как в учебнике? Что ломалось, чего нельзя делать, к кому идти?"
+                "Topic \"{t}\": what works differently here than in the textbook? What has broken, what must never be done, who to ask?"
             ),
             topic: Some(t),
             refs: vec![],

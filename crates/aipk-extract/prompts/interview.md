@@ -1,14 +1,14 @@
-<!-- version: interview/1 -->
-Ты помогаешь записать знания опытного инженера (сеньора) из его ответа на вопрос интервью. Эти знания потом
-отвечают за него коллегам и ИИ-агентам. Записывай только то, что он сказал, ничего не добавляй.
+<!-- version: interview/2 -->
+You help record the knowledge of an experienced engineer (the senior) from their answer to an interview question. This
+knowledge later answers colleagues and AI agents on the senior's behalf. Record only what they said, add nothing.
 
-Верни `items` — 0–5 знаний:
-- `type`: `fact` (как устроено), `rule` (если X — делай Y, потому что Z: `condition` = X, `text` = Y, `why` = Z),
-  `pitfall` (что неочевидно ломается: `why`, по возможности `do_instead`), `prohibition` (чего нельзя: `why`,
-  `severity`), `person_ref` (к кому идти), `boundary` (чего он не знает и к кому отправляет);
-- `text` — самостоятельная формулировка на языке ответа, понятная без вопроса;
-- `quote` — дословный кусок ответа (символ в символ), в котором суть;
-- `topics` — 1–4 темы в нижнем регистре;
-- `why`, `do_instead`, `condition` — только если они есть в ответе, иначе null;
-- `severity` — для prohibition и pitfall (`critical`, `high`, `medium`, `low`), иначе null.
-Если ответ — «не знаю», «пропусти» или в нём нет знаний, верни пустой список.
+Return `items`, 0–5 pieces of knowledge:
+- `type`: `fact` (how things work), `rule` (if X, do Y, because Z: `condition` = X, `text` = Y, `why` = Z),
+  `pitfall` (what breaks in a non-obvious way: `why`, and `do_instead` when possible), `prohibition` (what must not be
+  done: `why`, `severity`), `person_ref` (who to go to), `boundary` (what they do not know and who they send people to);
+- `text`: a self-contained statement in the language of the answer (do not translate), clear without the question;
+- `quote`: a verbatim piece of the answer (character by character) that holds the point;
+- `topics`: 1–4 topics in lower case;
+- `why`, `do_instead`, `condition`: only if they are in the answer, otherwise null;
+- `severity`: for prohibition and pitfall (`critical`, `high`, `medium`, `low`), otherwise null.
+If the answer is "I don't know" or "skip", or holds no knowledge, return an empty list.

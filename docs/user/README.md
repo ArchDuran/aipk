@@ -21,7 +21,6 @@ Installing, if you need `aipk` locally (engineers in a repo with an attached twi
 
 ```sh
 curl -fsSL https://aipk.dev/install.sh | sh     # Linux, macOS; checks the release signature if minisign is installed
-npx aipk --version                              # or the npm wrapper
 ```
 
 The same guide is on the website: [aipk.dev/docs.html](https://aipk.dev/docs.html).

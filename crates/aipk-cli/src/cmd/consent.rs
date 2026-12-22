@@ -72,12 +72,12 @@ pub fn run(a: Args) -> Result<()> {
                 if !std::io::stdin().is_terminal() {
                     bail!("read the text above and run again with --yes, or run in a terminal");
                 }
-                print!("Подписать? Введите «да» / Sign? Type “yes”: ");
+                print!("Sign? Type \"yes\": ");
                 std::io::stdout().flush().ok();
                 let mut line = String::new();
                 std::io::stdin().lock().read_line(&mut line)?;
                 let l = line.trim().to_lowercase();
-                if l != "да" && l != "yes" {
+                if l != "yes" {
                     bail!("not signed");
                 }
             }

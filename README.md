@@ -26,7 +26,7 @@ Claude Code, Codex, Cursor, Gemini CLI, Hermes and VS Code:
 ## Quick start
 
 ```sh
-curl -fsSL https://aipk.dev/install.sh | sh          # or: npx aipk …
+curl -fsSL https://aipk.dev/install.sh | sh
 
 # Try a base employee in your own agents, no exports needed
 aipk templates list

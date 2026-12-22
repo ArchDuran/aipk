@@ -73,6 +73,11 @@ const FORMAL: &[&str] = &[
     "уважаемые",
     "благодарю",
     "прошу",
+    "please",
+    "kindly",
+    "regards",
+    "colleagues",
+    "sincerely",
 ];
 const INFORMAL: &[&str] = &[
     "ты",
@@ -87,6 +92,15 @@ const INFORMAL: &[&str] = &[
     "збс",
     "ага",
     "давай",
+    "hey",
+    "yeah",
+    "yep",
+    "nope",
+    "gonna",
+    "wanna",
+    "btw",
+    "lol",
+    "ok",
 ];
 
 fn words(s: &str) -> Vec<String> {
@@ -114,6 +128,8 @@ fn phrases(msgs: &[Said]) -> Vec<(String, usize)> {
     }
     let stop = [
         "и", "в", "на", "не", "а", "что", "это", "по", "с", "к", "у", "то", "же", "из", "за",
+        "the", "a", "an", "to", "of", "in", "on", "is", "it", "and", "for", "that", "this", "i",
+        "you",
     ];
     let mut good: Vec<(Vec<String>, usize)> = count
         .into_iter()
@@ -252,7 +268,7 @@ fn sample(msgs: &[Said], max: usize) -> Vec<&Said> {
 }
 
 pub fn request(sample: &[&Said]) -> Req {
-    let mut p = String::from("Сообщения сеньора:\n");
+    let mut p = String::from("The senior's messages:\n");
     for (i, m) in sample.iter().enumerate() {
         p.push_str(&format!("[{}] {}\n", i + 1, m.text.replace('\n', " ")));
     }
@@ -298,9 +314,13 @@ pub fn draft(
     let m = metrics(&msgs);
     let mut persona = Persona {
         style: style(&m),
-        disclosure: format!(
-            "Я — цифровой двойник {name}, а не {name}. Опираюсь на его одобренные знания."
-        ),
+        disclosure: if m.cyrillic_share >= 0.5 {
+            format!("Я — цифровой двойник {name}, а не {name}. Опираюсь на одобренные знания.")
+        } else {
+            format!(
+                "I am the digital twin of {name}, not {name}. I rely on their approved knowledge."
+            )
+        },
         ..Default::default()
     };
     let mut md = format!("# {name}\n\n");
@@ -362,29 +382,29 @@ pub fn draft(
             })
             .collect();
         md.push_str(a["summary"].as_str().unwrap_or("").trim());
-        md.push_str("\n\n## Манера\n\n");
+        md.push_str("\n\n## Style\n\n");
         md.push_str(a["tone"].as_str().unwrap_or("").trim());
         md.push('\n');
     } else {
-        md.push_str("(Сводка не составлялась: запустите `aipk extract` с LLM-бэкендом.)\n");
+        md.push_str("(No summary was made: run `aipk extract` with an LLM backend.)\n");
     }
     md.push_str(&format!(
-        "\n## Цифры по переписке\n\n- сообщений: {}\n- слов в сообщении в среднем: {:.0}\n- с эмодзи: {:.0} %\n- встречных вопросов: {:.0} %\n",
+        "\n## Message statistics\n\n- messages: {}\n- words per message on average: {:.0}\n- with emoji: {:.0} %\n- questions back: {:.0} %\n",
         m.messages,
         m.avg_words,
         m.emoji_share * 100.0,
         m.questions * 100.0
     ));
     if !m.phrases.is_empty() {
-        md.push_str("\n## Частые фразы\n\n");
+        md.push_str("\n## Frequent phrases\n\n");
         for (p, n) in &m.phrases {
-            md.push_str(&format!("- «{p}» — {n} раз\n"));
+            md.push_str(&format!("- \"{p}\", {n} times\n"));
         }
     }
     if !quotes.is_empty() {
-        md.push_str("\n## Цитаты, на которых построен профиль\n\n");
+        md.push_str("\n## Quotes the profile is built on\n\n");
         for (q, src) in &quotes {
-            md.push_str(&format!("- «{q}» ({src})\n"));
+            md.push_str(&format!("- \"{q}\" ({src})\n"));
         }
     }
     Ok(Draft {
@@ -400,7 +420,7 @@ pub fn write(root: &Path, d: &Draft) -> Result<()> {
     std::fs::write(
         dir.join(PERSONA_YAML),
         format!(
-            "# Черновик профиля из `aipk extract`. Проверяется в `aipk review` и переносится в persona.yaml.\n{}",
+            "# Draft profile from `aipk extract`. Checked in `aipk review` and moved into persona.yaml.\n{}",
             serde_yaml_ng::to_string(&d.persona)?
         ),
     )?;

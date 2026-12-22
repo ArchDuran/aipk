@@ -123,7 +123,7 @@ impl Meter {
     }
     pub fn summary(&self) -> String {
         format!(
-            "вызовов {}, повторов {}, ошибок {}, токенов {} → {}, {:.0} с",
+            "{} calls, {} retries, {} errors, tokens {} → {}, {:.0} s",
             self.calls.load(Ordering::Relaxed),
             self.retries.load(Ordering::Relaxed),
             self.failures.load(Ordering::Relaxed),
@@ -152,7 +152,7 @@ pub fn complete(b: &dyn LlmBackend, req: &Req, meter: &Meter) -> Result<Value> {
                 }
                 last = problems.join("; ");
                 r.prompt = format!(
-                    "{}\n\nТвой прошлый ответ не прошёл проверку схемы: {last}. Ответь заново строго по схеме.",
+                    "{}\n\nYour previous answer failed the schema check: {last}. Answer again, strictly following the schema.",
                     req.prompt
                 );
             }
@@ -722,7 +722,11 @@ pub struct Record {
 
 impl LlmBackend for Record {
     fn name(&self) -> String {
-        format!("{} (запись в {})", self.inner.name(), self.dir.display())
+        format!(
+            "{} (recording to {})",
+            self.inner.name(),
+            self.dir.display()
+        )
     }
     fn call(&self, req: &Req) -> Result<Resp> {
         let r = self.inner.call(req)?;

@@ -3,7 +3,7 @@
 //! RFC 5322 headers (folded lines, RFC 2047 encoded words), MIME multipart (RFC 2046, nested),
 //! `base64` / `quoted-printable`, charsets through `encoding_rs` (utf-8, koi8-r, windows-1251…),
 //! `text/plain` preferred over `text/html` (tags stripped). Small text attachments (`.env`,
-//! `.txt`, `.yaml`, `.log`…) are kept as `[вложение name]` + text, so the secret scanner sees
+//! `.txt`, `.yaml`, `.log`…) are kept as `[attachment name]` + text, so the secret scanner sees
 //! them too. Quoted replies (`>` lines, «On … wrote:», «… написал(а):», Outlook «От: …
 //! Отправлено:» / «-----Original Message-----») and the signature after `-- ` are cut.
 //! Threads: the first id of `References`, else `In-Reply-To`, else the message itself.
@@ -251,7 +251,7 @@ fn body_text(
     let is_attachment = disposition.starts_with("attachment")
         || (filename.is_some() && !ctype.starts_with("text/"));
     if is_attachment {
-        let name = filename.unwrap_or_else(|| "вложение".into());
+        let name = filename.unwrap_or_else(|| "attachment".into());
         let textual = TEXT_ATTACHMENTS
             .iter()
             .any(|e| name.to_lowercase().ends_with(e))
@@ -260,12 +260,12 @@ fn body_text(
             return (
                 None,
                 vec![format!(
-                    "[вложение {name}]\n{}",
+                    "[attachment {name}]\n{}",
                     decode_charset(&raw, charset)
                 )],
             );
         }
-        return (None, vec![format!("[вложение {name}]")]);
+        return (None, vec![format!("[attachment {name}]")]);
     }
     match ctype.as_str() {
         "text/plain" => (Some(decode_charset(&raw, charset)), vec![]),
@@ -370,7 +370,7 @@ pub fn parse_message(raw: &[u8]) -> Option<Message> {
         id: id.clone(),
         channel: Channel::Mail,
         chat: if subject.is_empty() {
-            "(без темы)".into()
+            "(no subject)".into()
         } else {
             subject
         },
@@ -432,9 +432,10 @@ mod tests {
         let e = read(p, &mut |m| msgs.push(m)).unwrap();
         assert_eq!(e.messages, 200);
         // the .env attachment (base64) is decoded, so the scanner can see it
-        assert!(msgs.iter().any(
-            |m| m.text.contains("[вложение integration.env]") && m.text.contains("acme_live_")
-        ));
+        assert!(msgs
+            .iter()
+            .any(|m| m.text.contains("[attachment integration.env]")
+                && m.text.contains("acme_live_")));
         // signatures are cut
         assert!(!msgs.iter().any(|m| m.text.contains("Senior SRE, Acme")));
         assert!(msgs.iter().any(|m| m.text.contains("wal-g")));

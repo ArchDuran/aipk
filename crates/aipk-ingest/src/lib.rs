@@ -67,7 +67,7 @@ pub struct StagedThread {
 }
 
 impl StagedThread {
-    /// The thread as the extractor sees it: `[n] Author (я): text` lines.
+    /// The thread as the extractor sees it: `[n] Author (senior): text` lines.
     pub fn transcript(&self) -> String {
         self.messages
             .iter()
@@ -77,7 +77,7 @@ impl StagedThread {
                     "[{}] {}{}: {}",
                     i + 1,
                     m.author,
-                    if m.me { " (сеньор)" } else { "" },
+                    if m.me { " (senior)" } else { "" },
                     // continuation lines indented: message borders stay visible
                     m.text.trim().replace('\n', "\n    ")
                 )

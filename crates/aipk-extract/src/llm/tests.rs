@@ -68,7 +68,7 @@ fn invalid_answer_is_asked_again() {
         if i == 0 {
             Ok(json!({"n":"seven"}))
         } else {
-            assert!(r.prompt.contains("не прошёл проверку схемы"));
+            assert!(r.prompt.contains("failed the schema check"));
             Ok(json!({"n":7,"why":null}))
         }
     });

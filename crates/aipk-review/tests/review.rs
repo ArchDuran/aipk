@@ -142,7 +142,7 @@ fn keyboard_only_review_builds_a_twin() {
     assert!(total >= 100, "{total} cards");
     let first = screen(&app);
     assert!(
-        first.contains("aipk review") && first.contains("a одобрить"),
+        first.contains("aipk review") && first.contains("a approve"),
         "{first}"
     );
 
@@ -241,7 +241,7 @@ fn excluded_chats_can_come_back() {
     let mut app = App::new(Session::open(&dir).unwrap());
     press(&mut app, "5");
     let s = screen(&app);
-    assert!(s.contains("ИСКЛЮЧЁННЫЙ ЧАТ"), "{s}");
+    assert!(s.contains("EXCLUDED CHAT"), "{s}");
     press(&mut app, "a");
     let inc = std::fs::read_to_string(dir.join("staging/include.json")).unwrap();
     assert!(inc.contains('"'), "{inc}");

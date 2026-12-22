@@ -7,7 +7,7 @@
 //! media_type, sticker_emoji, …}]}]}}`; a single-chat export is `{name, type, id, messages}`.
 //! `text` is a string or a list of strings and entities `{type, text}`; `text_entities` is the
 //! same as a flat list. Service messages (`type: "service"`) are skipped. Media become
-//! placeholders (`[фото]`, `[файл: name]`). Chat fields must come before `messages`, as
+//! placeholders (`[photo]`, `[file: name]`). Chat fields must come before `messages`, as
 //! Telegram writes them.
 
 use crate::model::{Channel, ChatKind, Message};
@@ -138,13 +138,13 @@ fn convert(r: Raw, chat: &ChatMeta) -> Option<Message> {
         })?;
     let mut text = flatten(&r.text, r.text_entities.as_ref());
     let media = if r.photo.is_some() {
-        Some("[фото]".to_string())
+        Some("[photo]".to_string())
     } else if let Some(e) = &r.sticker_emoji {
-        Some(format!("[стикер {e}]"))
+        Some(format!("[sticker {e}]"))
     } else if r.file.is_some() || r.media_type.is_some() {
         Some(format!(
             "[{}{}]",
-            r.media_type.as_deref().unwrap_or("файл"),
+            r.media_type.as_deref().unwrap_or("file"),
             r.file_name
                 .as_deref()
                 .map(|n| format!(": {n}"))
@@ -416,7 +416,7 @@ mod tests {
         ]}"#;
         let mut msgs = Vec::new();
         read(j.as_bytes(), &mut |m| msgs.push(m)).unwrap();
-        assert_eq!(msgs[0].text, "[фото] схема");
+        assert_eq!(msgs[0].text, "[photo] схема");
         assert_eq!(msgs[1].text, "важно дальше");
         assert_eq!(msgs[1].reply_to.as_deref(), Some("7/1"));
     }

@@ -249,19 +249,19 @@ pub fn gaps(a: GapsArgs) -> Result<()> {
                     println!("{}", serde_json::to_string(q)?);
                 }
             } else if qs.is_empty() {
-                println!("Вопросов нет: пробелов не видно.");
+                println!("No questions: no gaps in sight.");
             } else {
                 for (i, q) in qs.iter().enumerate() {
                     let kind = match q.kind {
-                        aipk_review::questions::Kind::Gap => "команда спросила",
-                        aipk_review::questions::Kind::Conflict => "противоречие",
-                        aipk_review::questions::Kind::Unsure => "неуверенно",
-                        aipk_review::questions::Kind::Topic => "тема не покрыта",
+                        aipk_review::questions::Kind::Gap => "the team asked",
+                        aipk_review::questions::Kind::Conflict => "conflict",
+                        aipk_review::questions::Kind::Unsure => "unsure",
+                        aipk_review::questions::Kind::Topic => "topic not covered",
                     };
                     println!("{:>3}. [{kind}] {}", i + 1, q.text);
                 }
                 println!(
-                    "\nОтветить: `aipk interview --twin {}` (или /aipk-interview в вашей среде).",
+                    "\nAnswer them: `aipk interview --twin {}` (or /aipk-interview in your agent).",
                     twin.display()
                 );
             }

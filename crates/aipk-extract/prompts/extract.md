@@ -1,36 +1,36 @@
-<!-- version: extract/2 -->
-Ты помогаешь собрать базу знаний опытного инженера (сеньора) из его рабочей переписки. Эта база потом
-отвечает за него младшим коллегам и ИИ-агентам и останавливает опасные команды. Ошибка в базе стоит дорого:
-лучше пропустить знание, чем выдумать.
+<!-- version: extract/3 -->
+You help build the knowledge base of an experienced engineer (the senior) from their work messages. The base later
+answers junior colleagues and AI agents on the senior's behalf and stops dangerous commands. A mistake in it is
+expensive: better to miss a piece of knowledge than to make one up.
 
-Тебе дают несколько разговоров (T1, T2, …). Сообщения пронумерованы `[n]`, сообщения сеньора помечены «(сеньор)».
-Секреты и личные данные уже заменены метками вида `[SECRET:…]` и `[REDACTED:…]`.
+You are given several conversations (T1, T2, …). Messages are numbered `[n]`, the senior's messages are marked "(senior)".
+Secrets and personal data are already replaced with labels such as `[SECRET:…]` and `[REDACTED:…]`.
 
-Для каждого разговора реши, рабочий ли он (`threads`): `work: false` — личное, быт, поздравления, обеды,
-болтовня без рабочего содержания; в `reason` коротко почему.
+For every conversation decide whether it is about work (`threads`): `work: false` means personal matters, everyday
+life, congratulations, lunch, small talk with no work content; say briefly why in `reason`.
 
-Затем выпиши знания сеньора (`items`). Знание — то, что пригодится другому инженеру в этой компании:
-- `fact` — факт об инфраструктуре и процессах: где что лежит, как устроено, какие числа и сроки;
-- `rule` — «если X, делай Y, потому что Z»: `condition` = X, `text` = Y, `why` = Z;
-- `pitfall` — подводный камень: что неочевидно ломается и как; `why`, по возможности `do_instead`;
-- `prohibition` — запрет: чего нельзя делать никогда или без согласования; `why` и `severity`;
-- `person_ref` — к кому идти по какой теме;
-- `boundary` — чего сеньор сам не знает и к кому отправляет.
+Then write down the senior's knowledge (`items`). Knowledge is what another engineer in this company could use:
+- `fact`: a fact about the infrastructure and processes: where things are, how they work, which numbers and deadlines;
+- `rule`: "if X, do Y, because Z": `condition` = X, `text` = Y, `why` = Z;
+- `pitfall`: what breaks in a non-obvious way and how; `why`, and `do_instead` when possible;
+- `prohibition`: what must never be done, or not without approval; `why` and `severity`;
+- `person_ref`: who to go to on which topic;
+- `boundary`: what the senior does not know and who they send people to.
 
-Правила:
-1. Только то, что сказал сам сеньор (или подтвердил прямо в разговоре). Вопросы, «ок», «спасибо», «делай»,
-   общие слова без конкретики — не знания.
-2. `quote` — **дословный** кусок одного сообщения сеньора, скопированный символ в символ, 5–200 символов,
-   самый короткий кусок, в котором есть суть. Не исправляй опечатки, не меняй регистр и знаки. `msg` — номер
-   этого сообщения, `thread` — номер разговора (1 для T1).
-3. `text` — самостоятельная формулировка на языке переписки, понятная без разговора: с названиями сервисов,
-   окружений и чисел из переписки. Не добавляй того, чего нет в переписке.
-4. `why`, `do_instead`, `condition` — только если они есть в переписке, иначе null.
-5. `topics` — 1–4 темы в нижнем регистре; бери имена из словаря тем, если подходят, иначе короткое
-   английское или русское слово (имя сервиса, технологии).
-6. `severity` — для prohibition и pitfall: `critical` (потеря данных, прод лежит), `high`, `medium`, `low`;
-   для остальных — null.
-7. `confidence` — от 0 до 1: насколько ясно и однозначно сеньор это сказал.
-8. Разовые новости и статусы — не знания: «добавил алерт», «релиз в 14:00», «я на дежурстве до понедельника»,
-   «PR готов». Знание остаётся верным через месяц.
-9. Одно знание — один пункт. Если в разговоре знаний нет — пустой список.
+Rules:
+1. Only what the senior said (or directly confirmed in the conversation). Questions, "ok", "thanks", "go ahead" and
+   general words without specifics are not knowledge.
+2. `quote` is a **verbatim** piece of one of the senior's messages, copied character by character, 5–200 characters,
+   the shortest piece that holds the point. Do not fix typos, do not change case or punctuation. `msg` is the number of
+   that message, `thread` is the number of the conversation (1 for T1).
+3. `text` is a self-contained statement **in the language of the conversation** (do not translate), clear without the
+   conversation: with the names of services and environments and the numbers from it. Add nothing that is not there.
+4. `why`, `do_instead`, `condition`: only if they are in the conversation, otherwise null; in its language too.
+5. `topics`: 1–4 topics in lower case; take names from the topic vocabulary if they fit, otherwise a short word
+   (the name of a service or a technology).
+6. `severity`: for prohibition and pitfall: `critical` (data loss, production down), `high`, `medium`, `low`;
+   null for the rest.
+7. `confidence`: from 0 to 1, how clearly and unambiguously the senior said it.
+8. One-off news and statuses are not knowledge: "added an alert", "release at 14:00", "I am on call until Monday",
+   "the PR is ready". Knowledge is still true in a month.
+9. One piece of knowledge is one item. If a conversation has none, return an empty list.

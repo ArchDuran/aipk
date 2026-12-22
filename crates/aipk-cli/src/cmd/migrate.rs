@@ -48,30 +48,27 @@ pub fn run(a: Args) -> Result<()> {
         }
     };
     let r = aipk_core::migrate::migrate(bytes, &out, id_guess.as_deref(), kind)?;
-    println!("Перенесено в {}/ (двойник `{}`):", out.display(), r.id);
-    println!("  знаний-фактов:   {}", r.facts);
-    println!("  запретов:        {}", r.prohibitions);
-    println!("  границ знаний:   {}", r.boundaries);
-    println!("  источников:      {}", r.sources);
+    println!("Migrated into {}/ (twin `{}`):", out.display(), r.id);
+    println!("  facts:         {}", r.facts);
+    println!("  prohibitions:  {}", r.prohibitions);
+    println!("  boundaries:    {}", r.boundaries);
+    println!("  sources:       {}", r.sources);
     if r.skipped_claims > 0 {
-        println!(
-            "  пропущено устаревших или пустых знаний: {}",
-            r.skipped_claims
-        );
+        println!("  outdated or empty claims skipped: {}", r.skipped_claims);
     }
     if !r.not_migrated.is_empty() {
-        println!("\nНе перенесено:");
+        println!("\nNot migrated:");
         for n in &r.not_migrated {
             println!("  · {n}");
         }
     }
     println!(
-        "\nДальше: `aipk lint {0}` (у знаний v1 нет тем и причин), затем `aipk build {0}`.",
+        "\nNext: `aipk lint {0}` (v1 claims have no topics or reasons), then `aipk build {0}`.",
         out.display()
     );
     if kind == TwinKind::Person {
         println!(
-            "Это двойник человека: до сборки нужно согласие — `aipk consent sign {}`.",
+            "This is a person's twin: it needs consent before the build, `aipk consent sign {}`.",
             out.display()
         );
     }

@@ -54,7 +54,7 @@ pub fn formulate(
     owner: &str,
     date: &str,
 ) -> Result<(Vec<Claim>, usize)> {
-    let prompt = format!("Вопрос: {}\n\nОтвет сеньора:\n{}", q.text, answer);
+    let prompt = format!("Question: {}\n\nThe senior's answer:\n{}", q.text, answer);
     let a = llm::complete(
         b,
         &Req::new(prompts::body(prompts::INTERVIEW), prompt, schema()),
@@ -121,7 +121,7 @@ pub fn formulate(
 /// Writes a confirmed claim and records the answer as the interview source's quote.
 pub fn record(root: &Path, c: &Claim, answer: &str, date: &str) -> Result<()> {
     if let Err(e) = c.validate() {
-        return Err(anyhow!("не хватает полей: {e}"));
+        return Err(anyhow!("fields are missing: {e}"));
     }
     let id = source_id(date);
     let path = root.join(aipk_core::twin::SOURCES);
@@ -133,7 +133,7 @@ pub fn record(root: &Path, c: &Claim, answer: &str, date: &str) -> Result<()> {
         let s = Source {
             id: id.clone(),
             kind: SourceKind::Interview,
-            title: Some(format!("Интервью {date}")),
+            title: Some(format!("Interview {date}")),
             from: None,
             to: None,
             sha256: None,

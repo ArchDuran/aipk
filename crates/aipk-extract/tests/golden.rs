@@ -39,7 +39,7 @@ fn oracle(r: &Req) -> anyhow::Result<Value> {
         }
         if let Some((num, text)) = line.strip_prefix('[').and_then(|l| l.split_once("] ")) {
             if let Ok(n) = num.parse::<usize>() {
-                senior = text.contains("(сеньор):");
+                senior = text.contains("(senior):");
                 if senior {
                     msgs.push((cur, n, text.to_string()));
                 }
@@ -108,7 +108,7 @@ fn fixtures_end_to_end() {
     let rest = pipeline::run(&dir, &backend, &meter, &o, &|_, _| {}).unwrap();
     let state = pipeline::load_state(&dir);
     assert_eq!(state.done.len(), est.threads);
-    assert_eq!(state.prompt, "extract/2");
+    assert_eq!(state.prompt, "extract/3");
     // every made-up quote is dropped and counted
     assert_eq!(state.bad_quotes, first.batches + rest.batches);
 

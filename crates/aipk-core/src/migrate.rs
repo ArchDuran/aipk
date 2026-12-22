@@ -232,9 +232,9 @@ pub fn migrate(bytes: Vec<u8>, out: &Path, id: Option<&str>, kind: TwinKind) -> 
         claims.push(Claim {
             id: Claim::new_id(),
             kind: ClaimType::Prohibition,
-            text: format!("Тема «{}» — запрещена для ответов.", topics.join(", ")),
+            text: format!("Topic \"{}\" is off limits for answers.", topics.join(", ")),
             why: Some(if message.trim().is_empty() {
-                "так было задано в пакете v1 (NKNW forbidden); уточните причину".into()
+                "set this way in the v1 package (NKNW forbidden); add the reason".into()
             } else {
                 message.trim().to_string()
             }),
@@ -278,7 +278,7 @@ pub fn migrate(bytes: Vec<u8>, out: &Path, id: Option<&str>, kind: TwinKind) -> 
                         id: Claim::new_id(),
                         kind: ClaimType::Boundary,
                         text: if message.trim().is_empty() {
-                            format!("По теме «{}» двойник не знает.", topics.join(", "))
+                            format!("The twin does not know about \"{}\".", topics.join(", "))
                         } else {
                             message.trim().to_string()
                         },

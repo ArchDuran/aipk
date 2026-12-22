@@ -11,6 +11,9 @@ branch and the `archive/v1-final` tag. `aipk migrate` converts a v1 package.
 ### Building a twin
 - `aipk new`, `ingest` (Telegram, Slack, mbox/eml), `extract`, `review`, `interview`, `consent`, `build`
 - Built-in base employees: `sre-senior`, `kubernetes`, `postgres-dba`, `linux-network`, `security-baseline`
+- English by default: templates, prompts, command output, skills and the consent text. A twin can still speak Russian
+  (`languages = ["ru"]`), and knowledge stays in the language it was said in
+- Draft guard rules from English messages stop at the end of the command ("terraform apply on prod" → `terraform apply`)
 - Quotes must be verbatim; secrets are removed and third parties' data masked before anything reaches an LLM
 
 ### In the agent

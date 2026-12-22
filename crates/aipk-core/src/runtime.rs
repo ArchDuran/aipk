@@ -580,7 +580,13 @@ pub(crate) mod tests {
     use crate::build::{build, BuildOptions};
 
     pub fn ivan() -> Twin {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/twins/ivan");
+        fixture("ivan")
+    }
+
+    fn fixture(id: &str) -> Twin {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../fixtures/twins")
+            .join(id);
         let r = build(
             &root,
             &BuildOptions {
@@ -635,14 +641,11 @@ pub(crate) mod tests {
     }
 
     /// E4-08 acceptance: on 50 ordinary prompts the twin speaks up at most 5 times, always to
-    /// the point (`fixtures/prompts/ordinary.tsv` says where and with what).
-    #[test]
-    fn prompt_hints_are_rare_and_to_the_point() {
-        let t = ivan();
-        let path = concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../fixtures/prompts/ordinary.tsv"
-        );
+    /// the point (the file says where and with what).
+    fn hints_are_rare_and_to_the_point(t: &Twin, file: &str) {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../fixtures/prompts")
+            .join(file);
         let text = std::fs::read_to_string(path).unwrap();
         let (mut prompts, mut shown, mut wrong) = (0, 0, Vec::new());
         for line in text
@@ -671,6 +674,16 @@ pub(crate) mod tests {
         assert_eq!(prompts, 50);
         assert!(wrong.is_empty(), "{}", wrong.join("\n"));
         assert!(shown <= 5, "{shown} of 50 prompts got a hint");
+    }
+
+    #[test]
+    fn prompt_hints_are_rare_and_to_the_point() {
+        hints_are_rare_and_to_the_point(&ivan(), "ordinary.tsv");
+    }
+
+    #[test]
+    fn prompt_hints_are_rare_and_to_the_point_in_english() {
+        hints_are_rare_and_to_the_point(&fixture("john"), "ordinary.en.tsv");
     }
 
     #[test]

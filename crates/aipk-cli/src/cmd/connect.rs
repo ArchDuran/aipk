@@ -274,27 +274,24 @@ pub fn connect(a: ConnectArgs) -> Result<()> {
     save_registry(&reg)?;
 
     println!(
-        "Двойник `{id}` ({}, v{}) подключён для всех проектов на этой машине.",
+        "Twin `{id}` ({}, v{}) is connected for every project on this machine.",
         twin.meta.twin.display_name, twin.meta.twin.version
     );
-    println!("  пакет: {}", shown(&dirs.home, &pkg_path));
+    println!("  package: {}", shown(&dirs.home, &pkg_path));
     for ad in &chosen {
-        println!(
-            "  {}: MCP-сервер, skill, проверка действий, памятка",
-            ad.id()
-        );
+        println!("  {}: MCP server, skill, action checks, memo", ad.id());
     }
     if done.is_empty() {
-        println!("  настройки сред уже были на месте — обновлён только пакет");
+        println!("  the agent settings were already in place, only the package was updated");
     } else {
-        println!("  изменены файлы:");
+        println!("  changed files:");
         for p in &done {
             println!("    {}", shown(&dirs.home, p));
         }
     }
-    println!("\nПерезапустите среду. Проверка: `aipk status`; отключить: `aipk disconnect {id}`.");
+    println!("\nRestart your agent. Check: `aipk status`; disconnect: `aipk disconnect {id}`.");
     if chosen.iter().any(|a| a.id() == "codex") {
-        println!("Codex спросит о новых хуках один раз в /hooks.");
+        println!("Codex will ask about the new hooks once, in /hooks.");
     }
     Ok(())
 }
@@ -346,7 +343,11 @@ pub fn disconnect(a: DisconnectArgs) -> Result<()> {
     }
     reg.twins.retain(|t| t.id != c.id);
     save_registry(&reg)?;
-    println!("Двойник `{}` отключён ({}).", c.id, c.targets.join(", "));
+    println!(
+        "Twin `{}` is disconnected ({}).",
+        c.id,
+        c.targets.join(", ")
+    );
     for p in &done {
         println!("  {}", shown(&dirs.home, p));
     }
@@ -368,7 +369,11 @@ struct Row {
 /// Version, signature verdict and the first problem of a package as the harness would load it.
 fn package_health(pkg: &Path) -> (String, String, Option<String>) {
     if !pkg.exists() {
-        return ("—".into(), "—".into(), Some("пакета нет на месте".into()));
+        return (
+            "—".into(),
+            "—".into(),
+            Some("the package is missing".into()),
+        );
     }
     let trust = Trust::for_package(pkg);
     match Twin::open(pkg, &trust) {
@@ -376,14 +381,14 @@ fn package_health(pkg: &Path) -> (String, String, Option<String>) {
             let problem = t
                 .person_off
                 .as_ref()
-                .map(|r| format!("слой человека выключен: {r}"));
+                .map(|r| format!("personal layer off: {r}"));
             (t.meta.twin.version.clone(), "ok".into(), problem)
         }
         Err(e) if e.downcast_ref::<trust::Untrusted>().is_some() => {
             let version = Twin::open(pkg, &Trust::any())
                 .map(|t| t.meta.twin.version.clone())
                 .unwrap_or_else(|_| "?".into());
-            (version, "НЕ ДОВЕРЕН".into(), Some(format!("{e:#}")))
+            (version, "NOT TRUSTED".into(), Some(format!("{e:#}")))
         }
         Err(e) => ("?".into(), "?".into(), Some(format!("{e:#}"))),
     }
@@ -401,21 +406,24 @@ pub fn status(a: StatusArgs) -> Result<()> {
                 let installed = ad.detect_user(&dirs).is_some();
                 let problem = problem.clone().or_else(|| {
                     if !installed {
-                        Some("среда больше не установлена".into())
+                        Some("the agent is no longer installed".into())
                     } else if !mcp {
-                        Some("MCP-сервер убран из настроек: aipk connect ещё раз".into())
+                        Some(
+                            "the MCP server was removed from the settings: run aipk connect again"
+                                .into(),
+                        )
                     } else {
                         None
                     }
                 });
                 rows.push(Row {
                     twin: c.id.clone(),
-                    scope: "машина".into(),
+                    scope: "machine".into(),
                     harness: ad.id().into(),
-                    connected: if mcp { "да" } else { "нет" }.into(),
+                    connected: if mcp { "yes" } else { "no" }.into(),
                     version: version.clone(),
                     signature: signature.clone(),
-                    hooks: if hooks { "есть" } else { "нет" }.into(),
+                    hooks: if hooks { "yes" } else { "no" }.into(),
                     problem: problem.unwrap_or_default(),
                 });
             }
@@ -442,12 +450,12 @@ pub fn status(a: StatusArgs) -> Result<()> {
                     let (mcp, hooks) = project_state(ad.as_ref(), &tref, &root);
                     rows.push(Row {
                         twin: id.clone(),
-                        scope: "репозиторий".into(),
+                        scope: "repository".into(),
                         harness: ad.id().into(),
-                        connected: if mcp { "да" } else { "нет" }.into(),
+                        connected: if mcp { "yes" } else { "no" }.into(),
                         version: version.clone(),
                         signature: signature.clone(),
-                        hooks: if hooks { "есть" } else { "нет" }.into(),
+                        hooks: if hooks { "yes" } else { "no" }.into(),
                         problem: problem.clone().unwrap_or_default(),
                     });
                 }
@@ -455,18 +463,18 @@ pub fn status(a: StatusArgs) -> Result<()> {
         }
     }
     if rows.is_empty() {
-        println!("Ни одного двойника не подключено.");
-        println!("  для всех проектов: aipk connect template:sre-senior  (или путь к .aipk)");
-        println!("  для репозитория:   aipk attach <пакет или исходник>");
+        println!("No twin is connected.");
+        println!("  for every project:  aipk connect template:sre-senior  (or a path to an .aipk)");
+        println!("  for a repository:   aipk attach <package or source>");
         let found: Vec<&str> = aipk_adapters::all()
             .iter()
             .filter(|a| a.detect_user(&dirs).is_some())
             .map(|a| a.id())
             .collect();
         println!(
-            "  найденные среды: {}",
+            "  agents found: {}",
             if found.is_empty() {
-                "нет".to_string()
+                "none".to_string()
             } else {
                 found.join(", ")
             }
@@ -474,14 +482,14 @@ pub fn status(a: StatusArgs) -> Result<()> {
         return Ok(());
     }
     let head = [
-        "двойник",
-        "где",
-        "среда",
-        "подключён",
-        "версия",
-        "подпись",
-        "хуки",
-        "проблема",
+        "twin",
+        "where",
+        "agent",
+        "connected",
+        "version",
+        "signature",
+        "hooks",
+        "problem",
     ];
     let cells: Vec<[String; 8]> = rows
         .into_iter()
@@ -608,16 +616,14 @@ fn builder(d: &UserDirs, install: bool, dry_run: bool) -> Result<()> {
         }
         println!(
             "{harness}: {} /aipk-build, /aipk-interview ({})",
-            if install {
-                "установлены"
-            } else {
-                "убраны"
-            },
+            if install { "installed" } else { "removed" },
             dir.display()
         );
     }
     if install && !dry_run {
-        println!("Откройте свою среду и наберите /aipk-build — навык проведёт по сборке двойника.");
+        println!(
+            "Open your agent and type /aipk-build: the skill walks you through building a twin."
+        );
     }
     Ok(())
 }

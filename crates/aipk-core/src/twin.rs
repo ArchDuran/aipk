@@ -208,11 +208,11 @@ pub fn create(dir: &Path, opts: &NewTwin) -> anyhow::Result<()> {
         .display_name
         .clone()
         .unwrap_or_else(|| match opts.kind {
-            TwinKind::Person => format!("{id} (двойник)"),
+            TwinKind::Person => format!("{id} (twin)"),
             _ => id.clone(),
         });
     let extends = if opts.extends.is_empty() {
-        "# extends     = [\"template:sre-senior@^1\"]   # от общего к частному: template:<id>@<версия> или path:<каталог>".to_string()
+        "# extends     = [\"template:sre-senior@^1\"]   # from general to specific: template:<id>@<version> or path:<directory>".to_string()
     } else {
         format!(
             "extends       = [{}]",
@@ -224,12 +224,12 @@ pub fn create(dir: &Path, opts: &NewTwin) -> anyhow::Result<()> {
         )
     };
     let owner = if opts.kind == TwinKind::Person {
-        format!("\n[owner]                        # чей это двойник; контакт не публикуется вне пакета компании\nname          = {id:?}\n# contact     = \"name@company.example\"\n")
+        format!("\n[owner]                        # whose twin this is; the contact is not published outside the company package\nname          = {id:?}\n# contact     = \"name@company.example\"\n")
     } else {
         String::new()
     };
     let manifest = format!(
-        r#"# Манифест двойника (docs/v2/ARCHITECTURE.md §5.1)
+        r#"# Twin manifest (docs/v2/ARCHITECTURE.md §5.1)
 [twin]
 id            = {id:?}
 display_name  = {display:?}
@@ -237,11 +237,11 @@ kind          = "{kind}"                 # base | company | person
 version       = "0.1.0"
 # grade       = "senior"                 # junior | middle | senior | lead
 # competencies = ["sre", "kubernetes"]
-languages     = ["ru"]                   # первый — язык сообщений двойника: ru или en
+languages     = ["en"]                   # the first one is the language of the twin's messages: en or ru
 {extends}
 {owner}
 [lifecycle]
-expires_after_days = 90                 # слой person без переподписи согласия отключается
+expires_after_days = 90                 # the person layer switches off unless consent is signed again
 status        = "draft"                 # draft | pilot | active | paused | revoked
 
 [answers]
@@ -253,26 +253,26 @@ on_uncovered   = "escalate"             # escalate | partial | refuse
         (MANIFEST, manifest),
         (
             PERSONA_MD,
-            format!("# {display}\n\n<!-- Как этот человек думает и говорит: пара абзацев своими словами.\n     Из этого текста и persona.yaml собирается skill двойника. -->\n"),
+            format!("# {display}\n\n<!-- How this person thinks and talks: a couple of paragraphs in your own words.\n     The twin's skill is built from this text and persona.yaml. -->\n"),
         ),
         (
             PERSONA_YAML,
-            "# Личность (§5.3). Заполняется `aipk extract` и правится руками.\n# style:\n#   formality: low          # low | medium | high\n#   signature_phrases: [\"сначала бэкап, потом герой\"]\n# teaching:\n#   mode: socratic          # direct | socratic | mixed\n# disclosure: \"Я — цифровой двойник, а не человек.\"\n".into(),
+            "# Persona (§5.3). Filled in by `aipk extract` and edited by hand.\n# style:\n#   formality: low          # low | medium | high\n#   signature_phrases: [\"backup first, hero second\"]\n# teaching:\n#   mode: socratic          # direct | socratic | mixed\n# disclosure: \"I am a digital twin, not a person.\"\n".into(),
         ),
-        (CLAIMS, "// Знания: одна строка — один JSON-объект (§5.2). Строки с // — комментарии.\n".into()),
+        (CLAIMS, "// Knowledge: one JSON object per line (§5.2). Lines starting with // are comments.\n".into()),
         (
             GUARDS,
-            "# Правила стража (§5.4): список; пустой файл — правил нет.\n# - id: g_example\n#   when: { tool: shell, command: 'kubectl .* delete namespace', env: [prod] }\n#   decision: deny        # allow | warn | ask | deny\n#   message: \"Почему нельзя и что делать вместо этого\"\n".into(),
+            "# Guard rules (§5.4): a list; an empty file means no rules.\n# - id: g_example\n#   when: { tool: shell, command: 'kubectl .* delete namespace', env: [prod] }\n#   decision: deny        # allow | warn | ask | deny\n#   message: \"Why not, and what to do instead\"\n".into(),
         ),
         (
             POLICY,
-            "# Политика (§5.5): кто что видит, что агенту можно и где. Пустой файл — безопасные значения по умолчанию.\n# envs:\n#   prod:  { kube_context: [\"prod-*\"] }\n# actions:\n#   default_level: 1      # 0 отвечать, 1 предлагать, 2 read-only, 3 с одобрением, 4 запрет\n#   rules:\n#     - { env: prod, max_level: 2 }\n".into(),
+            "# Policy (§5.5): who sees what, what the agent may do and where. An empty file means safe defaults.\n# envs:\n#   prod:  { kube_context: [\"prod-*\"] }\n# actions:\n#   default_level: 1      # 0 answer, 1 suggest, 2 read-only, 3 with approval, 4 forbidden\n#   rules:\n#     - { env: prod, max_level: 2 }\n".into(),
         ),
-        (SOURCES, "// Реестр источников: метаданные и цитаты, на которые ссылаются claims. Сырые данные — только в staging/.\n".into()),
-        (".gitignore", "# Сырые выгрузки и кандидаты никогда не попадают в git (D-014)\nstaging/\n*.aipk\n".into()),
-        ("evals/qa.yaml", "# Вопросы и ожидаемые ответы для `aipk eval` (§11)\n".into()),
-        ("evals/guards.yaml", "# Команды и ожидаемые решения стража для `aipk eval` (§11)\n".into()),
-        ("evals/incidents.yaml", "# Разборы инцидентов: что двойник должен был сказать (§11)\n".into()),
+        (SOURCES, "// Source registry: metadata and quotes the claims refer to. Raw data stays in staging/ only.\n".into()),
+        (".gitignore", "# Raw exports and candidates never go into git (D-014)\nstaging/\n*.aipk\n".into()),
+        ("evals/qa.yaml", "# Questions and expected answers for `aipk eval` (§11)\n".into()),
+        ("evals/guards.yaml", "# Commands and expected guard decisions for `aipk eval` (§11)\n".into()),
+        ("evals/incidents.yaml", "# Incident reviews: what the twin should have said (§11)\n".into()),
     ];
     std::fs::create_dir_all(dir.join(EVALS_DIR))?;
     std::fs::create_dir_all(dir.join(STAGING_DIR))?;

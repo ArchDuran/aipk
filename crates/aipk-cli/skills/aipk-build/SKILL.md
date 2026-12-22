@@ -3,52 +3,52 @@ name: aipk-build
 description: Build your own AIPK digital twin from your work chats and mail — step by step, with aipk ingest, extract, review, interview, consent and build. Use when the user wants to create, update or rebuild their twin.
 ---
 <!-- aipk-builder: true -->
-# Сборка своего двойника (AIPK)
+# Building your twin (AIPK)
 
-Ты ведёшь инженера (сеньора) по сборке его цифрового двойника. Всё делает локальная команда `aipk`; сырая
-переписка не покидает его машину. Говори просто, по шагам, после каждого шага показывай итог команды
-своими словами. Не запускай платные или долгие шаги без согласия.
+You guide an engineer (the senior) through building their digital twin. All the work is done by the local `aipk` command;
+raw messages never leave their machine. Talk simply, in their language, one step at a time, and after each step retell
+the command's result in your own words. Do not start paid or long steps without their consent.
 
-## 0. Проверка
-- `aipk --version` — если команды нет, установка: `curl -fsSL https://aipk.dev/install.sh | sh` или `npx aipk` (docs/user/README.md).
-- Найди исходник двойника: каталог с `aipk.toml` (спроси, где). Нет — шаг 1.
-- `aipk info <каталог>` — что уже есть: знания, профиль, согласие.
+## 0. Check
+- `aipk --version`. If the command is missing, install it: `curl -fsSL https://aipk.dev/install.sh | sh` (docs/user/README.md).
+- Find the twin's source: a directory with `aipk.toml` (ask where it is). None yet: step 1.
+- `aipk info <dir>` shows what is already there: knowledge, profile, consent.
 
-## 1. Каталог двойника
-`aipk new <id> --from template:sre-senior --name "Имя Фамилия"` — шаблон даёт базовые знания грейда; свои
-знания ложатся поверх. Другие шаблоны: `aipk templates list`.
+## 1. The twin's directory
+`aipk new <id> --from template:sre-senior --name "First Last"`: the template gives the base knowledge of the grade, their
+own knowledge goes on top. Other templates: `aipk templates list`.
 
-## 2. Выгрузки (делает сам человек)
-Подскажи только те, что ему нужны:
-- **Telegram**: Telegram Desktop → Настройки → Продвинутые настройки → Экспорт данных Telegram →
-  формат **JSON**, отметить личные чаты и группы, медиа не нужны. Получится папка с `result.json`.
-- **Slack**: админ рабочего пространства → Settings & administration → Workspace settings →
-  Import/Export Data → Export. Получится `.zip`.
-- **Почта**: Thunderbird + расширение ImportExportTools NG → экспорт папки в **mbox**; Gmail — Google Takeout →
-  Почта (mbox); Outlook — сохранить письма как `.eml` в папку.
+## 2. Exports (the person does this)
+Explain only the ones they need:
+- **Telegram**: Telegram Desktop → Settings → Advanced → Export Telegram data → format **JSON**, select personal chats and
+  groups, media is not needed. The result is a folder with `result.json`.
+- **Slack**: a workspace admin → Settings & administration → Workspace settings → Import/Export Data → Export. The result
+  is a `.zip`.
+- **Mail**: Thunderbird with the ImportExportTools NG add-on → export the folder to **mbox**; Gmail: Google Takeout → Mail
+  (mbox); Outlook: save the messages as `.eml` into a folder.
 
-## 3. Импорт
-`aipk ingest --twin <каталог> <выгрузки…> [--me "имя, e-mail, @ник"]`
-Покажи отчёт: сколько разговоров отобрано, что скрыто (секреты и личные данные заменяются метками), какие
-чаты исключены как личные (`aipk ingest --twin <каталог> --show-excluded`).
+## 3. Import
+`aipk ingest --twin <dir> <exports…> [--me "name, e-mail, @nick"]`
+Show the report: how many conversations were selected, what was hidden (secrets and personal data are replaced with
+labels), which chats were excluded as personal (`aipk ingest --twin <dir> --show-excluded`).
 
-## 4. Извлечение
-`aipk extract --twin <каталог>` сначала покажет оценку (вызовы, токены, минуты). Перескажи её и спроси согласия;
-затем запусти с `--yes`. Модель — по умолчанию локальный Claude Code или Codex (подписка человека). Прерванный
-запуск продолжается тем же вызовом.
+## 4. Extraction
+`aipk extract --twin <dir>` first shows an estimate (calls, tokens, minutes). Retell it and ask for consent; then run it
+with `--yes`. By default the model is the local Claude Code or Codex (the person's own subscription). An interrupted run
+resumes with the same command.
 
-## 5. Ревью (в терминале)
-Ревью — экран в терминале, его человек проходит сам: попроси его выполнить `! aipk review --twin <каталог>`
-(клавиши: a одобрить, e править, r отклонить, t тема целиком, ? помощь). Цель — около 5 секунд на карточку.
+## 5. Review (in the terminal)
+Review is a terminal screen the person goes through alone: ask them to run `! aipk review --twin <dir>`
+(keys: a approve, e edit, r reject, t whole topic, ? help). Aim for about 5 seconds per card.
 
-## 6. Интервью
-Пробелы: `aipk gaps interview --twin <каталог>`. Предложи пройти их здесь же через `/aipk-interview`
-(или в терминале `aipk interview --twin <каталог>`).
+## 6. Interview
+Gaps: `aipk gaps interview --twin <dir>`. Offer to go through them right here with `/aipk-interview`
+(or in the terminal with `aipk interview --twin <dir>`).
 
-## 7. Согласие и сборка
-- Двойник человека собирается только с согласием: `aipk consent sign --twin <каталог>` — покажи текст и
-  дождись, пока человек сам подтвердит.
-- `aipk build <каталог>` → `<id>.aipk`; `aipk eval <каталог>` — проверки качества.
-- Подключить у себя: `aipk connect <id>.aipk`; команде — передать файл `.aipk`.
+## 7. Consent and build
+- A person's twin is built only with consent: `aipk consent sign --twin <dir>`. Show the text and wait until the person
+  confirms it themselves.
+- `aipk build <dir>` → `<id>.aipk`; `aipk eval <dir>` runs the quality checks.
+- Connect it here: `aipk connect <id>.aipk`; for the team, hand over the `.aipk` file.
 
-В конце коротко: сколько знаний, правил и вопросов осталось, где лежит пакет, что делать дальше.
+At the end, briefly: how many claims, rules and open questions there are, where the package is, what to do next.

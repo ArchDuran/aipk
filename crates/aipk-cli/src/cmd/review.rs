@@ -15,7 +15,7 @@ pub struct ReviewArgs {
 
 pub fn review(a: ReviewArgs) -> Result<()> {
     if !std::io::stdout().is_terminal() {
-        bail!("`aipk review` работает в терминале");
+        bail!("`aipk review` works in a terminal");
     }
     aipk_review::tui::run(&a.twin)
 }
@@ -66,7 +66,7 @@ pub fn interview_cmd(a: InterviewArgs) -> Result<()> {
         .id;
     let qs = super::audit::interview_questions(&super::audit::gaps_store(), root, a.topics)?;
     if qs.is_empty() {
-        println!("Вопросов нет: пробелов не видно.");
+        println!("No questions: no gaps in sight.");
         return Ok(());
     }
     let backend = if a.llm == "none" {
@@ -79,8 +79,8 @@ pub fn interview_cmd(a: InterviewArgs) -> Result<()> {
     let stdin = std::io::stdin();
     let mut input = stdin.lock();
     println!(
-        "Интервью: {} вопросов. Отвечайте своими словами; пустая строка — конец ответа.\n\
-         Пустой ответ — пропустить вопрос, `q` — закончить. Всё записывается сразу.\n",
+        "Interview: {} questions. Answer in your own words; an empty line ends the answer.\n\
+         An empty answer skips the question, `q` stops. Everything is saved right away.\n",
         qs.len()
     );
     let mut written = 0;
@@ -100,12 +100,12 @@ pub fn interview_cmd(a: InterviewArgs) -> Result<()> {
             Some(b) => match interview::formulate(b.as_ref(), &meter, q, &answer, &owner, &date) {
                 Ok((cs, dropped)) => {
                     if dropped > 0 {
-                        println!("  (отброшено формулировок без опоры на ваш ответ: {dropped})");
+                        println!("  (claims not backed by your answer, dropped: {dropped})");
                     }
                     cs
                 }
                 Err(e) => {
-                    println!("  модель не ответила ({e:#}); ответ записан как факт");
+                    println!("  the model did not answer ({e:#}); your answer is saved as a fact");
                     vec![]
                 }
             },
@@ -149,34 +149,34 @@ pub fn interview_cmd(a: InterviewArgs) -> Result<()> {
         for c in claims {
             println!("\n  {:?}: {}", c.kind, c.text);
             for (n, v) in [
-                ("когда", &c.condition),
-                ("почему", &c.why),
-                ("вместо этого", &c.do_instead),
+                ("when", &c.condition),
+                ("why", &c.why),
+                ("do instead", &c.do_instead),
             ] {
                 if let Some(v) = v {
                     println!("    {n}: {v}");
                 }
             }
-            match ask(&mut input, "  Записать? [Y/n] ")?.as_str() {
-                "n" | "н" | "no" | "нет" => continue,
+            match ask(&mut input, "  Save? [Y/n] ")?.as_str() {
+                "n" | "no" => continue,
                 _ => match interview::record(root, &c, &answer, &date) {
                     Ok(()) => written += 1,
-                    Err(e) => println!("  не записано: {e:#} — поправьте потом `aipk claims edit`"),
+                    Err(e) => println!("  not saved: {e:#}; fix it later with `aipk claims edit`"),
                 },
             }
         }
         if q.kind == aipk_review::questions::Kind::Gap {
             println!(
-                "  (пробел команды можно закрыть: aipk gaps close {owner} {})",
+                "  (you can close the team's gap: aipk gaps close {owner} {})",
                 q.refs.join(" ")
             );
         }
     }
     println!(
-        "\nЗаписано знаний: {written} (статус reviewed: формулировку стоит перечитать в `aipk claims list --status reviewed`, затем `aipk claims promote`)."
+        "\nClaims saved: {written} (status reviewed: read the wording again with `aipk claims list --status reviewed`, then `aipk claims promote`)."
     );
     if backend.is_some() {
-        println!("Модель: {}", meter.summary());
+        println!("Model: {}", meter.summary());
     }
     Ok(())
 }

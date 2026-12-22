@@ -28,9 +28,9 @@ pub fn body(prompt: &str) -> &str {
 mod tests {
     #[test]
     fn versions() {
-        assert_eq!(super::version(super::EXTRACT), "extract/2");
-        assert_eq!(super::version(super::PERSONA), "persona/1");
-        assert_eq!(super::version(super::INTERVIEW), "interview/1");
+        assert_eq!(super::version(super::EXTRACT), "extract/3");
+        assert_eq!(super::version(super::PERSONA), "persona/2");
+        assert_eq!(super::version(super::INTERVIEW), "interview/2");
         assert!(!super::body(super::EXTRACT).contains("version:"));
     }
 }

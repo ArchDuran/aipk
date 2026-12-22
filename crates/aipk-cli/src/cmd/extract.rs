@@ -50,14 +50,14 @@ pub struct Args {
 fn name_of(root: &std::path::Path) -> String {
     aipk_core::twin::TwinSource::load(root)
         .map(|s| s.manifest.twin.display_name)
-        .unwrap_or_else(|_| "сеньора".into())
+        .unwrap_or_else(|_| "the senior".into())
 }
 
 pub fn run(a: Args) -> Result<()> {
     let root = &a.twin;
     let threads = aipk_ingest::read_threads(root)?;
     if threads.is_empty() {
-        bail!("в staging/ нет разговоров: сначала `aipk ingest`");
+        bail!("no conversations in staging/: run `aipk ingest` first");
     }
     let tax =
         post::Taxonomy::from_yaml(&super::ingest::topics(root).into_iter().collect::<Vec<_>>());
@@ -84,7 +84,7 @@ pub fn run(a: Args) -> Result<()> {
         };
         let e = pipeline::estimate(root, &o, a.workers)?;
         println!(
-            "Разговоров {}, к разбору {}: {} вызовов через {}, около {} тыс. токенов на входе, ~{:.0} мин.",
+            "Conversations: {}, to process: {}. {} calls through {}, about {}k input tokens, ~{:.0} min.",
             e.threads,
             e.remaining,
             e.batches,
@@ -94,33 +94,33 @@ pub fn run(a: Args) -> Result<()> {
         );
         if e.batches > 0 && !a.yes {
             if !std::io::stdin().is_terminal() {
-                bail!("нужно подтверждение: добавьте --yes");
+                bail!("confirmation needed: add --yes");
             }
-            print!("Продолжить? [y/N] ");
+            print!("Continue? [y/N] ");
             std::io::stdout().flush()?;
             let mut s = String::new();
             std::io::stdin().read_line(&mut s)?;
-            if !matches!(s.trim().to_lowercase().as_str(), "y" | "yes" | "д" | "да") {
-                println!("Отменено.");
+            if !matches!(s.trim().to_lowercase().as_str(), "y" | "yes") {
+                println!("Cancelled.");
                 return Ok(());
             }
         }
         if e.batches > 0 {
             let r = pipeline::run(root, b, &meter, &o, &|done, total| {
-                eprint!("\r  разобрано {done}/{total}");
+                eprint!("\r  processed {done}/{total}");
             })
             .context("extract")?;
             eprintln!();
             println!(
-                "Новых знаний: {}, отброшено с цитатой, которой нет в переписке: {}, личных разговоров: {}.",
+                "New claims: {}, dropped because the quote is not in the messages: {}, personal conversations: {}.",
                 r.new_items, r.bad_quotes, r.personal
             );
             for f in r.failed.iter().take(5) {
-                println!("  не разобрано: {f}");
+                println!("  not processed: {f}");
             }
             if !r.failed.is_empty() {
                 println!(
-                    "  ({} пачек не разобрано — запустите `aipk extract` ещё раз, он продолжит)",
+                    "  ({} batches not processed: run `aipk extract` again, it will resume)",
                     r.failed.len()
                 );
             }
@@ -140,7 +140,7 @@ pub fn run(a: Args) -> Result<()> {
             .or_insert(0) += 1;
     }
     println!(
-        "\nКандидатов на ревью: {} ({}).",
+        "\nCandidates for review: {} ({}).",
         cands.len(),
         by_type
             .iter()
@@ -150,13 +150,13 @@ pub fn run(a: Args) -> Result<()> {
     );
     let conflicts = cands.iter().filter(|c| !c.conflicts.is_empty()).count();
     if conflicts > 0 {
-        println!("  с возможным противоречием: {conflicts}");
+        println!("  with a possible conflict: {conflicts}");
     }
     let newt: std::collections::BTreeSet<&String> =
         cands.iter().flat_map(|c| &c.new_topics).collect();
     if !newt.is_empty() {
         println!(
-            "  новые темы (нет в таксономии шаблона): {}",
+            "  new topics (not in the template's taxonomy): {}",
             newt.into_iter()
                 .take(12)
                 .cloned()
@@ -165,7 +165,7 @@ pub fn run(a: Args) -> Result<()> {
         );
     }
     println!(
-        "  всего отброшено выдуманных цитат: {}, личных разговоров: {}",
+        "  made-up quotes dropped in total: {}, personal conversations: {}",
         state.bad_quotes,
         state.personal.len()
     );
@@ -173,10 +173,10 @@ pub fn run(a: Args) -> Result<()> {
     guards::write(root, &ps)?;
     let noisy = ps.iter().filter(|p| p.false_positives > 0).count();
     println!(
-        "Черновиков правил проверки действий: {}{}.",
+        "Draft guard rules: {}{}.",
         ps.len(),
         if noisy > 0 {
-            format!(" (у {noisy} есть срабатывания на обычных командах — смотреть внимательно)")
+            format!(" ({noisy} fire on everyday commands, look at them closely)")
         } else {
             String::new()
         }
@@ -185,18 +185,18 @@ pub fn run(a: Args) -> Result<()> {
         let d = persona::draft(&threads, backend.as_deref(), &meter, &name_of(root))?;
         persona::write(root, &d)?;
         println!(
-            "Черновик профиля: {} приоритетов, фраз {}{}.",
+            "Draft profile: {} priorities, {} phrases{}.",
             d.persona.priorities.len(),
             d.persona.style.signature_phrases.len(),
             if d.dropped_points > 0 {
-                format!(", отброшено пунктов без цитат: {}", d.dropped_points)
+                format!(", points without quotes dropped: {}", d.dropped_points)
             } else {
                 String::new()
             }
         );
     }
     if backend.is_some() {
-        println!("Модель: {}", meter.summary());
+        println!("Model: {}", meter.summary());
     }
     if let Some(p) = &a.score {
         let labels = score::read_labels(
@@ -204,7 +204,7 @@ pub fn run(a: Args) -> Result<()> {
         )?;
         let s = score::score(&cands, &labels);
         println!(
-            "\nСверка с разметкой {}: найдено {}/{} (полнота {:.0} %), тип совпал у {}, точность {:.0} % ({} из {} кандидатов).",
+            "\nAgainst the labels in {}: found {}/{} (recall {:.0} %), type matches for {}, precision {:.0} % ({} of {} candidates).",
             p.display(),
             s.found,
             s.labels,
@@ -215,9 +215,9 @@ pub fn run(a: Args) -> Result<()> {
             s.candidates
         );
         for m in &s.missed {
-            println!("  пропущено: {m}");
+            println!("  missed: {m}");
         }
     }
-    println!("\nДальше: `aipk review` — пройти кандидатов, профиль и правила.");
+    println!("\nNext: `aipk review` to go through the candidates, the profile and the rules.");
     Ok(())
 }
