@@ -1,0 +1,20 @@
+# John is fictional. His rules are not: each one comes from a public postmortem (sources.jsonl).
+[twin]
+id            = "john"
+display_name  = "John"
+kind          = "person"
+version       = "0.1.0"
+grade         = "senior"
+competencies  = ["sre", "postgres", "kubernetes", "git"]
+languages     = ["en"]
+
+[owner]
+name          = "John (fictional)"
+
+[lifecycle]
+expires_after_days = 90
+status        = "pilot"
+
+[answers]
+min_confidence = 0.55
+on_uncovered   = "escalate"

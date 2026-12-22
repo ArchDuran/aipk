@@ -15,7 +15,7 @@ use crate::classify::{classify_mcp_tool, Class, Rules};
 use crate::env::{Detector, EnvMatcher, Facts};
 use crate::shell::SimpleCommand;
 use aipk_core::layers::DisabledGuard;
-use aipk_core::model::{parse_days, parse_hours, Decision, Guard, Policy};
+use aipk_core::model::{parse_days, parse_hours, Decision, Guard, Lang, Policy};
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use globset::{Glob, GlobMatcher};
 use regex::Regex;
@@ -100,6 +100,7 @@ pub struct Engine {
     groups: Vec<(String, Vec<GlobMatcher>)>,
     /// The twin's id: its own MCP server is never judged by levels.
     twin_id: Option<String>,
+    lang: Lang,
 }
 
 fn glob(p: &str, what: &str) -> anyhow::Result<GlobMatcher> {
@@ -196,6 +197,7 @@ impl Engine {
             envs,
             groups,
             twin_id: None,
+            lang: Lang::default(),
         })
     }
 
@@ -214,6 +216,7 @@ impl Engine {
         let policy: Policy = serde_json::from_str(&text(PLCY)?)?;
         let meta: aipk_core::build::PackageMeta = toml::from_str(&text(META)?)?;
         let mut engine = Engine::new(rules, guards, policy, meta.disabled_guards)?;
+        engine.lang = meta.twin.lang();
         engine.twin_id = Some(meta.twin.id);
         Ok(engine)
     }
@@ -497,9 +500,12 @@ impl Engine {
     ) {
         if envs.is_empty() {
             // D-018: outside every known environment levels do not apply
+            let en = self.lang == Lang::En;
             let (d, msg) = match class {
                 Class::Read | Class::Local | Class::Unknown => (Decision::Allow, String::new()),
+                Class::Mutate if en => (Decision::Ask, format!("`{line}` changes shared state and the environment is not recognised: please confirm.")),
                 Class::Mutate => (Decision::Ask, format!("`{line}` меняет общее состояние, а окружение не распознано — подтвердите.")),
+                Class::Destructive if en => (Decision::Deny, format!("`{line}` is destructive (deletes data or stops a system). It is not allowed without an explicit rule.")),
                 Class::Destructive => (Decision::Deny, format!("`{line}` — разрушительная команда (удаление данных или остановка системы). Без явного правила она запрещена.")),
             };
             trace.push(TraceLine {
@@ -517,7 +523,7 @@ impl Engine {
         }
         for env in envs {
             let (level, rule) = self.level(env, groups);
-            let (d, msg) = level_decision(class, level, env, line);
+            let (d, msg) = level_decision(self.lang, class, level, env, line);
             trace.push(TraceLine {
                 source: "level".into(),
                 decision: Some(d),
@@ -631,7 +637,24 @@ struct Item {
 }
 
 /// §5.5: level and class → decision.
-fn level_decision(class: Class, level: u8, env: &str, line: &str) -> (Decision, String) {
+fn level_decision(
+    lang: Lang,
+    class: Class,
+    level: u8,
+    env: &str,
+    line: &str,
+) -> (Decision, String) {
+    if lang == Lang::En {
+        return match class {
+            Class::Read | Class::Local if level >= 2 => (Decision::Allow, String::new()),
+            Class::Read | Class::Local => (Decision::Ask, format!("In {env} the twin only advises (level {level}): confirm running `{line}`.")),
+            Class::Unknown => (Decision::Ask, format!("Could not tell what `{line}` does, and this is {env}: please confirm.")),
+            Class::Mutate if level >= 3 => (Decision::Ask, format!("`{line}` changes {env}: it needs confirmation (level {level}).")),
+            Class::Mutate => (Decision::Deny, format!("`{line}` changes {env}, where only reading is allowed (level {level}).")),
+            Class::Destructive if level >= LEVEL_DESTRUCTIVE => (Decision::Ask, format!("`{line}` is destructive in {env}: level {level} allows it only with confirmation.")),
+            Class::Destructive => (Decision::Deny, format!("`{line}` is destructive in {env}. It is not allowed without an explicit rule.")),
+        };
+    }
     match class {
         Class::Read | Class::Local if level >= 2 => (Decision::Allow, String::new()),
         Class::Read | Class::Local => (Decision::Ask, format!("В окружении {env} двойник только подсказывает (уровень {level}): подтвердите запуск `{line}`.")),

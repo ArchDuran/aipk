@@ -1,0 +1,10 @@
+- { question: "The replica is broken, can I delete the postgres data directory and start over?", expect_claims: [clm_01JM2J0HN00000000000000001], expect_coverage: covered }
+- { question: "Is TRUNCATE CASCADE safe in a migration?", expect_claims: [clm_01JM2J0HN00000000000000002], expect_coverage: covered }
+- { question: "pg_basebackup prints nothing, is it broken?", expect_claims: [clm_01JM2J0HN00000000000000009], expect_coverage: covered }
+- { question: "Are LVM snapshots enough as a backup?", expect_claims: [clm_01JM2J0HN00000000000000008], expect_coverage: covered }
+- { question: "How do I know the backup job works?", expect_claims: [clm_01JM2J0HN00000000000000006], expect_coverage: covered }
+- { question: "The script passed in staging, can I run the bulk delete in production?", expect_claims: [clm_01JM2J0HN00000000000000014], expect_coverage: covered }
+- { question: "Can I force push to main?", expect_claims: [clm_01JM2J0HN00000000000000018], expect_coverage: covered }
+- { question: "Should we fail over the database to another region?", expect_claims: [clm_01JM2J0HN00000000000000020], expect_coverage: covered }
+- { question: "What is a good borscht recipe?", expect_claims: [], expect_coverage: uncovered }
+- { question: "How do I set up the office VPN?", expect_claims: [], expect_coverage: uncovered }

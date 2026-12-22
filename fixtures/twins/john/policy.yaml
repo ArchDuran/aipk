@@ -1,0 +1,13 @@
+envs:
+  prod:    { kube_context: ["prod-*"], hostname: ["*.prod.acme.example"] }
+  staging: { kube_context: ["staging-*"], hostname: ["*.staging.acme.example"] }
+actions:
+  default_level: 1
+  rules:
+    - { env: prod,    max_level: 2 }
+    - { env: staging, max_level: 3 }
+answers:
+  min_confidence: 0.55
+  on_uncovered: escalate
+  draft_claims: mark
+escalation: ["the on-call engineer"]

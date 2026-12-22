@@ -180,7 +180,8 @@ const STOP_EN: &[&str] = &[
     "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "if", "in", "into", "is", "it",
     "no", "not", "of", "on", "or", "such", "that", "the", "their", "then", "there", "these",
     "they", "this", "to", "was", "will", "with", "do", "does", "how", "what", "when", "where",
-    "which", "who", "why", "can", "i", "we", "you", "my", "our", "your", "should",
+    "which", "who", "why", "can", "i", "we", "you", "my", "our", "your", "should", "up", "from",
+    "has", "have", "me", "us",
 ];
 
 /// Splits, lowercases, drops stop words and stems. Deterministic and allocation-light.

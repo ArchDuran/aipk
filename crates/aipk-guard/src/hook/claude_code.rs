@@ -14,7 +14,7 @@
 use super::{HookEvent, HookOutput};
 use crate::engine::{Action, ToolEvent, Verdict};
 use aipk_core::build::PackageMeta;
-use aipk_core::model::Decision;
+use aipk_core::model::{Decision, Lang};
 use serde_json::{json, Value};
 use std::path::PathBuf;
 
@@ -107,14 +107,26 @@ pub(crate) fn normalize_event(e: &str) -> String {
     }
 }
 
+/// For harnesses whose hooks cannot ask: the block tells the agent how to get a yes.
+pub(crate) fn needs_confirmation(lang: Lang, harness: &str) -> String {
+    match lang {
+        Lang::Ru => format!("Нужно явное подтверждение пользователя ({harness} не умеет спрашивать из хука, поэтому действие остановлено). Объясни пользователю причину ниже; если он явно подтвердит, он выполнит действие сам."),
+        Lang::En => format!("This needs the user's explicit confirmation ({harness} cannot ask from a hook, so the action was stopped). Explain the reason below to the user; if they confirm, they run it themselves."),
+    }
+}
+
 pub(crate) fn reason(v: &Verdict, meta: &PackageMeta) -> String {
     let who = &meta.twin.display_name;
-    let mut r = format!("Двойник «{who}» (aipk): {}", v.message.trim());
+    let (twin, basis, rule) = match meta.twin.lang() {
+        Lang::Ru => (format!("Двойник «{who}»"), "Основание", "Правило"),
+        Lang::En => (format!("{who}’s twin"), "Based on", "Rule"),
+    };
+    let mut r = format!("{twin} (aipk): {}", v.message.trim());
     if !v.claims.is_empty() {
-        r.push_str(&format!("\nОснование: {}", v.claims.join(", ")));
+        r.push_str(&format!("\n{basis}: {}", v.claims.join(", ")));
     }
     if !v.guards.is_empty() {
-        r.push_str(&format!("\nПравило: {}", v.guards.join(", ")));
+        r.push_str(&format!("\n{rule}: {}", v.guards.join(", ")));
     }
     r
 }

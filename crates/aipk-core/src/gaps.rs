@@ -102,7 +102,9 @@ impl LocalGaps {
         std::fs::create_dir_all(&self.dir)
             .with_context(|| format!("create {}", self.dir.display()))?;
         let path = self.file(&g.twin);
+        // `read`: Windows refuses to lock a file opened for appending only
         let mut f = std::fs::OpenOptions::new()
+            .read(true)
             .append(true)
             .create(true)
             .open(&path)

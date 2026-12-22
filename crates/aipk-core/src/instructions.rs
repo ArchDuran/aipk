@@ -3,6 +3,7 @@
 //! One source of text for the MCP prompt, the server `instructions` and the generated skill
 //! (E5-03), so every harness hears the same rules.
 
+use crate::model::Lang;
 use crate::runtime::Twin;
 
 /// Short server-level guidance (MCP `instructions`).
@@ -18,6 +19,14 @@ pub fn server_instructions(t: &Twin) -> String {
         display = t.meta.twin.display_name,
         esc = escalate_text(t),
     )
+}
+
+/// The persona's language when it is set, otherwise the twin's first language.
+fn speaks_russian(t: &Twin) -> bool {
+    match t.persona.persona.style.language.as_deref() {
+        Some(l) => l.starts_with("ru"),
+        None => t.meta.twin.lang() == Lang::Ru,
+    }
 }
 
 fn owner_name(t: &Twin) -> String {
@@ -61,10 +70,20 @@ pub fn answer_rules(t: &Twin) -> String {
         "suggest asking {}, do not guess, and call `report_gap` with the question so the senior can fill the gap.\n",
         escalate_text(t)
     ));
-    s.push_str("4. Items with `status: draft` are not confirmed: mark them «не подтверждено».\n");
+    let (draft, says) = if speaks_russian(t) {
+        ("«не подтверждено»", "«по его опыту…», «двойник считает…»")
+    } else {
+        (
+            "\"not confirmed\"",
+            "\"in their experience…\", \"the twin thinks…\"",
+        )
+    };
+    s.push_str(&format!(
+        "4. Items with `status: draft` are not confirmed: mark them {draft}.\n"
+    ));
     s.push_str("5. Prohibitions and pitfalls come first. If the user is about to do what an item forbids, stop them and give `do_instead`.\n");
     s.push_str(&format!(
-        "6. Never claim to be the person. Speak as the twin of {}: «по его опыту…», «двойник считает…».\n",
+        "6. Never claim to be the person. Speak as the twin of {}: {says}.\n",
         t.meta.twin.display_name
     ));
     s.push_str("7. For other people's areas (`person_ref`, `boundary` items, or `who_knows`), send the user to the named person.\n");
@@ -192,13 +211,7 @@ pub fn agents_block(t: &Twin) -> String {
     let (start, end) = agents_markers(id);
     let display = &t.meta.twin.display_name;
     let topics = top_topics(t, 8).join(", ");
-    let ru = t
-        .persona
-        .persona
-        .style
-        .language
-        .as_deref()
-        .is_none_or(|l| l.starts_with("ru"));
+    let ru = speaks_russian(t);
     let esc = if ru {
         escalate_text(t).replace(" or ", " или ")
     } else {

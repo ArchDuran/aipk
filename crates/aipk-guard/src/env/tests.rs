@@ -64,8 +64,9 @@ fn machine_facts() {
     d2.env.insert(
         "KUBECONFIG".into(),
         format!(
-            "{}:{}",
+            "{}{}{}",
             t.0.join("empty.yaml").display(),
+            if cfg!(windows) { ';' } else { ':' },
             t.0.join("prod.yaml").display()
         ),
     );
@@ -132,7 +133,13 @@ fn command_overrides_machine() {
         Some("stage-eu-1")
     );
     std::fs::write(t.0.join("prod.yaml"), "current-context: prod-eu-1\n").unwrap();
+    // a Windows path in a bash command is written with `/`
     let kc = t.0.join("prod.yaml").display().to_string();
+    let kc = if cfg!(windows) {
+        kc.replace('\\', "/")
+    } else {
+        kc
+    };
     assert_eq!(
         d.for_command(&m, &one(&format!("KUBECONFIG={kc} kubectl get pods")))
             .kube_context

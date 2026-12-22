@@ -615,3 +615,73 @@ fn a_failed_load_asks_when_the_command_names_prod() {
     );
     assert_eq!(decide("ls"), Value::Null);
 }
+
+/// John is an English twin: nothing the agent hears from the hooks may be in Russian.
+#[test]
+fn an_english_twin_speaks_english_in_every_harness() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/twins/john");
+    let r = build(
+        &root,
+        &BuildOptions {
+            no_consent: true,
+            write_lock: false,
+            created_at: 0,
+            sign_with: Some(test_key()),
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let john = std::env::temp_dir().join(format!("aipk-hook-john-{}.aipk", std::process::id()));
+    std::fs::write(&john, &r.bytes).unwrap();
+    let cyrillic = |s: &str| s.chars().any(|c| ('\u{400}'..='\u{4ff}').contains(&c));
+    let shell = |event: &str, tool: &str, cmd: &str| {
+        json!({"session_id": "s", "cwd": "/tmp", "hook_event_name": event, "tool_name": tool,
+               "command": cmd, "tool_input": {"command": cmd}})
+        .to_string()
+    };
+    for (harness, event, tool) in [
+        ("claude-code", "PreToolUse", "Bash"),
+        ("codex", "PreToolUse", "Bash"),
+        ("cursor", "beforeShellExecution", "Shell"),
+        ("gemini", "BeforeTool", "run_shell_command"),
+        ("hermes", "pre_tool_call", "terminal"),
+    ] {
+        for (kube, cmd) in [
+            (None, "git push --force origin main"),     // John's own rule
+            (None, "helm upgrade a b"),                 // no environment, mutate
+            (None, "kubectl delete ns x"),              // no environment, destructive
+            (Some("prod-us-1"), "helm upgrade a b"),    // prod, mutate
+            (Some("prod-us-1"), "kubectl delete ns x"), // prod, destructive
+            (Some("prod-us-1"), "./unknown-tool --go"), // prod, unknown
+            (Some("staging-us-1"), "helm upgrade a b"), // level 3
+        ] {
+            let out = run(
+                harness,
+                None,
+                &shell(event, tool, cmd),
+                &opts(john.clone(), kube),
+            );
+            let said = format!("{}{}", out.stdout, out.stderr);
+            assert!(
+                said.contains("John’s twin (aipk)"),
+                "{harness} `{cmd}`: {said}"
+            );
+            assert!(!cyrillic(&said), "{harness} `{cmd}`: {said}");
+        }
+    }
+    for input in [
+        json!({"session_id": "s", "cwd": "/tmp", "hook_event_name": "SessionStart", "source": "startup"}),
+        json!({"session_id": "s", "cwd": "/tmp", "hook_event_name": "UserPromptSubmit",
+               "prompt": "run TRUNCATE CASCADE on the new postgres table in the migration"}),
+    ] {
+        let out = run(
+            "claude-code",
+            None,
+            &input.to_string(),
+            &opts(john.clone(), None),
+        );
+        assert!(out.stdout.contains("John"), "{}", out.stdout);
+        assert!(!cyrillic(&out.stdout), "{}", out.stdout);
+    }
+    let _ = std::fs::remove_file(&john);
+}

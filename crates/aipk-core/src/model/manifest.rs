@@ -37,6 +37,24 @@ pub struct Twin {
     pub extends: Vec<String>,
 }
 
+/// The language aipk's own words are in when it speaks for a twin (guard reasons, memo, hints).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Lang {
+    #[default]
+    Ru,
+    En,
+}
+
+impl Twin {
+    /// The first of `languages`: Russian for `ru…` or when none is given, English otherwise.
+    pub fn lang(&self) -> Lang {
+        match self.languages.first() {
+            Some(l) if !l.to_lowercase().starts_with("ru") => Lang::En,
+            _ => Lang::Ru,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum TwinKind {

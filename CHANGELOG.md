@@ -14,6 +14,9 @@ branch and the `archive/v1-final` tag. `aipk migrate` converts a v1 package.
 - Quotes must be verbatim; secrets are removed and third parties' data masked before anything reaches an LLM
 
 ### In the agent
+- The twin speaks its own language: with `languages = ["en"]` the guard's reasons, the session memo and the hints are in
+  English, with `ru` in Russian
+- Windows: hooks written by `connect` start (paths are `C:/…`), knowledge gaps are saved, `aipk.lock` uses `/`
 - `aipk attach` / `connect` for Claude Code, Codex, Cursor, Gemini CLI, Hermes and VS Code; a launcher so engineers
   install nothing
 - Guard: shell commands, file writes and MCP tools, with environment detection and action levels

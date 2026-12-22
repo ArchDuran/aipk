@@ -91,6 +91,7 @@ jobs:
       - name: Eval
         run: |
           target/release/aipk eval fixtures/twins/ivan
+          target/release/aipk eval fixtures/twins/john
           templates=$(target/release/aipk templates list | awk '/claims/ && $3 > 0 {print $1}')
           test -n "$templates"
           for t in $templates; do

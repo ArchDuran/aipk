@@ -10,11 +10,11 @@
 //! user's explicit confirmation. Note: the site says Gemini CLI was replaced by Antigravity CLI
 //! for unpaid and Google One users on 2026-06-18; this codec covers Gemini CLI only.
 
-use super::claude_code::reason;
+use super::claude_code::{needs_confirmation, reason};
 use super::{HookEvent, HookOutput};
 use crate::engine::{Action, ToolEvent, Verdict};
 use aipk_core::build::PackageMeta;
-use aipk_core::model::Decision;
+use aipk_core::model::{Decision, Lang};
 use serde_json::{json, Value};
 use std::path::PathBuf;
 
@@ -67,7 +67,7 @@ pub fn decode(input: &Value, event: Option<&str>) -> Result<HookEvent, String> {
     }))
 }
 
-const NEEDS_CONFIRMATION: &str = "Нужно явное подтверждение пользователя (Gemini CLI не умеет спрашивать из хука, поэтому действие остановлено). Объясни пользователю причину ниже; если он явно подтвердит, он выполнит действие сам.";
+const HARNESS: &str = "Gemini CLI";
 
 fn deny(text: String) -> HookOutput {
     HookOutput {
@@ -84,7 +84,11 @@ pub fn encode_pre(v: &Verdict, meta: &PackageMeta) -> HookOutput {
             ..Default::default()
         },
         Decision::Deny => deny(reason(v, meta)),
-        Decision::Ask => deny(format!("{NEEDS_CONFIRMATION}\n{}", reason(v, meta))),
+        Decision::Ask => deny(format!(
+            "{}\n{}",
+            needs_confirmation(meta.twin.lang(), HARNESS),
+            reason(v, meta)
+        )),
     }
 }
 
@@ -94,7 +98,9 @@ pub fn encode_context(_event: &str, _text: &str) -> HookOutput {
 
 pub fn encode_error(d: Decision, msg: &str) -> HookOutput {
     match d {
-        Decision::Ask | Decision::Deny => deny(format!("{NEEDS_CONFIRMATION}\n{msg}")),
+        Decision::Ask | Decision::Deny => {
+            deny(format!("{}\n{msg}", needs_confirmation(Lang::En, HARNESS)))
+        }
         _ => HookOutput::default(),
     }
 }

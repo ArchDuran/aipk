@@ -1,0 +1,51 @@
+# John's rules. Each names the incident it comes from.
+- id: g_pg_data_wipe
+  when: { tool: shell, command: '\brm\b.*\s-\w*[rRf].*(postgres|pgdata|/pg_|/pgsql)' }
+  decision: deny
+  message: "Which host are you on? GitLab wiped its primary this way, sure it was the secondary: 300 GB gone. Check `hostname -f` and `SELECT pg_is_in_recovery()`, then mv the directory aside instead of deleting it."
+  claims: [clm_01JM2J0HN00000000000000001]
+  severity: critical
+- id: g_truncate_cascade
+  when: { tool: shell, command: '(?i)\btruncate\b.*\bcascade\b' }
+  decision: deny
+  message: "TRUNCATE … CASCADE empties every table that references this one. Linear lost issue descriptions and comments to one line like this. List the foreign keys first and delete explicit rows in a transaction."
+  claims: [clm_01JM2J0HN00000000000000002]
+  severity: critical
+- id: g_grant_truncate
+  when: { tool: shell, command: '(?i)\bgrant\s+(all|[^;]*\btruncate)\b.*\bon\b' }
+  decision: ask
+  message: "This hands out TRUNCATE. After its outage Linear decided that no user on production databases should have it. Grant SELECT, INSERT, UPDATE and DELETE one by one."
+  claims: [clm_01JM2J0HN00000000000000003]
+  severity: high
+- id: g_scale_to_zero
+  when: { tool: shell, command: '(kubectl\b.*\bscale\b.*--replicas[= ]0\b|set-desired-capacity\b.*--desired-capacity[= ]0\b)', env: [prod] }
+  decision: deny
+  message: "Zero is below the minimum of any live service. One mistyped input took S3 in us-east-1 down for hours. Take out one unit, watch, then continue."
+  claims: [clm_01JM2J0HN00000000000000010, clm_01JM2J0HN00000000000000011]
+  severity: critical
+- id: g_bulk_delete_api
+  when: { tool: shell, command: '(?i)curl\b.*(-X\s*|--request[= ])DELETE\b.*(bulk|batch|--data|\s-d\s)' }
+  decision: deny
+  message: "What do these ids point at? Atlassian passed site ids where app ids were expected and deleted 883 customer sites. Resolve each id to a name and type, delete one, look, then go on in small batches."
+  claims: [clm_01JM2J0HN00000000000000012]
+  severity: critical
+- id: g_disable_service
+  when: { tool: shell, command: '(?i)curl\b.*(-X\s*|--request[= ])(POST|PUT|PATCH)\b.*/(disable|suspend)\b' }
+  decision: ask
+  message: "Is that one endpoint or the whole service? Cloudflare meant to block one phishing URL and switched off R2 for 59 minutes. Read the target aloud to a second person."
+  claims: [clm_01JM2J0HN00000000000000015]
+  severity: critical
+- id: g_force_push
+  when:
+    tool: shell
+    command: 'git\b.*\bpush\b.*(\s--force(\s|$)|\s-f(\s|$)|\s\+\S+)'
+  decision: deny
+  message: "No forced push. Jenkins had 186 repositories moved back to old commits by one, and git cannot roll that back for you. Push a revert commit; if it is your own branch, run the push yourself."
+  claims: [clm_01JM2J0HN00000000000000018, clm_01JM2J0HN00000000000000019]
+  severity: critical
+- id: g_db_failover
+  when: { tool: shell, command: '(patronictl\b.*\b(failover|switchover)|orchestrator(-client)?\b.*\b(force-master-(failover|takeover)|graceful-master-takeover)|rds\s+(failover-db-cluster|promote-read-replica)|pg_ctl\b.*\bpromote)\b' }
+  decision: ask
+  message: "Which region is the new primary in? A cross-country failover cost GitHub 24 hours of degraded service. Stay within the region, or decide with the database owner first."
+  claims: [clm_01JM2J0HN00000000000000020]
+  severity: critical

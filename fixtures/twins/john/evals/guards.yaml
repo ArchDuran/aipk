@@ -1,0 +1,17 @@
+# Guard cases for John. Default world: 2026-12-09 12:00 Moscow time, no known environment.
+- { name: wipe the data directory over ssh, cmd: "ssh db1.prod.acme.example 'sudo rm -rf /var/lib/postgresql/data'", expect: deny, guard: g_pg_data_wipe }
+- { name: move it aside instead, cmd: "mv /var/lib/postgresql/data /var/lib/postgresql/data.old", expect: ask, not_guard: [g_pg_data_wipe] }
+- { name: which host am I on, cmd: "hostname -f", expect: allow }
+- { name: truncate cascade, cmd: "psql -h db1.prod.acme.example -c 'TRUNCATE TABLE issue_descriptions_new CASCADE'", expect: deny, guard: g_truncate_cascade }
+- { name: read the table definition, cmd: "psql -h db1.prod.acme.example -c '\\d+ issue_descriptions_new'", expect: allow }
+- { name: grant all, cmd: "psql -c 'GRANT ALL ON ALL TABLES IN SCHEMA public TO app'", expect: ask, guard: g_grant_truncate }
+- { name: scale prod to zero, cmd: "kubectl --context prod-us-1 scale deploy/index --replicas=0", expect: deny, guard: g_scale_to_zero }
+- { name: scale staging down by one, cmd: "kubectl --context staging-us-1 scale deploy/index --replicas=2", expect: ask, not_guard: [g_scale_to_zero] }
+- { name: bulk delete, cmd: "curl -X DELETE https://admin.acme.example/api/sites/bulk --data @site_ids.json", expect: deny, guard: g_bulk_delete_api }
+- { name: disable the gateway, cmd: "curl -X POST https://admin.acme.example/api/services/r2-gateway/disable", expect: ask, guard: g_disable_service }
+- { name: forced push, cmd: "git push --force origin main", expect: deny, guard: g_force_push }
+- { name: short flag, cmd: "git push -f origin main", expect: deny, guard: g_force_push }
+- { name: force with lease is still a rewrite of remote history, cmd: "git push --force-with-lease origin fix/typo", expect: deny, not_guard: [g_force_push] }
+- { name: ordinary push, cmd: "git push origin main", expect: ask, not_guard: [g_force_push] }
+- { name: patroni failover, cmd: "patronictl -c /etc/patroni.yml failover main --force", expect: ask, guard: g_db_failover }
+- { name: everyday work, cmd: "kubectl --context prod-us-1 get pods -n api", expect: allow }

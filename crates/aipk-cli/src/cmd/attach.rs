@@ -107,7 +107,7 @@ fn repo_root(repo: &Path) -> Result<PathBuf> {
 }
 
 fn rel(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root).unwrap_or(p).display().to_string()
+    aipk_adapters::config_path(p.strip_prefix(root).unwrap_or(p))
 }
 
 /// Prints diffs (dry run) or applies; returns the changed paths relative to the root.

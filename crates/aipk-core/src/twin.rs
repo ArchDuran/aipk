@@ -237,7 +237,7 @@ kind          = "{kind}"                 # base | company | person
 version       = "0.1.0"
 # grade       = "senior"                 # junior | middle | senior | lead
 # competencies = ["sre", "kubernetes"]
-languages     = ["ru"]
+languages     = ["ru"]                   # первый — язык сообщений двойника: ru или en
 {extends}
 {owner}
 [lifecycle]

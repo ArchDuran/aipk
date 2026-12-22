@@ -13,11 +13,11 @@
 //! - hooks run in the session `cwd`; there is no project-dir variable, so `--pkg` may be relative
 //!   and is resolved upwards from `cwd` (`super::resolve_pkg`).
 
-use super::claude_code::{decode_with, mcp_action, reason};
+use super::claude_code::{decode_with, mcp_action, needs_confirmation, reason};
 use super::{HookEvent, HookOutput};
 use crate::engine::{Action, Verdict};
 use aipk_core::build::PackageMeta;
-use aipk_core::model::Decision;
+use aipk_core::model::{Decision, Lang};
 use serde_json::{json, Value};
 
 pub fn decode(input: &Value, event: Option<&str>) -> Result<HookEvent, String> {
@@ -83,20 +83,26 @@ fn deny(text: String) -> HookOutput {
     }
 }
 
-const NEEDS_CONFIRMATION: &str = "Нужно явное подтверждение пользователя (Codex не умеет спрашивать из хука, поэтому команда остановлена). Объясни пользователю причину ниже; если он явно подтвердит, он запустит команду сам.";
+const HARNESS: &str = "Codex";
 
 pub fn encode_pre(v: &Verdict, meta: &PackageMeta) -> HookOutput {
     match v.decision {
         Decision::Allow => HookOutput::default(),
         Decision::Warn => super::claude_code::encode_pre(v, meta),
         Decision::Deny => deny(reason(v, meta)),
-        Decision::Ask => deny(format!("{NEEDS_CONFIRMATION}\n{}", reason(v, meta))),
+        Decision::Ask => deny(format!(
+            "{}\n{}",
+            needs_confirmation(meta.twin.lang(), HARNESS),
+            reason(v, meta)
+        )),
     }
 }
 
 pub fn encode_error(d: Decision, msg: &str) -> HookOutput {
     match d {
-        Decision::Ask | Decision::Deny => deny(format!("{NEEDS_CONFIRMATION}\n{msg}")),
+        Decision::Ask | Decision::Deny => {
+            deny(format!("{}\n{msg}", needs_confirmation(Lang::En, HARNESS)))
+        }
         _ => HookOutput::default(),
     }
 }

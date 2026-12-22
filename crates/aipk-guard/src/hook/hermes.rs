@@ -8,11 +8,11 @@
 //! failures fail open. There is **no `ask`**: our `ask` becomes a block asking for the user's
 //! explicit confirmation. Each `(event, command)` pair is approved by the user on first use.
 
-use super::claude_code::reason;
+use super::claude_code::{needs_confirmation, reason};
 use super::{HookEvent, HookOutput};
 use crate::engine::{Action, ToolEvent, Verdict};
 use aipk_core::build::PackageMeta;
-use aipk_core::model::Decision;
+use aipk_core::model::{Decision, Lang};
 use serde_json::{json, Value};
 use std::path::PathBuf;
 
@@ -61,7 +61,7 @@ pub fn decode(input: &Value, event: Option<&str>) -> Result<HookEvent, String> {
     }))
 }
 
-const NEEDS_CONFIRMATION: &str = "Нужно явное подтверждение пользователя (Hermes не умеет спрашивать из хука, поэтому действие остановлено). Объясни пользователю причину ниже; если он явно подтвердит, он выполнит действие сам.";
+const HARNESS: &str = "Hermes";
 
 fn block(text: String) -> HookOutput {
     HookOutput {
@@ -74,7 +74,11 @@ pub fn encode_pre(v: &Verdict, meta: &PackageMeta) -> HookOutput {
     match v.decision {
         Decision::Allow | Decision::Warn => HookOutput::default(),
         Decision::Deny => block(reason(v, meta)),
-        Decision::Ask => block(format!("{NEEDS_CONFIRMATION}\n{}", reason(v, meta))),
+        Decision::Ask => block(format!(
+            "{}\n{}",
+            needs_confirmation(meta.twin.lang(), HARNESS),
+            reason(v, meta)
+        )),
     }
 }
 
@@ -84,7 +88,9 @@ pub fn encode_context(_event: &str, _text: &str) -> HookOutput {
 
 pub fn encode_error(d: Decision, msg: &str) -> HookOutput {
     match d {
-        Decision::Ask | Decision::Deny => block(format!("{NEEDS_CONFIRMATION}\n{msg}")),
+        Decision::Ask | Decision::Deny => {
+            block(format!("{}\n{msg}", needs_confirmation(Lang::En, HARNESS)))
+        }
         _ => HookOutput::default(),
     }
 }

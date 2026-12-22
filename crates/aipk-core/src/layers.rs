@@ -532,7 +532,18 @@ impl Lock {
                     id: l.source.manifest.twin.id.clone(),
                     version: l.source.manifest.twin.version.clone(),
                     source: match l.reference.strip_prefix("path:") {
-                        Some(p) => format!("path:{}", relative(&root, Path::new(p)).display()),
+                        Some(p) => {
+                            // `/` on every system: aipk.lock is committed
+                            let rel = relative(&root, Path::new(p)).display().to_string();
+                            format!(
+                                "path:{}",
+                                if cfg!(windows) {
+                                    rel.replace('\\', "/")
+                                } else {
+                                    rel
+                                }
+                            )
+                        }
                         None => l.reference.clone(),
                     },
                     sha256: l.sha256.clone(),

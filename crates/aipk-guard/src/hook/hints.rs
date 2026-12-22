@@ -2,7 +2,7 @@
 //! at SessionStart and, rarely, pitfalls for the user's prompt. Both can be switched off in
 //! `policy.yaml` → `hints`. Selection lives in `aipk_core::runtime::Twin`; this is the wording.
 
-use aipk_core::model::{Claim, ClaimType, Severity};
+use aipk_core::model::{Claim, ClaimType, Lang, Severity};
 use aipk_core::runtime::Twin;
 use std::path::Path;
 
@@ -28,30 +28,44 @@ const CLIP: usize = 220;
 /// repository, how to ask.
 pub fn session_memo(t: &Twin, repo_paths: &[String]) -> Option<String> {
     let who = &t.meta.twin.display_name;
-    let mut lines = vec![
-        format!(
-            "В этой среде подключён цифровой двойник «{who}» (aipk). Это не сам человек: его знания и запреты, одобренные им самим."
-        ),
-        format!(
-            "Двойник проверяет команды и правки файлов до выполнения; если он против, то объясняет почему — от имени «{who}»."
-        ),
-    ];
+    let en = t.meta.twin.lang() == Lang::En;
+    let pick = |ru: &str, en_text: &str| if en { en_text } else { ru }.to_string();
+    let mut lines = if en {
+        vec![
+            format!("A digital twin of {who} (aipk) is connected here. It is not the person: it holds the knowledge and prohibitions they approved."),
+            format!("The twin checks commands and file edits before they run; when it objects, it says why, on behalf of {who}."),
+        ]
+    } else {
+        vec![
+            format!("В этой среде подключён цифровой двойник «{who}» (aipk). Это не сам человек: его знания и запреты, одобренные им самим."),
+            format!("Двойник проверяет команды и правки файлов до выполнения; если он против, то объясняет почему — от имени «{who}»."),
+        ]
+    };
     let top = t.repo_prohibitions(repo_paths, MEMO_PROHIBITIONS);
     if !top.is_empty() {
-        lines.push("Главные запреты для этого репозитория:".into());
+        lines.push(pick(
+            "Главные запреты для этого репозитория:",
+            "Top prohibitions for this repository:",
+        ));
         for c in top {
             lines.push(format!("— {}", clip(&c.text)));
         }
     }
-    lines.push(
-        "Вопросы по инфраструктуре и практикам команды задавай двойнику через MCP-инструмент `ask`; перед рискованными изменениями — `pitfalls` или `check_plan`."
-            .into(),
-    );
+    lines.push(pick(
+        "Вопросы по инфраструктуре и практикам команды задавай двойнику через MCP-инструмент `ask`; перед рискованными изменениями — `pitfalls` или `check_plan`.",
+        "Ask the twin about the infrastructure and how the team works with the MCP tool `ask`; before risky changes use `pitfalls` or `check_plan`.",
+    ));
     if t.meta.build.demo {
-        lines.push("Пакет собран как DEMO, без согласия человека.".into());
+        lines.push(pick(
+            "Пакет собран как DEMO, без согласия человека.",
+            "This package is a DEMO, built without a person's consent.",
+        ));
     }
     if t.person_off.is_some() {
-        lines.push("Согласие человека истекло: его личные знания и правила отключены, работают только базовые и знания компании.".into());
+        lines.push(pick(
+            "Согласие человека истекло: его личные знания и правила отключены, работают только базовые и знания компании.",
+            "The person's consent has expired: their own knowledge and rules are off, only the base and company ones work.",
+        ));
     }
     debug_assert!(lines.len() <= 10);
     Some(lines.join("\n"))
@@ -64,29 +78,46 @@ pub fn prompt_hints(t: &Twin, prompt: &str) -> Option<String> {
         return None;
     }
     let who = &t.meta.twin.display_name;
-    let mut lines = vec![format!(
-        "Двойник «{who}» (aipk): по его опыту к этому запросу относится:"
-    )];
-    lines.extend(found.iter().map(|c| format!("— {}", hint_line(c))));
-    lines.push(format!(
-        "Если это к делу, скажи пользователю до того, как действовать («по опыту {who}…»); подробности — MCP `pitfalls` или `ask`."
-    ));
+    let lang = t.meta.twin.lang();
+    let (head, tail) = match lang {
+        Lang::Ru => (
+            format!("Двойник «{who}» (aipk): по его опыту к этому запросу относится:"),
+            format!("Если это к делу, скажи пользователю до того, как действовать («по опыту {who}…»); подробности — MCP `pitfalls` или `ask`."),
+        ),
+        Lang::En => (
+            format!("{who}’s twin (aipk): from experience, this applies to the request:"),
+            format!("If it is relevant, tell the user before you act (\"in {who}’s experience…\"); details: MCP `pitfalls` or `ask`."),
+        ),
+    };
+    let mut lines = vec![head];
+    lines.extend(found.iter().map(|c| format!("— {}", hint_line(c, lang))));
+    lines.push(tail);
     Some(lines.join("\n"))
 }
 
-fn hint_line(c: &Claim) -> String {
+fn hint_line(c: &Claim, lang: Lang) -> String {
+    let en = lang == Lang::En;
     let label = match (c.kind, c.severity) {
+        (ClaimType::Prohibition, _) if en => "prohibited",
         (ClaimType::Prohibition, _) => "запрет",
+        (_, Some(Severity::Critical)) if en => "critical",
         (_, Some(Severity::Critical)) => "критично",
+        (_, Some(Severity::High)) if en => "important",
         (_, Some(Severity::High)) => "важно",
+        _ if en => "careful",
         _ => "осторожно",
+    };
+    let (why, instead) = if en {
+        ("Why", "Instead")
+    } else {
+        ("Почему", "Вместо этого")
     };
     let mut s = format!("[{label}] {}", clip(&c.text));
     if let Some(w) = &c.why {
-        s.push_str(&format!(" Почему: {}", clip(w)));
+        s.push_str(&format!(" {why}: {}", clip(w)));
     }
     if let Some(d) = &c.do_instead {
-        s.push_str(&format!(" Вместо этого: {}", clip(d)));
+        s.push_str(&format!(" {instead}: {}", clip(d)));
     }
     s
 }
